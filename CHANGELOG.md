@@ -1,9 +1,9 @@
 # Changelog
 
-## Unveröffentlicht
+## [2.48.0] — 2026-11-28
 
 ### Neu
-- **Neues App-Symbol und Menüleisten-Symbol aus der App-Familie.** Das Maskottchen-Symbol ersetzt das bisherige App-Symbol (gleiche Größe und Lage des Squircles im Bild, jetzt mit transparenten Ecken), das Menüleisten-Symbol ist das einfarbige Familien-Gesicht (weiter als Template-Bild, passt sich hell/dunkel an).
+- **Neues App-Symbol und Menüleisten-Symbol aus der App-Familie.** Das Maskottchen-Symbol ersetzt das bisherige App-Symbol (gleiche Größe und Lage des Squircles im Bild, jetzt mit transparenten Ecken), das Menüleisten-Symbol hat eine eigene Form (Tippi-Kopf mit Visier), damit es neben den anderen Apps der Familie gut zu unterscheiden ist (weiter als Template-Bild, passt sich hell/dunkel an).
 - **Ton nach dem Einfügen (ab Werk aus).** Einstellungen → Diktat → „Ton nach dem Einfügen“: ein kurzer Tippi-Ton (zwei Marimba-Töne, 0,22 s), sobald das Diktat im Textfeld steht, nicht beim Start der Aufnahme. Kein Ton, wenn der Text nur in der Zwischenablage landet oder das Diktat abgebrochen wurde. Mit „Systemaudio während der Aufnahme stummschalten“ ist das Systemaudio vor dem Ton wieder an.
 
 ### Intern
