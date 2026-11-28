@@ -8,9 +8,10 @@ in FamilyTheme first, then in `style.css` and here. Anything else is drift.
 
 ## Logo
 
-The mascot (`docs/mascot.png`, 1254 px; `mascot-224.png` for the web, `apple-touch-icon.png`
-180 px) and the wordmark "Tippi" in Plus Jakarta Sans SemiBold. Favicon: white I-beam on the
-Tippi accent `#3E5998` (6.8:1).
+The mascot of the app family (`docs/mascot.png`, 1024 px, same image as the app icon since 2026-11-26;
+`mascot-224.png` for the web, `apple-touch-icon.png` 180 px, `favicon.png` 64 px, all scaled from
+`Tippi/Resources/Assets.xcassets/AppIcon.appiconset/icon_512x512@2x.png`) and the wordmark "Tippi" in
+Plus Jakarta Sans SemiBold. `og-image.png` (1200 × 630) shows the same icon next to the claim.
 
 ## Colors
 

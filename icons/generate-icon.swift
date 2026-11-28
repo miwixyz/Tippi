@@ -1,4 +1,7 @@
 #!/usr/bin/env swift
+// VERALTET seit 2026-11-26: zeichnet das alte Glas-Symbol. Das App-Symbol ist jetzt das Maskottchen der
+// App-Familie (Assets.xcassets/AppIcon.appiconset); icons/tippi-icon-1024.png ist eine Kopie davon.
+// Nicht mehr ausführen, sonst überschreibt es die Kopie mit dem alten Symbol.
 
 import AppKit
 import CoreGraphics
