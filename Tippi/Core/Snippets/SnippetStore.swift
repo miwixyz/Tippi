@@ -1,3 +1,4 @@
+// swiftlint:disable file_length
 import Combine
 import CryptoKit
 import Foundation
@@ -42,6 +43,8 @@ struct LoadedEspansoFile: Identifiable, Equatable {
 /// Keychain-held MAC instead, so the weaker path had a successor and simply
 /// went away rather than being hardened.
 @MainActor
+// Stand 2026-11-28: Rumpf 403 Zeilen (Grenze 400), Erkennung verlorener Importe.
+// swiftlint:disable:next type_body_length
 final class SnippetStore: ObservableObject {
     @Published private(set) var appSnippets: [AppSnippet] = []
     @Published private(set) var espansoFiles: [LoadedEspansoFile] = []

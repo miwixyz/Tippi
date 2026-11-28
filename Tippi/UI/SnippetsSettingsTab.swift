@@ -1,10 +1,12 @@
 import SwiftUI
 
-/// Settings → Text-Snippets. App-managed snippets (full CRUD, no file editing
-/// needed — the "easier than Espanso" path), Espanso files as import
-/// candidates, and the imported snippets. Imported ones are Tippi's own copy:
-/// triggers and text are editable, an edit drops any shell approval, and a
-/// later re-import of the file leaves an edited entry alone.
+// Settings → Text-Snippets. App-managed snippets (full CRUD, no file editing
+// needed — the "easier than Espanso" path), Espanso files as import
+// candidates, and the imported snippets. Imported ones are Tippi's own copy:
+// triggers and text are editable, an edit drops any shell approval, and a
+// later re-import of the file leaves an edited entry alone.
+// Stand 2026-11-28: Rumpf 408 Zeilen (Grenze 400), Hinweis auf verlorene Importe.
+// swiftlint:disable:next type_body_length
 struct SnippetsTab: View {
     @EnvironmentObject var store: SnippetStore
 
