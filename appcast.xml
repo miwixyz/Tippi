@@ -3,6 +3,16 @@
     <channel>
         <title>Tippi</title>
         <item>
+            <title>2.48.0</title>
+            <pubDate>Sat, 28 Nov 2026 17:51:12 +0100</pubDate>
+            <sparkle:version>772</sparkle:version>
+            <sparkle:shortVersionString>2.48.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<meta charset="utf-8"><h3>Neu</h3><ul><li><b>Neues App-Symbol und Menüleisten-Symbol aus der App-Familie.</b> Das Maskottchen-Symbol ersetzt das bisherige App-Symbol (gleiche Größe und Lage des Squircles im Bild, jetzt mit transparenten Ecken), das Menüleisten-Symbol hat eine eigene Form (Tippi-Kopf mit Visier), damit es neben den anderen Apps der Familie gut zu unterscheiden ist (weiter als Template-Bild, passt sich hell/dunkel an).</li><li><b>Ton nach dem Einfügen (ab Werk aus).</b> Einstellungen → Diktat → „Ton nach dem Einfügen“: ein kurzer Tippi-Ton (zwei Marimba-Töne, 0,22 s), sobald das Diktat im Textfeld steht, nicht beim Start der Aufnahme. Kein Ton, wenn der Text nur in der Zwischenablage landet oder das Diktat abgebrochen wurde. Mit „Systemaudio während der Aufnahme stummschalten“ ist das Systemaudio vor dem Ton wieder an.</li></ul>]]></description>
+            <enclosure url="https://github.com/miwixyz/Tippi/releases/download/v2.48.0/Tippi-2.48.0.dmg" length="27806287" type="application/octet-stream" sparkle:edSignature="c8hgBm3HQ2cU3xOqKuG+B5Ik6kLsRjt0TL90A4xw+Bn/uM1pMJwLVe/FywLZUYtdkc1oJPAAbgRrvDmpLQMuDg=="/>
+        </item>
+        <item>
             <title>2.47.0</title>
             <pubDate>Thu, 26 Nov 2026 16:28:08 +0100</pubDate>
             <sparkle:version>765</sparkle:version>
@@ -21,16 +31,6 @@
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
             <description><![CDATA[<meta charset="utf-8"><h3>Behoben</h3><ul><li><b>Erstes Diktat nach einer Pause dauerte 14–18 Sekunden.</b> Der Leerlauf-Entlader beendete nach 15 Minuten den lokalen MLX-Server, auch wenn die Diktat-Nachbearbeitung über ihn läuft. Der Neustart (Prozess und 4,4 GB Gewichte) fiel in die Nachbearbeitung und war länger als ein kurzes Diktat. Gemessen am 24.11.: kalt 17,65 s und 13,94 s, warm 1,2–1,6 s. Jetzt bleibt der Server geladen, solange die Nachbearbeitung auf MLX zeigt; die Autovervollständigung wird weiter nach 15 Minuten entladen. Kosten: ca. 4,4 GB Arbeitsspeicher dauerhaft belegt.</li></ul>]]></description>
             <enclosure url="https://github.com/miwixyz/Tippi/releases/download/v2.46.1/Tippi-2.46.1.dmg" length="26218240" type="application/octet-stream" sparkle:edSignature="aqXkxBmItYTk5MaJHwwtu3Ijuf6GBQXsSjc38e8rKV69HWEuD+OgIlhY9U10he/rNjXUM0SQ3RXhBy7AhgcyDw=="/>
-        </item>
-        <item>
-            <title>2.46.0</title>
-            <pubDate>Mon, 23 Nov 2026 17:00:03 +0100</pubDate>
-            <sparkle:version>756</sparkle:version>
-            <sparkle:shortVersionString>2.46.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description><![CDATA[<meta charset="utf-8"><h3>Neu</h3><ul><li><b>Stream-Deck-Taste „Letztes Diktat“.</b> Eine Werkzeug-Taste schreibt das letzte Diktat noch einmal an den Cursor, dasselbe wie ⌃⌥⌘V. In der Stream-Deck-App: Aktion „Werkzeug“ → „Letztes Diktat erneut einfügen“. Das Plugin bekommt den Text nie, es schickt nur den Befehl. Ist die Funktion ausgeschaltet (Einstellungen → Hotkeys), sagt die Taste es. In die mitgelieferten Profile ist sie nicht eingebaut, du ziehst sie selbst auf ein Feld. Nach dem Update das Plugin einmal neu installieren (Einstellungen → Allgemein → Stream Deck → „Plugin installieren …“); Tippi meldet es, wenn das Plugin älter ist.</li></ul>]]></description>
-            <enclosure url="https://github.com/miwixyz/Tippi/releases/download/v2.46.0/Tippi-2.46.0.dmg" length="26219731" type="application/octet-stream" sparkle:edSignature="5KwhhFY97E1596yyvQ7YkfX9L5VrQzE6Ja35QnpO0wTUiBf0zO1cHUJiU27M9t8uCfiabvWiRLRnwPfDHjl5BQ=="/>
         </item>
     </channel>
 </rss>
