@@ -3,6 +3,16 @@
     <channel>
         <title>Tippi</title>
         <item>
+            <title>2.48.1</title>
+            <pubDate>Sat, 28 Nov 2026 21:11:02 +0100</pubDate>
+            <sparkle:version>776</sparkle:version>
+            <sparkle:shortVersionString>2.48.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<meta charset="utf-8"><h3>Behoben</h3><ul><li><b>Importierte Textbausteine verschwunden, ohne dass Tippi es zeigte.</b> Fehlte die Datei mit den importierten Espanso-Kürzeln, galten die Espanso-Dateien trotzdem als importiert: Kein Kürzel wirkte, nach „:“ kamen nur Emojis, und ein erneuter Import war nicht möglich (gemessen am 28.11. auf dem MacBook). Jetzt bietet Tippi die Dateien beim Start wieder zum Import an, und Einstellungen → Wörterbuch &amp; Snippets nennt, welche Dateien betroffen sind.</li></ul>]]></description>
+            <enclosure url="https://github.com/miwixyz/Tippi/releases/download/v2.48.1/Tippi-2.48.1.dmg" length="27813585" type="application/octet-stream" sparkle:edSignature="r/SkCVk1ebLyTmsN6GwjBSkbayoDKyT7rxyxi1RBpOx0DiKU5PvRNy+z7Q+psHHJYMfrvFJ+Ge6DRS7400bnCg=="/>
+        </item>
+        <item>
             <title>2.48.0</title>
             <pubDate>Sat, 28 Nov 2026 17:51:12 +0100</pubDate>
             <sparkle:version>772</sparkle:version>
@@ -21,16 +31,6 @@
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
             <description><![CDATA[<meta charset="utf-8"><h3>Neu</h3><ul><li><b>Suche im Notizen-Fenster.</b> Oben in der Notizliste steht ein Suchfeld. Es findet jede Notiz, in der alle eingegebenen Wörter vorkommen, egal in welcher Reihenfolge; Groß-/Kleinschreibung und Akzente spielen keine Rolle („cafe“ findet „Café“). Treffer stehen fett, unter dem Titel erscheint die Fundstelle. Dieselbe Suche wie in TippAI 1.13.</li></ul>]]></description>
             <enclosure url="https://github.com/miwixyz/Tippi/releases/download/v2.47.0/Tippi-2.47.0.dmg" length="26218269" type="application/octet-stream" sparkle:edSignature="pwadU7yw30OynW1j1gmIDCXkbqoEH9IRssM90pgdzvdDZC/g3pBIShFESGdJEzDDx8m6SDdEmZ1mP/ScjDI5Ag=="/>
-        </item>
-        <item>
-            <title>2.46.1</title>
-            <pubDate>Tue, 24 Nov 2026 15:44:41 +0100</pubDate>
-            <sparkle:version>760</sparkle:version>
-            <sparkle:shortVersionString>2.46.1</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description><![CDATA[<meta charset="utf-8"><h3>Behoben</h3><ul><li><b>Erstes Diktat nach einer Pause dauerte 14–18 Sekunden.</b> Der Leerlauf-Entlader beendete nach 15 Minuten den lokalen MLX-Server, auch wenn die Diktat-Nachbearbeitung über ihn läuft. Der Neustart (Prozess und 4,4 GB Gewichte) fiel in die Nachbearbeitung und war länger als ein kurzes Diktat. Gemessen am 24.11.: kalt 17,65 s und 13,94 s, warm 1,2–1,6 s. Jetzt bleibt der Server geladen, solange die Nachbearbeitung auf MLX zeigt; die Autovervollständigung wird weiter nach 15 Minuten entladen. Kosten: ca. 4,4 GB Arbeitsspeicher dauerhaft belegt.</li></ul>]]></description>
-            <enclosure url="https://github.com/miwixyz/Tippi/releases/download/v2.46.1/Tippi-2.46.1.dmg" length="26218240" type="application/octet-stream" sparkle:edSignature="aqXkxBmItYTk5MaJHwwtu3Ijuf6GBQXsSjc38e8rKV69HWEuD+OgIlhY9U10he/rNjXUM0SQ3RXhBy7AhgcyDw=="/>
         </item>
     </channel>
 </rss>
