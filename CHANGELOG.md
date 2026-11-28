@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.48.1] — 2026-11-28
+
+### Behoben
+- **Importierte Textbausteine verschwunden, ohne dass Tippi es zeigte.** Fehlte die Datei mit den importierten Espanso-Kürzeln, galten die Espanso-Dateien trotzdem als importiert: Kein Kürzel wirkte, nach „:“ kamen nur Emojis, und ein erneuter Import war nicht möglich (gemessen am 28.11. auf dem MacBook). Jetzt bietet Tippi die Dateien beim Start wieder zum Import an, und Einstellungen → Wörterbuch & Snippets nennt, welche Dateien betroffen sind.
+
+### Intern
+- `SnippetStore.releaseImportsWithoutData()`: nur bei *fehlender* `ImportedSnippets.json` (eine leere entsteht beim Löschen aller Bausteine, eine unlesbare hat ihre eigene Sperre). Neu `lostImportPaths` für den Hinweis, Text `settings.snippets.importsLost` (de/en). 2 neue Tests, 1012 gesamt.
+
 ## [2.48.0] — 2026-11-28
 
 ### Neu

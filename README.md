@@ -530,6 +530,7 @@ Provider-specific privacy varies — review each provider's data policy if you h
 | v2.40.0 | ✅ Done | **One look** — the popup and six floating surfaces use the app family design; keys unchanged |
 | v2.40.1 | ✅ Done | **Safer notes sync** — a note renamed on two Macs keeps both versions; autocomplete no longer queues stale requests |
 | v2.40.2 | ✅ Done | **Hardening** — local MLX runs with a fixed environment; a hung app no longer freezes typing for seconds |
+| v2.48.1 | ✅ Done | Lost snippet imports are detected: the Espanso files are offered for import again, and Settings names them |
 | v2.48.0 | ✅ Done | **New app icon and menu bar icon from the app family**, optional sound after inserting a dictation (off by default) |
 | v2.47.0 | ✅ Done | **Search in the Notes window** — all words in any order, case and accents ignored, matches in bold |
 | v2.46.1 | ✅ Done | **First dictation after a break no longer takes ~15 s** — the local MLX cleanup server stays loaded while dictation cleanup runs on MLX (about 4.4 GB of memory stay in use) |

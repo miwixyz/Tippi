@@ -107,6 +107,12 @@ final class SnippetStore: ObservableObject {
     /// `reloadEspansoFiles`). Persisted so a re-import doesn't resurrect the
     /// file as a "new" reference after a relaunch.
     private var importedFilePaths: Set<String>
+    /// Files that were marked imported although their snippets were gone
+    /// (ImportedSnippets.json missing). They are offered for import again and
+    /// the settings say why, until each one is imported anew. Real 2026-11-28:
+    /// the file vanished on the MacBook, every ":" word showed emojis only, and
+    /// nothing on screen hinted at the cause.
+    @Published private(set) var lostImportPaths: [String] = []
     /// Keychain service used for shell-snippet approval signing/verification.
     /// Injected for the same reason `appSupportRoot`/`userDefaults` are:
     /// tests must never sign or verify against `SnippetApprovalSigner`'s
@@ -130,8 +136,25 @@ final class SnippetStore: ObservableObject {
         }
         loadAppSnippets()
         loadImportedSnippets()
+        releaseImportsWithoutData()
         removeLegacyApprovalHashes()
         reloadEspansoFiles()
+    }
+
+    /// Imported files are hidden from the import list for good, so a missing
+    /// ImportedSnippets.json would leave them unreachable: no snippet works and
+    /// nothing can be re-imported. Only a *missing* file counts — an empty one
+    /// is what deleting every imported snippet leaves behind, and an unreadable
+    /// one keeps its own error and save block (`importedSnippetsLoadError`).
+    private func releaseImportsWithoutData() {
+        guard !importedFilePaths.isEmpty,
+              importedSnippetsLoadError == nil,
+              !FileManager.default.fileExists(atPath: importedSnippetsURL.path)
+        else { return }
+        storeLog.error("\(Keys.importedSnippetsFile, privacy: .public) is missing although \(self.importedFilePaths.count, privacy: .public) file(s) are marked imported — offering them for import again")
+        lostImportPaths = importedFilePaths.sorted()
+        importedFilePaths.removeAll()
+        saveImportedFilePaths()
     }
 
     /// Bild-Testkopie: eigener leerer Ersatz — sie liest nie Tippis oder Espansos Snippets (BildKopie).
@@ -472,6 +495,7 @@ final class SnippetStore: ObservableObject {
             }
         }
         importedFilePaths.insert(file.id)
+        lostImportPaths.removeAll { $0 == file.id }
         saveImportedSnippets()
         saveImportedFilePaths()
         reloadEspansoFiles()

@@ -208,6 +208,19 @@ struct SnippetsTab: View {
             }
 
             SwiftUI.Section(String(localized: "settings.snippets.reference")) {
+                // Imports were marked done but their data is gone — the files
+                // are back in the list below, and this says why (2026-11-28).
+                if !store.lostImportPaths.isEmpty {
+                    Label {
+                        Text(String(format: String(localized: "settings.snippets.importsLost"),
+                                    store.lostImportPaths.map { URL(fileURLWithPath: $0).lastPathComponent }
+                                        .joined(separator: ", ")))
+                            .font(FamilyTheme.font(.caption))
+                    } icon: {
+                        Image(systemName: "exclamationmark.triangle.fill")
+                            .foregroundStyle(.orange)
+                    }
+                }
                 if store.espansoFiles.isEmpty {
                     Text(String(localized: "settings.snippets.importedEmpty"))
                         .foregroundStyle(.secondary)
