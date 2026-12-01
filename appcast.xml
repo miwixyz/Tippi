@@ -3,6 +3,16 @@
     <channel>
         <title>Tippi</title>
         <item>
+            <title>2.50.0</title>
+            <pubDate>Tue, 01 Dec 2026 18:36:56 +0100</pubDate>
+            <sparkle:version>786</sparkle:version>
+            <sparkle:shortVersionString>2.50.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<meta charset="utf-8"><h3>Neu</h3><ul><li><b>Bausteinsuche mit ⌥⌘B.</b> Aus jedem Programm öffnet sich ein kleines Fenster mit deinen Textbausteinen. Ein paar Buchstaben suchen nach Name, Kürzel und Text, ↑/↓ wählen, Return fügt den Baustein dort ein, wo der Cursor stand. Die Zwischenablage bleibt dabei erhalten.</li><li><b>„förmlicher“ und „lockerer“.</b> Beim ausgewählten Baustein formulieren zwei Knöpfe (oder ⌘1 und ⌘2) den Text mit deinem KI-Anbieter um. Das Ergebnis erscheint zuerst im Fenster, erst Return fügt es ein, Escape führt zurück zum Original. Klappt das Umformulieren nicht, sagt Tippi warum, und Return fügt den Baustein unverändert ein.</li><li><b>Bausteine haben einen Namen.</b> Im Editor gibt es das Feld „Name“, zum Beispiel „Rechnung im Anhang“, auch bei importierten Espanso-Bausteinen. Die Bausteinsuche zeigt und findet ihn, die Liste in den Einstellungen zeigt ihn vor dem Kürzel. Bei importierten Bausteinen kostet der Name keine Freigabe, gilt nicht als Bearbeitung und übersteht einen erneuten Import. Alte Bausteine laden unverändert, ohne Namen.</li><li><b>Kürzel brauchen mindestens zwei Zeichen.</b> Ein einzelnes „:“ ließ sich bisher speichern und löste dann bei jedem getippten Doppelpunkt aus, auch mitten im Satz. Der Editor sagt jetzt, warum „Speichern“ gesperrt ist. Das Feld „Name“ steht unter dem Text, damit die Abkürzung nicht dort landet.</li><li>Das Kürzel lässt sich unter Einstellungen → Kürzel ändern oder abschalten. Im Tippi-Menü gibt es den Eintrag „Bausteinsuche…“.</li></ul>]]></description>
+            <enclosure url="https://github.com/miwixyz/Tippi/releases/download/v2.50.0/Tippi-2.50.0.dmg" length="27344273" type="application/octet-stream" sparkle:edSignature="HVtrdRyA6q9+/YHJc9XbQM2H+R8J2vkOU+b3C4hxO1dg4PMGUpSFuvbOOy4v1l16XwFHMTlhUBArd4aa60faDQ=="/>
+        </item>
+        <item>
             <title>2.49.0</title>
             <pubDate>Tue, 01 Dec 2026 16:11:41 +0100</pubDate>
             <sparkle:version>781</sparkle:version>
@@ -21,16 +31,6 @@
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
             <description><![CDATA[<meta charset="utf-8"><h3>Behoben</h3><ul><li><b>Importierte Textbausteine verschwunden, ohne dass Tippi es zeigte.</b> Fehlte die Datei mit den importierten Espanso-Kürzeln, galten die Espanso-Dateien trotzdem als importiert: Kein Kürzel wirkte, nach „:“ kamen nur Emojis, und ein erneuter Import war nicht möglich (gemessen am 28.11. auf dem MacBook). Jetzt bietet Tippi die Dateien beim Start wieder zum Import an, und Einstellungen → Wörterbuch &amp; Snippets nennt, welche Dateien betroffen sind.</li></ul>]]></description>
             <enclosure url="https://github.com/miwixyz/Tippi/releases/download/v2.48.1/Tippi-2.48.1.dmg" length="27813585" type="application/octet-stream" sparkle:edSignature="r/SkCVk1ebLyTmsN6GwjBSkbayoDKyT7rxyxi1RBpOx0DiKU5PvRNy+z7Q+psHHJYMfrvFJ+Ge6DRS7400bnCg=="/>
-        </item>
-        <item>
-            <title>2.48.0</title>
-            <pubDate>Sat, 28 Nov 2026 17:51:12 +0100</pubDate>
-            <sparkle:version>772</sparkle:version>
-            <sparkle:shortVersionString>2.48.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description><![CDATA[<meta charset="utf-8"><h3>Neu</h3><ul><li><b>Neues App-Symbol und Menüleisten-Symbol aus der App-Familie.</b> Das Maskottchen-Symbol ersetzt das bisherige App-Symbol (gleiche Größe und Lage des Squircles im Bild, jetzt mit transparenten Ecken), das Menüleisten-Symbol hat eine eigene Form (Tippi-Kopf mit Visier), damit es neben den anderen Apps der Familie gut zu unterscheiden ist (weiter als Template-Bild, passt sich hell/dunkel an).</li><li><b>Ton nach dem Einfügen (ab Werk aus).</b> Einstellungen → Diktat → „Ton nach dem Einfügen“: ein kurzer Tippi-Ton (zwei Marimba-Töne, 0,22 s), sobald das Diktat im Textfeld steht, nicht beim Start der Aufnahme. Kein Ton, wenn der Text nur in der Zwischenablage landet oder das Diktat abgebrochen wurde. Mit „Systemaudio während der Aufnahme stummschalten“ ist das Systemaudio vor dem Ton wieder an.</li></ul>]]></description>
-            <enclosure url="https://github.com/miwixyz/Tippi/releases/download/v2.48.0/Tippi-2.48.0.dmg" length="27806287" type="application/octet-stream" sparkle:edSignature="c8hgBm3HQ2cU3xOqKuG+B5Ik6kLsRjt0TL90A4xw+Bn/uM1pMJwLVe/FywLZUYtdkc1oJPAAbgRrvDmpLQMuDg=="/>
         </item>
     </channel>
 </rss>
