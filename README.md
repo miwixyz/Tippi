@@ -533,6 +533,7 @@ Provider-specific privacy varies — review each provider's data policy if you h
 | v2.40.0 | ✅ Done | **One look** — the popup and six floating surfaces use the app family design; keys unchanged |
 | v2.40.1 | ✅ Done | **Safer notes sync** — a note renamed on two Macs keeps both versions; autocomplete no longer queues stale requests |
 | v2.40.2 | ✅ Done | **Hardening** — local MLX runs with a fixed environment; a hung app no longer freezes typing for seconds |
+| v2.50.0 | ✅ Done | **Snippet Search** (⌥⌘B): search your snippets by name, trigger or text from any app; “more formal” / “more casual” rewrite one first, shown before inserting. Snippets get a name, imported ones too; triggers need two characters |
 | v2.49.0 | ✅ Done | History records every dictation, also the ones that went in unpolished (too short, cleanup off or failed), with the reason instead of a provider |
 | v2.48.1 | ✅ Done | Lost snippet imports are detected: the Espanso files are offered for import again, and Settings names them |
 | v2.48.0 | ✅ Done | **New app icon and menu bar icon from the app family**, optional sound after inserting a dictation (off by default) |
