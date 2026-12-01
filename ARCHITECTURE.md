@@ -74,6 +74,7 @@ Tippi/
 │   │                               #   Rohtext-Rückfall, MLX-Vorwärmen mit dem Prompt des Modus
 │   ├── DictationController+KeepWarm.swift # 2.41.2 — MLX während der Aufnahme alle 2 s wecken,
 │   │                               #   Stopp bei Aufnahmeende oder gescheitertem Weckruf
+│   ├── DictationController+Unpolished.swift # 2.49 — Diktate ohne Glättung in den Verlauf (Grund statt Anbieter)
 │   ├── DictationController+Reply.swift # 2.42 — Absicht für „Antwort per Sprache“ (eigene Taste oder Vorwort)
 │   ├── ReplyByVoice.swift          # 2.42 — Einstellungen + reine Logik: Vorwort, Prompt, Kontext kürzen/entschärfen,
 │   │                               #   Sprache, Gruß, Sperrliste (Design docs/SECURE-DESIGN-antwort.md)
