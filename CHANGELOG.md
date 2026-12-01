@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [2.50.0] — 2026-12-01
 
 ### Neu
 - **Bausteinsuche mit ⌥⌘B.** Aus jedem Programm öffnet sich ein kleines Fenster mit deinen Textbausteinen. Ein paar Buchstaben suchen nach Name, Kürzel und Text, ↑/↓ wählen, Return fügt den Baustein dort ein, wo der Cursor stand. Die Zwischenablage bleibt dabei erhalten.
