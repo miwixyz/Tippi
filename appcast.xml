@@ -3,6 +3,16 @@
     <channel>
         <title>Tippi</title>
         <item>
+            <title>2.49.0</title>
+            <pubDate>Tue, 01 Dec 2026 16:11:41 +0100</pubDate>
+            <sparkle:version>781</sparkle:version>
+            <sparkle:shortVersionString>2.49.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<meta charset="utf-8"><h3>Neu</h3><ul><li><b>Verlauf zeigt jetzt jedes Diktat, auch ungeglättete.</b> Bisher landeten nur Diktate im Verlauf, die die KI geglättet hatte. Jetzt kommen auch die übrigen dazu: zu kurz für die Glättung (unter 50 Zeichen), Glättung aus, fehlgeschlagen, leer oder als Plauderantwort verworfen. Sie heißen „Dictation unpolished“, statt des Anbieters steht der Grund (<code>too-short</code>, <code>off</code>, <code>failed</code>, <code>empty</code>, <code>conversational</code>). Damit lässt sich zählen, wo Fragezeichen fehlen: Eine Auswertung von 1.018 geglätteten Diktaten zeigte, dass die Glättung sie meist ergänzt, kurze Fragen gehen aber ungeglättet hinein. Wie bisher nur bei eingeschaltetem Verlauf, verschlüsselt.</li></ul>]]></description>
+            <enclosure url="https://github.com/miwixyz/Tippi/releases/download/v2.49.0/Tippi-2.49.0.dmg" length="27293302" type="application/octet-stream" sparkle:edSignature="QgARaANFXzSsBkQIYg4Z5tQ7gBqWFdMWNS2jzQfbbJO7cqBtpbRnH534klQZscKPXwA/MC1pFFTOrDA5YMj3DA=="/>
+        </item>
+        <item>
             <title>2.48.1</title>
             <pubDate>Sat, 28 Nov 2026 21:11:02 +0100</pubDate>
             <sparkle:version>776</sparkle:version>
@@ -21,16 +31,6 @@
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
             <description><![CDATA[<meta charset="utf-8"><h3>Neu</h3><ul><li><b>Neues App-Symbol und Menüleisten-Symbol aus der App-Familie.</b> Das Maskottchen-Symbol ersetzt das bisherige App-Symbol (gleiche Größe und Lage des Squircles im Bild, jetzt mit transparenten Ecken), das Menüleisten-Symbol hat eine eigene Form (Tippi-Kopf mit Visier), damit es neben den anderen Apps der Familie gut zu unterscheiden ist (weiter als Template-Bild, passt sich hell/dunkel an).</li><li><b>Ton nach dem Einfügen (ab Werk aus).</b> Einstellungen → Diktat → „Ton nach dem Einfügen“: ein kurzer Tippi-Ton (zwei Marimba-Töne, 0,22 s), sobald das Diktat im Textfeld steht, nicht beim Start der Aufnahme. Kein Ton, wenn der Text nur in der Zwischenablage landet oder das Diktat abgebrochen wurde. Mit „Systemaudio während der Aufnahme stummschalten“ ist das Systemaudio vor dem Ton wieder an.</li></ul>]]></description>
             <enclosure url="https://github.com/miwixyz/Tippi/releases/download/v2.48.0/Tippi-2.48.0.dmg" length="27806287" type="application/octet-stream" sparkle:edSignature="c8hgBm3HQ2cU3xOqKuG+B5Ik6kLsRjt0TL90A4xw+Bn/uM1pMJwLVe/FywLZUYtdkc1oJPAAbgRrvDmpLQMuDg=="/>
-        </item>
-        <item>
-            <title>2.47.0</title>
-            <pubDate>Thu, 26 Nov 2026 16:28:08 +0100</pubDate>
-            <sparkle:version>765</sparkle:version>
-            <sparkle:shortVersionString>2.47.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description><![CDATA[<meta charset="utf-8"><h3>Neu</h3><ul><li><b>Suche im Notizen-Fenster.</b> Oben in der Notizliste steht ein Suchfeld. Es findet jede Notiz, in der alle eingegebenen Wörter vorkommen, egal in welcher Reihenfolge; Groß-/Kleinschreibung und Akzente spielen keine Rolle („cafe“ findet „Café“). Treffer stehen fett, unter dem Titel erscheint die Fundstelle. Dieselbe Suche wie in TippAI 1.13.</li></ul>]]></description>
-            <enclosure url="https://github.com/miwixyz/Tippi/releases/download/v2.47.0/Tippi-2.47.0.dmg" length="26218269" type="application/octet-stream" sparkle:edSignature="pwadU7yw30OynW1j1gmIDCXkbqoEH9IRssM90pgdzvdDZC/g3pBIShFESGdJEzDDx8m6SDdEmZ1mP/ScjDI5Ag=="/>
         </item>
     </channel>
 </rss>
