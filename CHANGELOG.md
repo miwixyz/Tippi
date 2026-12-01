@@ -1,5 +1,17 @@
 # Changelog
 
+## [Unreleased]
+
+### Neu
+- **Bausteinsuche mit ⌥⌘B.** Aus jedem Programm öffnet sich ein kleines Fenster mit deinen Textbausteinen. Ein paar Buchstaben suchen nach Name, Kürzel und Text, ↑/↓ wählen, Return fügt den Baustein dort ein, wo der Cursor stand. Die Zwischenablage bleibt dabei erhalten.
+- **„förmlicher“ und „lockerer“.** Beim ausgewählten Baustein formulieren zwei Knöpfe (oder ⌘1 und ⌘2) den Text mit deinem KI-Anbieter um. Das Ergebnis erscheint zuerst im Fenster, erst Return fügt es ein, Escape führt zurück zum Original. Klappt das Umformulieren nicht, sagt Tippi warum, und Return fügt den Baustein unverändert ein.
+- **Bausteine haben einen Namen.** Im Editor gibt es das Feld „Name“, zum Beispiel „Rechnung im Anhang“, auch bei importierten Espanso-Bausteinen. Die Bausteinsuche zeigt und findet ihn, die Liste in den Einstellungen zeigt ihn vor dem Kürzel. Bei importierten Bausteinen kostet der Name keine Freigabe, gilt nicht als Bearbeitung und übersteht einen erneuten Import. Alte Bausteine laden unverändert, ohne Namen.
+- **Kürzel brauchen mindestens zwei Zeichen.** Ein einzelnes „:“ ließ sich bisher speichern und löste dann bei jedem getippten Doppelpunkt aus, auch mitten im Satz. Der Editor sagt jetzt, warum „Speichern“ gesperrt ist. Das Feld „Name“ steht unter dem Text, damit die Abkürzung nicht dort landet.
+- Das Kürzel lässt sich unter Einstellungen → Kürzel ändern oder abschalten. Im Tippi-Menü gibt es den Eintrag „Bausteinsuche…“.
+
+### Intern
+- `SnippetSearch` (reines Ranking, `SearchableSnippet`, `SnippetSearchSettings`), `SnippetStore.searchableSnippets()` mit demselben Shell-Import-Ausschluss wie die „:“-Liste, `SnippetRewriter` (Prompts `makeFormal`/`makeCasual` über `PromptProviderOverride.complete`, 30-s-Deckel, nie der Offline-Ersatz), `SnippetSearchPanel`/`-Model`/`-View`/`-HotkeySection`, `AppDelegate+SnippetSearch.swift` (Kürzel-id 12). `AppSnippet.title` per `decodeIfPresent`, `ImportedSnippet.title` optional (nicht signiert, Re-Import übernimmt ihn, `updateImportedSnippet(…title:)` ändert ihn ohne Freigabeverlust). `SnippetTextInjector.insert(_:into:)` nimmt jetzt die Ziel-App. Umformulierter Text geht in Befehls-Apps einzeilig hinein. Sicherheitsentwurf: `docs/SECURE-DESIGN-bausteinsuche.md`. Neue Tests: `SnippetSearchTests`, `SnippetRewriterTests`, `ImportedSnippetTitleTests`.
+
 ## [2.49.0] — 2026-12-01
 
 ### Neu

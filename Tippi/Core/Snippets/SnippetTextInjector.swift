@@ -19,9 +19,10 @@ enum SnippetTextInjector {
         sendBackspaces(count: length)
     }
 
-    /// Inserts the resolved replacement where the trigger was.
+    /// Inserts the resolved replacement where the trigger was — or, from the
+    /// snippet search (⌥⌘B), into the app that was in front when it opened.
     @MainActor
-    static func insert(_ replacement: String) async {
+    static func insert(_ replacement: String, into app: NSRunningApplication?) async {
         // Espanso's `$|$` marks where the caret belongs. Strip it before typing —
         // otherwise it lands in the user's text verbatim — and remember how far
         // back to move afterwards.
@@ -31,7 +32,7 @@ enum SnippetTextInjector {
         // a fast backspace-then-paste sequence can race ahead of the target
         // app's own event processing.
         try? await Task.sleep(nanoseconds: 20_000_000)
-        await TextInsertion.insertViaClipboard(text, into: NSWorkspace.shared.frontmostApplication)
+        await TextInsertion.insertViaClipboard(text, into: app)
 
         guard caretOffset > 0 else { return }
         // Same reasoning as the pre-paste delay: the arrow keys must not overtake

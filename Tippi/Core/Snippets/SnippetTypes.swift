@@ -107,6 +107,11 @@ struct ImportedSnippet: Codable, Equatable, Identifiable {
     /// been edited, matching on the current one would miss the entry and
     /// import the file's version next to it as a duplicate.
     var originalTrigger: String?
+    /// Name for the snippet search (⌥⌘B), set in Tippi only — Espanso files have
+    /// none. Not signed and never executed, so changing it keeps the approval
+    /// and does not count as a local edit; a re-import carries it over.
+    /// Optional so stores written before this field still load.
+    var title: String?
 
     /// Edited in Tippi since import. A re-import of the source file leaves such
     /// an entry alone — the local edit wins over the file.
@@ -161,25 +166,30 @@ struct AppSnippet: Codable, Equatable, Identifiable {
     var trigger: String
     var replacement: String
     var vars: [SnippetVar]
+    /// Optional name for the snippet search (⌥⌘B), e.g. „Rechnung im Anhang“.
+    /// Empty = the search shows and matches the trigger instead.
+    var title: String
 
     private enum CodingKeys: String, CodingKey {
-        case id, trigger, replacement, vars
+        case id, trigger, replacement, vars, title
     }
 
-    init(id: UUID = UUID(), trigger: String, replacement: String, vars: [SnippetVar] = []) {
+    init(id: UUID = UUID(), trigger: String, replacement: String, vars: [SnippetVar] = [], title: String = "") {
         self.id = id
         self.trigger = trigger
         self.replacement = replacement
         self.vars = vars
+        self.title = title
     }
 
-    // Custom init so snippets saved before `vars` existed still decode
-    // (missing key → empty array) instead of failing to load at all.
+    // Custom init so snippets saved before `vars`/`title` existed still decode
+    // (missing key → empty value) instead of failing to load at all.
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         id = try c.decode(UUID.self, forKey: .id)
         trigger = try c.decode(String.self, forKey: .trigger)
         replacement = try c.decode(String.self, forKey: .replacement)
         vars = try c.decodeIfPresent([SnippetVar].self, forKey: .vars) ?? []
+        title = try c.decodeIfPresent(String.self, forKey: .title) ?? ""
     }
 }

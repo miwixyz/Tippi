@@ -10,12 +10,14 @@ struct SnippetEditorSheet: View {
     @State var triggers: [String]
     @State var replacement: String
     @State var vars: [SnippetVar]
+    /// Name for the snippet search (⌥⌘B), own and imported snippets alike.
+    @State var title: String = ""
     /// Off for imported snippets: their vars came from the file, and the
     /// editor changes triggers and text only.
     var allowsVariables = true
     var notice: String?
     @Environment(\.dismiss) private var dismiss
-    let onSave: ([String], String, [SnippetVar]) -> Void
+    let onSave: ([String], String, [SnippetVar], String) -> Void
 
     @State private var showingVariablePicker = false
 
@@ -25,8 +27,17 @@ struct SnippetEditorSheet: View {
             ForEach(triggers.indices, id: \.self) { index in
                 TextField(String(localized: "settings.snippets.editor.trigger"), text: $triggers[index])
             }
+            if triggers.contains(where: { !SnippetStore.isUsableTrigger($0) && !$0.trimmingCharacters(in: .whitespaces).isEmpty }) {
+                Text(String(localized: "settings.snippets.editor.triggerTooShort"))
+                    .font(FamilyTheme.font(.caption))
+                    .foregroundStyle(.orange)
+            }
             TextField(String(localized: "settings.snippets.editor.replacement"), text: $replacement, axis: .vertical)
                 .lineLimit(3...6)
+            // Last on purpose: placed first (2026-12-01), the shortcut was typed
+            // into it and the trigger field kept only the prefilled „:“ — a
+            // trigger that then fired on every colon typed anywhere.
+            TextField(String(localized: "settings.snippets.editor.name"), text: $title)
 
             if !vars.isEmpty {
                 VStack(alignment: .leading, spacing: 2) {
@@ -60,11 +71,11 @@ struct SnippetEditorSheet: View {
                 Spacer()
                 Button(String(localized: "settings.snippets.editor.cancel")) { dismiss() }
                 Button(String(localized: "settings.snippets.editor.save")) {
-                    onSave(triggers, replacement, vars)
+                    onSave(triggers, replacement, vars, title.trimmingCharacters(in: .whitespacesAndNewlines))
                     dismiss()
                 }
                 .keyboardShortcut(.defaultAction)
-                .disabled(triggers.contains { $0.trimmingCharacters(in: .whitespaces).isEmpty } || replacement.isEmpty)
+                .disabled(triggers.contains { !SnippetStore.isUsableTrigger($0) } || replacement.isEmpty)
             }
         }
         .padding(20)

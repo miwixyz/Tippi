@@ -367,7 +367,7 @@ final class SnippetKeystrokeMonitor: ObservableObject {
                 monitorLog.notice("snippet expansion dropped: frontmost app changed while resolving")
                 return
             }
-            await SnippetTextInjector.insert(text)
+            await SnippetTextInjector.insert(text, into: NSWorkspace.shared.frontmostApplication)
         }
     }
 }

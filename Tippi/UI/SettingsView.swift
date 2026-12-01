@@ -438,6 +438,8 @@ private struct HotkeysTab: View {
                     .padding(6)
                 }
 
+                SnippetSearchHotkeySection()
+
                 GroupBox {
                     VStack(alignment: .leading, spacing: 10) {
                         Toggle(isOn: $notesEnabled) {

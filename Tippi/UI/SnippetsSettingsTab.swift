@@ -56,25 +56,26 @@ struct SnippetsTab: View {
         }
         .sheet(item: $editingSnippet) { snippet in
             SnippetEditorSheet(triggers: [snippet.trigger], replacement: snippet.replacement,
-                               vars: snippet.vars) { newTriggers, newReplacement, newVars in
+                               vars: snippet.vars, title: snippet.title) { newTriggers, newReplacement, newVars, newTitle in
                 var updated = snippet
                 updated.trigger = newTriggers[0]
                 updated.replacement = newReplacement
                 updated.vars = newVars
+                updated.title = newTitle
                 store.updateSnippet(updated)
             }
         }
         .sheet(item: $editingImported) { snippet in
             SnippetEditorSheet(triggers: snippet.triggers, replacement: snippet.replace, vars: snippet.vars,
-                               allowsVariables: false,
+                               title: snippet.title ?? "", allowsVariables: false,
                                notice: snippet.hasShellVars
-                                   ? String(localized: "settings.snippets.editor.shellNotice") : nil) { triggers, text, _ in
-                store.updateImportedSnippet(snippet, triggers: triggers, replace: text)
+                                   ? String(localized: "settings.snippets.editor.shellNotice") : nil) { triggers, text, _, title in
+                store.updateImportedSnippet(snippet, triggers: triggers, replace: text, title: title)
             }
         }
         .sheet(isPresented: $isAddingNew) {
-            SnippetEditorSheet(triggers: [store.defaultPrefix], replacement: "", vars: []) { triggers, replacement, vars in
-                store.addSnippet(shortcut: triggers[0], replacement: replacement, vars: vars)
+            SnippetEditorSheet(triggers: [store.defaultPrefix], replacement: "", vars: []) { triggers, replacement, vars, title in
+                store.addSnippet(shortcut: triggers[0], replacement: replacement, vars: vars, title: title)
             }
         }
         .modifier(SnippetDeletionConfirmation(pending: $pendingDeletion))
@@ -182,7 +183,11 @@ struct SnippetsTab: View {
                 }
                 ForEach(store.appSnippets) { snippet in
                     HStack {
-                        Text(snippet.trigger).fontWeight(.medium)
+                        if !snippet.title.isEmpty {
+                            Text(snippet.title).fontWeight(.medium)
+                        }
+                        Text(snippet.trigger).fontWeight(snippet.title.isEmpty ? .medium : .regular)
+                            .foregroundStyle(snippet.title.isEmpty ? .primary : .secondary)
                         Text("→").foregroundStyle(.secondary)
                         Text(snippet.replacement)
                             .lineLimit(1)
@@ -279,7 +284,11 @@ struct SnippetsTab: View {
                     ForEach(store.importedSnippets) { snippet in
                         let shadowed = store.shadowedTriggers(of: snippet)
                         HStack {
-                            Text(snippet.trigger).fontWeight(.medium)
+                            if let title = snippet.title {
+                                Text(title).fontWeight(.medium)
+                            }
+                            Text(snippet.trigger).fontWeight(snippet.title == nil ? .medium : .regular)
+                                .foregroundStyle(snippet.title == nil ? .primary : .secondary)
                             Text("→").foregroundStyle(.secondary)
                             Text(snippet.replace)
                                 .lineLimit(1)

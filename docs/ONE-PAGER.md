@@ -38,6 +38,7 @@ covers that whole row:
 |---|---|---|
 | Emoji without the system palette | Rocket | **⌥⌘E picker + `:name:` shortcodes** |
 | Text shortcuts while typing | Espanso · TextExpander | **Text Snippets** (imports Espanso files) |
+| Search snippets from any app, rewritten if you like | TextExpander search · Raycast snippets | **Snippet Search** (⌥⌘B): by name, trigger or text; “more formal” / “more casual” shown before inserting |
 | Silence the helpers for a while | quitting each helper app | **Pause** (⌃⌥⌘P or menu bar), timed or until you resume |
 | Action bar at your text selection | PopClip | **Selection action bar** |
 | On-device dictation | Superwhisper · Wispr Flow (cloud, subscription) | **Dictation mode** (Whisper / Parakeet) — on your Mac, no account, audio stays local; a second hot key lays out emails |
@@ -65,6 +66,7 @@ for anything that touches AI.
 - **Sound after a dictation (v2.48)** — if you like, a short Tippi sound as soon as your dictation is in the text field. Off by default; no sound when the text only lands on the clipboard. Comes with the new app family icon.
 - **Search in the Notes window (v2.47)** — finds every note that contains all the words you type, in any order; case and accents don't matter, matches in bold.
 - **Stream Deck key “Last dictation” (v2.46)** — a key that writes your last dictation at the cursor once more, like ⌃⌥⌘V. The plugin sends only the command, never sees the text.
+- **Snippet Search (⌥⌘B)** — a small window over any app with all your snippets. Type to search, Return inserts at the cursor. “More formal” (⌘1) and “more casual” (⌘2) rewrite a snippet with your AI first, and you see the result before it goes in.
 - **Last dictation again (v2.45)** — ⌃⌥⌘V writes your last dictation at the cursor once more, if it landed in the wrong place. Memory only, 30 minutes at most, never into a password field.
 - **Desk gadget (v2.44)** — Tippi’s ESP32 desk gadget shows the dictation state on its face: listening, thinking, done. Only the signed state word goes into your home network, never text or audio. Off by default.
 - **Stuck uploads show (v2.43)** — if a note has been on this Mac only for over a minute, the notes editor footer says “Not in iCloud” in orange, same rule as TippAI on iPhone.

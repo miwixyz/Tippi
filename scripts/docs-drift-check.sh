@@ -259,6 +259,7 @@ for feature in $hotkeys; do
     notes)     needle="Notes" ;;
     voiceNote) needle="Voice note" ;;  # ⌃⌥⌘N (2.39), Sprachnotiz an „Eingang“
     lastDictation) needle="Last dictation" ;;  # ⌃⌥⌘V (2.45), Diktat erneut einfügen
+    snippetSearch) needle="Snippet Search" ;;  # ⌥⌘B, Bausteinsuche mit förmlicher/lockerer
     reply)     needle="Reply by voice" ;;  # ⌃⌥⌘A (Labs), Antwort per Sprache
     screenOCR) needle="OCR" ;;
     main)      needle="rewriting" ;;   # das KI-Umschreiben, Tippis Kernfeature

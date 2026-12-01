@@ -94,6 +94,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     let voiceNoteHotkeyManager = HotkeyManager(id: 9)
     /// „Letztes Diktat erneut einfügen“ (⌃⌥⌘V), `LastDictation`.
     let lastDictationHotkeyManager = HotkeyManager(id: 11)
+    /// Bausteinsuche (⌥⌘B), `SnippetSearchPanel`. Wiring in AppDelegate+SnippetSearch.swift.
+    let snippetSearchHotkeyManager = HotkeyManager(id: 12)
+    lazy var snippetSearchPanel = SnippetSearchPanel(store: snippetStore)
     private var pauseMenuItem: NSMenuItem?
     private var resumeMenuItem: NSMenuItem?
     private var pauseEndTimer: Timer?
@@ -309,6 +312,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         restartDictationHotkey()
         restartTranslateHotkey()
         restartEmojiHotkey()
+        restartSnippetSearchHotkey()
         restartNotesHotkey()
         restartScreenOCRHotkey()
         restartAutocomplete()
@@ -827,6 +831,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         )
         translateItem.image = menuIcon("character.book.closed")
         menu.addItem(translateItem)
+
+        let snippetSearchItem = NSMenuItem(
+            title: String(localized: "menu.snippetSearch"),
+            action: #selector(triggerSnippetSearch),
+            keyEquivalent: ""
+        )
+        snippetSearchItem.image = menuIcon("text.badge.plus")
+        menu.addItem(snippetSearchItem)
 
         let passwordItem = NSMenuItem(
             title: String(localized: "password.generate"),

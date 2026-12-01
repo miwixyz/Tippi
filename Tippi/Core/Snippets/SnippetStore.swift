@@ -293,17 +293,29 @@ final class SnippetStore: ObservableObject {
     /// not just the configured prefix — is treated as a deliberately
     /// complete trigger and left untouched, so a one-off different prefix
     /// (";foo", "##bar") still works by just typing it in full.
-    func addSnippet(shortcut: String, replacement: String, vars: [SnippetVar] = []) {
+    /// At least two characters. A one-character trigger — typically the bare
+    /// prefilled „:“ — fires on every such character typed anywhere and shadows
+    /// every longer trigger that starts with it (real 2026-12-01).
+    nonisolated static func isUsableTrigger(_ trigger: String) -> Bool {
+        trigger.trimmingCharacters(in: .whitespaces).count >= 2
+    }
+
+    func addSnippet(shortcut: String, replacement: String, vars: [SnippetVar] = [], title: String = "") {
         guard !appSnippetEditsAreBlocked else { return }
         let trimmed = shortcut.trimmingCharacters(in: .whitespaces)
         let looksLikeACompleteTrigger = trimmed.first.map { !$0.isLetter && !$0.isNumber } ?? true
         let trigger = looksLikeACompleteTrigger ? trimmed : defaultPrefix + trimmed
-        appSnippets.append(AppSnippet(trigger: trigger, replacement: replacement, vars: vars))
+        guard Self.isUsableTrigger(trigger) else {
+            storeLog.error("refusing snippet: trigger '\(trigger, privacy: .public)' is shorter than 2 characters")
+            return
+        }
+        appSnippets.append(AppSnippet(trigger: trigger, replacement: replacement, vars: vars,
+                                      title: title.trimmingCharacters(in: .whitespacesAndNewlines)))
         saveAppSnippets()
     }
 
     func updateSnippet(_ snippet: AppSnippet) {
-        guard !appSnippetEditsAreBlocked else { return }
+        guard !appSnippetEditsAreBlocked, Self.isUsableTrigger(snippet.trigger) else { return }
         guard let idx = appSnippets.firstIndex(where: { $0.id == snippet.id }) else { return }
         appSnippets[idx] = snippet
         saveAppSnippets()
@@ -491,7 +503,9 @@ final class SnippetStore: ObservableObject {
                 let existing = importedSnippets[idx]
                 guard !existing.isLocallyEdited else { continue }
                 if existing.replace != candidate.replace || existing.vars != candidate.vars || existing.triggers != candidate.triggers {
-                    importedSnippets[idx] = candidate
+                    var updated = candidate
+                    updated.title = existing.title // Tippi-only name, the file has none
+                    importedSnippets[idx] = updated
                 }
             } else {
                 importedSnippets.append(candidate)
@@ -556,19 +570,31 @@ final class SnippetStore: ObservableObject {
     /// be added to an approved snippet without a new prompt. An edit therefore
     /// never carries consent across — the snippet is inactive until approved
     /// again, and the badge says so.
-    func updateImportedSnippet(_ snippet: ImportedSnippet, triggers: [String], replace: String) {
+    func updateImportedSnippet(_ snippet: ImportedSnippet, triggers: [String], replace: String, title: String? = nil) {
         guard importedSnippetsLoadError == nil else {
             storeLog.error("edit refused: ImportedSnippets.json is unreadable, saving is blocked")
             return
         }
         guard let idx = importedSnippets.firstIndex(where: { $0.id == snippet.id }),
               let first = triggers.first,
-              !triggers.contains(where: { $0.trimmingCharacters(in: .whitespaces).isEmpty })
+              triggers.allSatisfy(Self.isUsableTrigger)
         else { return }
         var edited = importedSnippets[idx]
+        // The name is Tippi-only metadata: never signed, never executed. Changing
+        // it alone keeps the approval and the entry's re-import behaviour.
+        if let title {
+            let trimmed = title.trimmingCharacters(in: .whitespacesAndNewlines)
+            edited.title = trimmed.isEmpty ? nil : trimmed
+        }
         // Saving without a change must not cost an approval or mark the entry
         // as edited — that would also opt it out of future re-imports.
-        guard triggers != edited.triggers || replace != edited.replace else { return }
+        guard triggers != edited.triggers || replace != edited.replace else {
+            if edited != importedSnippets[idx] {
+                importedSnippets[idx] = edited
+                saveImportedSnippets()
+            }
+            return
+        }
         edited.originalTrigger = edited.originalTrigger ?? edited.trigger
         edited.trigger = first
         edited.triggers = triggers
@@ -676,6 +702,33 @@ final class SnippetStore: ObservableObject {
             .sorted { ($0.count, $0) < ($1.count, $1) }
             .prefix(limit)
             .compactMap { trigger in preview(forTrigger: trigger).map { (trigger, $0) } }
+    }
+
+    /// Alle Bausteine für die Bausteinsuche (⌥⌘B), ein Eintrag je Kürzel.
+    /// Gleiche Regeln wie die „:“-Liste: nur `activeTriggers()`, und importierte
+    /// Shell-Snippets fehlen auch freigegeben — die Freigabe gilt dem bewusst
+    /// getippten Kürzel, nicht einem Listentreffer (docs/SECURE-DESIGN-bausteinsuche.md).
+    /// Text und Titel kommen aus genau dem Snippet, das `action(forTrigger:)` ausführt.
+    func searchableSnippets() -> [SearchableSnippet] {
+        let importedShell = Set(importedSnippets.filter(\.hasShellVars).flatMap(\.triggers))
+        var seen = Set<String>()
+        return activeTriggers().compactMap { trigger in
+            guard !importedShell.contains(trigger), seen.insert(trigger).inserted else { return nil }
+            let text: String
+            switch action(forTrigger: trigger) {
+            case .staticText(let raw): text = raw
+            case .espansoMatch(let match): text = match.replace
+            case nil: return nil
+            }
+            return SearchableSnippet(trigger: trigger, title: title(forTrigger: trigger), text: text)
+        }
+    }
+
+    /// Name aus genau dem Snippet, das `action(forTrigger:)` ausführen würde
+    /// (eigenes vor importiertem, bei Importen das erste aktive).
+    private func title(forTrigger trigger: String) -> String {
+        if let own = appSnippets.first(where: { $0.trigger == trigger }) { return own.title }
+        return importedSnippets.first { isSnippetActive($0) && $0.triggers.contains(trigger) }?.title ?? ""
     }
 
     /// Vorschau aus genau dem Snippet, das `action(forTrigger:)` ausführen würde —

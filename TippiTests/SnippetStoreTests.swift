@@ -603,14 +603,14 @@ extension SnippetStoreTests {
                                                    service: keychainService),
                       "precondition: the old MAC would still verify, since the first trigger is unchanged")
 
-        store.updateImportedSnippet(before, triggers: [":t", "x"], replace: "{{x}}")
+        store.updateImportedSnippet(before, triggers: [":t", ":x2"], replace: "{{x}}")
         XCTAssertNil(store.importedSnippets[0].shellApproval)
-        XCTAssertFalse(store.activeTriggers().contains("x"), "an added trigger must not run an approved command")
+        XCTAssertFalse(store.activeTriggers().contains(":x2"), "an added trigger must not run an approved command")
         XCTAssertNil(store.action(forTrigger: ":t"))
 
         store.approveShellSnippet(store.importedSnippets[0])
         XCTAssertNotNil(store.action(forTrigger: ":t"))
-        store.updateImportedSnippet(store.importedSnippets[0], triggers: [":t", "x"], replace: "Datum: {{x}}")
+        store.updateImportedSnippet(store.importedSnippets[0], triggers: [":t", ":x2"], replace: "Datum: {{x}}")
         XCTAssertNil(store.action(forTrigger: ":t"), "a text-only edit of a shell snippet also needs new consent")
     }
 

@@ -36,6 +36,7 @@ Tippi/
 ├── App/
 │   ├── TippiApp.swift              # @main, NSApplication-Setup
 │   ├── AppDelegate.swift           # Lifecycle, MenuBar, Hotkey-Verdrahtung (7 Hotkeys + Sicherheits-Hotkey)
+│   ├── AppDelegate+SnippetSearch.swift # Bausteinsuche: Kürzel ⌥⌘B (id 12, Konfliktprüfung) + Menüeintrag
 │   └── AppDelegate+StreamDeck.swift # 2.41 — Stream-Deck-Befehle auf dieselben Wege wie Kürzel/Menü, Zustand fürs Plugin
 ├── Core/
 │   ├── HotkeyManager.swift         # Carbon-Hotkey + CGEventTap (nur .listenOnly)
@@ -119,7 +120,9 @@ Tippi/
 │   │   │                                   #   (Schlüssel im Keychain, fail-closed).
 │   │   │                                   #   Gebaut, noch NICHT verdrahtet — siehe
 │   │   │                                   #   docs/SECURE-DESIGN-espanso-import.md
-│   │   └── SnippetTextInjector.swift       # Backspaces + Einfügen
+│   │   ├── SnippetSearch.swift             # Bausteinsuche ⌥⌘B: Ranking (rein, getestet) + Einstellungen
+│   │   ├── SnippetRewriter.swift           # „förmlicher“/„lockerer“: eingebaute Prompts, 30-s-Deckel
+│   │   └── SnippetTextInjector.swift       # Backspaces + Einfügen (Ziel-App wählbar)
 │   ├── Emoji/                      # v2.1
 │   │   ├── EmojiDatabase.swift             # Laden, Alias-Map, EmojiSearch (rein)
 │   │   ├── EmojiInlineMatcher.swift        # `:name:`-Erkennung, rein + unit-getestet
@@ -212,6 +215,11 @@ Tippi/
 │   ├── Preview/                    # Streaming-Vorschau, Refine, Provider-Wechsel
 │   │   ├── RefinePrompt.swift          # v2.28 — Auftrag fürs Verfeinern (Ein-Wort-Wunsch = „so soll sich der Text ändern“, Textsprache wird genannt)
 │   ├── Emoji/                      # v2.1 — Picker-Panel, View, Model
+│   ├── SnippetSearch/              # Bausteinsuche ⌥⌘B (docs/SECURE-DESIGN-bausteinsuche.md)
+│   │   ├── SnippetSearchPanel.swift        # Panel (key, Suchfeld), Einfügen in Ziel-App, Umformulieren
+│   │   ├── SnippetSearchModel.swift        # Suche, Auswahl, Phase (Liste/Umformulieren/Ergebnis/Fehler)
+│   │   ├── SnippetSearchView.swift         # Liste mit „förmlicher“/„lockerer“, Ergebnisansicht
+│   │   └── SnippetSearchHotkeySection.swift # Einstellungen → Kürzel: Schalter, Kürzel, Konflikt
 │   ├── Autocomplete/AutocompleteSuggestionPanel.swift  # grauer Text am Cursor + Tastenkappe, nie Key, keine Klicks
 │   ├── AppListEditor.swift                # v2.16.3 — App-Liste mit Symbol + Name, „App hinzufügen…“ (Ausschlussliste, Enter nach Diktat)
 │   ├── AutocompleteSettingsTab.swift      # Einstellungen → Autovervollständigung (eigener Bereich seit

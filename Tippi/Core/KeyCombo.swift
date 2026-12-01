@@ -51,6 +51,11 @@ struct KeyCombo: Codable, Equatable {
     /// Apps nicht geprüft.
     static let lastDictationDefault = KeyCombo(keyCode: 9, modifiers: [.control, .option, .command])
 
+    /// Bausteinsuche default: ⌥⌘B (B wie Baustein), in der Reihe ⌥⌘T/L/E/N. Nicht ⌥⇧B wie zuerst gewünscht:
+    /// das tippt in der Belegung „Deutsch“ „‹“ (gemessen 2026-12-01). In Safari/Chrome öffnet ⌥⌘B die
+    /// Lesezeichen, Tippi hat dort Vorrang (Michaels Entscheidung). Frei gegenüber ⌃⌥⌘B (Mail-Diktat).
+    static let snippetSearchDefault = KeyCombo(keyCode: 11, modifiers: [.option, .command])
+
     var displayString: String {
         var parts: [String] = []
         let m = modifiers
