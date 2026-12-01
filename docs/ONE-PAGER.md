@@ -61,6 +61,7 @@ for anything that touches AI.
 
 ## What's in the box
 
+- **Every dictation in History (v2.49)** — with History on, short dictations and ones where AI cleanup was off or failed are kept too, labelled with the reason. Shows what the speech recognition really heard. Encrypted, opt-in as before.
 - **Sound after a dictation (v2.48)** — if you like, a short Tippi sound as soon as your dictation is in the text field. Off by default; no sound when the text only lands on the clipboard. Comes with the new app family icon.
 - **Search in the Notes window (v2.47)** — finds every note that contains all the words you type, in any order; case and accents don't matter, matches in bold.
 - **Stream Deck key “Last dictation” (v2.46)** — a key that writes your last dictation at the cursor once more, like ⌃⌥⌘V. The plugin sends only the command, never sees the text.

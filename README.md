@@ -129,7 +129,7 @@ your text for anything that touches AI.
 - **Liquid Glass where it belongs (v2.5, scoped in v2.9)** — floating panels (cursor popup, selection action bar, emoji picker, Translate panel, preview, toast, recording indicator) use Apple's Liquid Glass on macOS 26 and later. Window bodies deliberately do not: any full-window translucency blurs the wallpaper down to its average colour, so a coloured desktop turns the window into fog — `glassEffect` and `.regularMaterial` look identical in that role. Settings, Notes and Welcome keep a solid window body with a translucent sidebar, the same split Finder, Mail and Notes.app use
 - **Dark Mode + Light Mode** — fully adaptive UI; all surfaces use macOS semantic materials and system colors; brand palette has explicit dark-mode variants. Follows the system by default, or pick one for Tippi alone in Settings → General → **Appearance (System · Light · Dark)** — applies to every window, panel and popup, stays on this Mac (not synced: the right choice depends on the display)
 - **DE + EN UI**
-- **Encrypted local History (opt-in, v1.9+)** — turn it on in Settings → History to keep a searchable log of every AI transformation. The `input` and `output` fields are encrypted at rest with AES-GCM via CryptoKit; the 256-bit key lives in your macOS Keychain (no iCloud sync). Browse entries side-by-side in a detail sheet, export the full set as JSON or CSV, or wipe everything with a confirmation. Default **OFF** — nothing is written to disk until you opt in.
+- **Encrypted local History (opt-in, v1.9+)** — turn it on in Settings → History to keep a searchable log of every AI transformation and every dictation (since v2.49 also the unpolished ones, with the reason). The `input` and `output` fields are encrypted at rest with AES-GCM via CryptoKit; the 256-bit key lives in your macOS Keychain (no iCloud sync). Browse entries side-by-side in a detail sheet, export the full set as JSON or CSV, or wipe everything with a confirmation. Default **OFF** — nothing is written to disk until you opt in.
 - **Privacy-first**:
   - **BYOK** (bring your own API key) — keys stored in macOS Keychain only
   - **No telemetry, no analytics, no crash reporting**
@@ -530,6 +530,7 @@ Provider-specific privacy varies — review each provider's data policy if you h
 | v2.40.0 | ✅ Done | **One look** — the popup and six floating surfaces use the app family design; keys unchanged |
 | v2.40.1 | ✅ Done | **Safer notes sync** — a note renamed on two Macs keeps both versions; autocomplete no longer queues stale requests |
 | v2.40.2 | ✅ Done | **Hardening** — local MLX runs with a fixed environment; a hung app no longer freezes typing for seconds |
+| v2.49.0 | ✅ Done | History records every dictation, also the ones that went in unpolished (too short, cleanup off or failed), with the reason instead of a provider |
 | v2.48.1 | ✅ Done | Lost snippet imports are detected: the Espanso files are offered for import again, and Settings names them |
 | v2.48.0 | ✅ Done | **New app icon and menu bar icon from the app family**, optional sound after inserting a dictation (off by default) |
 | v2.47.0 | ✅ Done | **Search in the Notes window** — all words in any order, case and accents ignored, matches in bold |
