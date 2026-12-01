@@ -586,7 +586,7 @@ final class DictationController: ObservableObject {
     /// trouble.
     /// `forced`: the mode „Verbessern" — runs with the switch off and skips the minimum length.
     func postProcessIfEnabled(_ raw: String, forced: Bool = false) async -> (text: String, notice: String?) {
-        guard DictationSettings.postProcessEnabled || forced else { return (raw, nil) }
+        guard DictationSettings.postProcessEnabled || forced else { return Self.keepRaw(raw, .off) }
 
         let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return (raw, nil) }
@@ -596,7 +596,7 @@ final class DictationController: ObservableObject {
         // meaningful cleanup.
         guard forced || trimmed.count >= DictationSettings.postProcessMinChars else {
             dictationLog.notice("dictation post-process skipped — \(trimmed.count, privacy: .public) chars < min \(DictationSettings.postProcessMinChars, privacy: .public)")
-            return (raw, nil)
+            return Self.keepRaw(raw, .tooShort)
         }
 
         let providerOverride = DictationSettings.postProcessProviderOverride
@@ -650,7 +650,7 @@ final class DictationController: ObservableObject {
             let polished = result.text.trimmingCharacters(in: .whitespacesAndNewlines)
             guard !polished.isEmpty else {
                 dictationLog.notice("dictation post-process returned empty — keeping raw")
-                return (raw, Self.cleanupFailedNotice(String(localized: "dictation.toast.cleanupEmpty")))
+                return Self.keepRaw(raw, .empty, notice: Self.cleanupFailedNotice(String(localized: "dictation.toast.cleanupEmpty")))
             }
             // Hard rule: dictation cleanup must NEVER respond conversationally.
             // Weak local models (llama3.2:3B etc.) tend to treat short inputs
@@ -659,7 +659,7 @@ final class DictationController: ObservableObject {
             // and tell the user so the misbehavior is visible, not silent.
             if Self.looksLikeConversationalResponse(input: trimmed, output: polished) {
                 dictationLog.notice("dictation post-process went conversational — falling back to raw (in=\(trimmed.count, privacy: .public), out=\(polished.count, privacy: .public))")
-                return (raw, String(localized: "dictation.toast.cleanupFallback"))
+                return Self.keepRaw(raw, .conversational, notice: String(localized: "dictation.toast.cleanupFallback"))
             }
             dictationLog.notice("dictation post-processed via \(result.providerDisplay, privacy: .public) in \(String(format: "%.2f", result.duration), privacy: .public)s")
             do {
@@ -682,7 +682,7 @@ final class DictationController: ObservableObject {
             // foreign text, in the log as much as in the toast.
             let reason = Self.cleanupFailureReason(error)
             dictationLog.error("dictation post-process failed — \(reason, privacy: .private) — keeping raw")
-            return (raw, Self.cleanupFailedNotice(reason))
+            return Self.keepRaw(raw, error is CancellationError ? nil : .failed, notice: Self.cleanupFailedNotice(reason))
         }
     }
 

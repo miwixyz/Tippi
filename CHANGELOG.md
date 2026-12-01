@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.49.0] — 2026-12-01
+
+### Neu
+- **Verlauf zeigt jetzt jedes Diktat, auch ungeglättete.** Bisher landeten nur Diktate im Verlauf, die die KI geglättet hatte. Jetzt kommen auch die übrigen dazu: zu kurz für die Glättung (unter 50 Zeichen), Glättung aus, fehlgeschlagen, leer oder als Plauderantwort verworfen. Sie heißen „Dictation unpolished“, statt des Anbieters steht der Grund (`too-short`, `off`, `failed`, `empty`, `conversational`). Damit lässt sich zählen, wo Fragezeichen fehlen: Eine Auswertung von 1.018 geglätteten Diktaten zeigte, dass die Glättung sie meist ergänzt, kurze Fragen gehen aber ungeglättet hinein. Wie bisher nur bei eingeschaltetem Verlauf, verschlüsselt.
+
+### Intern
+- `DictationController+Unpolished.swift`: `keepRaw(_:_:notice:)` für alle Rohtext-Ausgänge, `recordUnpolished(_:reason:)`, `UnpolishedReason` (Rohwert = Spalte `provider`, nicht umbenennen). Aufrufe in allen Rohtext-Pfaden von `postProcessIfEnabled` und im Fehlerpfad von `runPromptMode`; abgebrochene Diktate und leerer Text werden nicht geschrieben. Kein Schemawechsel. 1012 Tests gesamt (keine neuen: der Verlauf schreibt in den echten Schlüsselbund).
+
 ## [2.48.1] — 2026-11-28
 
 ### Behoben

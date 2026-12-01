@@ -88,7 +88,7 @@ extension DictationController {
         } catch {
             let reason = Self.cleanupFailureReason(error)
             dictationLog.error("dictation mode '\(prompt.id, privacy: .public)' failed — \(reason, privacy: .private) — keeping raw")
-            return (raw, Self.cleanupFailedNotice(reason))
+            return Self.keepRaw(raw, error is CancellationError ? nil : .failed, notice: Self.cleanupFailedNotice(reason))
         }
     }
 
