@@ -242,7 +242,8 @@ Tippi/
 │   │   ├── NotesWindowController.swift     # NSWindow, aktivierend (kein Panel wie Preview/Translate)
 │   │   ├── NotesRootView.swift             # Split View
 │   │   ├── NotesListView.swift             # Liste + Neu/Löschen (Bestätigungsdialog)
-│   │   ├── NotesFolderMenu.swift           # 2.51 — Ordnerauswahl, „In Ordner bewegen“, Anlegen/Löschen-Dialoge
+│   │   ├── NotesFolderMenu.swift           # 2.51 — Ordnerzeile (Ablageziel), „Ohne Ordner“, „In Ordner bewegen“, Dialoge, NoteDragItem
+│   │   ├── NoteRowView.swift               # Zeile der Notizliste (Titel, Suchausschnitt, Datum, Stern)
 │   │   ├── FileTasksSection.swift          # 2.38 — Abschnitt „Datei-Aufgaben“ unter den Notizen
 │   │   ├── NotesEditorView.swift           # Autosave debounced, Wort-/Zeichenzähler
 │   │   ├── QuickNotesView.swift            # v2.34 — Schnellnotizen: Panel unter dem Menüleisten-Symbol, bis zu 3 Tabs

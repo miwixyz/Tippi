@@ -1,109 +1,123 @@
 import SwiftUI
+import UniformTypeIdentifiers
 
 /// Offene Rückfrage zu Ordnern: neuen Ordner benennen oder einen Ordner löschen.
 enum NotesFolderPrompt: Identifiable, Equatable {
-    /// `movingNote`: Notiz, die nach dem Anlegen in den neuen Ordner wandert.
-    case create(movingNote: UUID?)
+    /// `movingNotes`: Notizen, die nach dem Anlegen in den neuen Ordner wandern.
+    case create(movingNotes: [UUID])
     case delete(NoteFolder)
 
     var id: String {
         switch self {
-        case .create(let note): "create-\(note?.uuidString ?? "")"
+        case .create(let notes): "create-\(notes.map(\.uuidString).joined(separator: ","))"
         case .delete(let folder): "delete-\(folder.id.uuidString)"
         }
     }
 }
 
-/// Ordnerauswahl über der Notizliste (geteilt mit TippAI).
-struct NotesFolderMenu: View {
-    let folders: [NoteFolder]
-    let selected: NoteFolder?
-    let select: (NoteFolder?) -> Void
-    let prompt: (NotesFolderPrompt) -> Void
+extension UTType {
+    /// Eigener Typ (Info.plist `UTExportedTypeDeclarations`): gezogene Notizen landen nie als Text in anderen Apps.
+    static let tippiNoteIDs = UTType(exportedAs: "dev.mwlr.tippi.note-ids")
+}
 
-    var body: some View {
-        Menu {
-            Button {
-                select(nil)
-            } label: {
-                checkLabel(String(localized: "notes.folders.all"), isOn: selected == nil)
-            }
-            if !folders.isEmpty {
-                Divider()
-                ForEach(folders) { folder in
-                    Button {
-                        select(folder)
-                    } label: {
-                        checkLabel(folder.name, isOn: selected?.id == folder.id)
-                    }
-                }
-            }
-            Divider()
-            Button(String(localized: "notes.folders.new")) {
-                prompt(.create(movingNote: nil))
-            }
-            if let selected {
-                Button(String(format: String(localized: "notes.folders.delete"), selected.name), role: .destructive) {
-                    prompt(.delete(selected))
-                }
-            }
-        } label: {
-            Label(selected?.name ?? String(localized: "notes.folders.all"),
-                  systemImage: selected == nil ? "tray.full" : "folder")
-                .font(FamilyTheme.font(.callout))
-                .lineLimit(1)
-        }
-        .menuStyle(.borderlessButton)
-        .fixedSize(horizontal: false, vertical: true)
-        .padding(.horizontal, 12)
-        .padding(.vertical, 6)
-        .help(String(localized: "notes.folders.help"))
+/// Was beim Ziehen aus der Notizliste unterwegs ist: nur Kennungen, kein Inhalt.
+struct NoteDragItem: Codable, Transferable {
+    let ids: [UUID]
+
+    static var transferRepresentation: some TransferRepresentation {
+        CodableRepresentation(contentType: .tippiNoteIDs)
     }
 
-    @ViewBuilder
-    private func checkLabel(_ title: String, isOn: Bool) -> some View {
-        if isOn {
-            Label(title, systemImage: "checkmark")
-        } else {
-            Text(title)
-        }
+    /// Gezogen wird die ganze Auswahl, wenn die gegriffene Notiz dazugehört, sonst nur sie (wie im Finder).
+    static func dragging(_ id: UUID, selection: Set<UUID>, order: [UUID]) -> NoteDragItem {
+        guard selection.contains(id), selection.count > 1 else { return NoteDragItem(ids: [id]) }
+        return NoteDragItem(ids: order.filter(selection.contains))
+    }
+
+    /// Nur Kennungen, die es als Notiz gibt, jede einmal.
+    static func noteIDs(in items: [NoteDragItem], existing: Set<UUID>) -> [UUID] {
+        var seen = Set<UUID>()
+        return items.flatMap(\.ids).filter { existing.contains($0) && seen.insert($0).inserted }
     }
 }
 
-/// „In Ordner bewegen“ im Kontextmenü einer Notiz.
+/// Ordner als Zeile in der Seitenleiste: Ziel zum Ablegen, Rechtsklick für „Neue Notiz hier“ und Löschen.
+struct NotesFolderRow: View {
+    let folder: NoteFolder
+    let count: Int
+    let drop: ([NoteDragItem]) -> Bool
+    let newNote: () -> Void
+    let delete: () -> Void
+    @State private var isTargeted = false
+
+    var body: some View {
+        HStack(spacing: 6) {
+            Label(folder.name, systemImage: isTargeted ? "folder.fill" : "folder")
+                .font(FamilyTheme.font(.callout))
+                .lineLimit(1)
+            Spacer(minLength: 4)
+            Text("\(count)")
+                .font(FamilyTheme.font(.caption))
+                .foregroundStyle(.secondary)
+                .monospacedDigit()
+        }
+        .contentShape(Rectangle())
+        .padding(.vertical, 1)
+        .background(RoundedRectangle(cornerRadius: 5).fill(Color.accentColor.opacity(isTargeted ? 0.2 : 0)))
+        .dropDestination(for: NoteDragItem.self) { items, _ in drop(items) } isTargeted: { isTargeted = $0 }
+        .contextMenu {
+            Button(String(format: String(localized: "notes.folders.newNoteIn"), folder.name), action: newNote)
+            Divider()
+            Button(String(localized: "notes.folders.deleteShort"), role: .destructive, action: delete)
+        }
+        .accessibilityLabel(Text(String(format: String(localized: "notes.folders.rowLabel"), folder.name, count)))
+    }
+}
+
+/// Kopf des Bereichs „Ohne Ordner“: Hier abgelegte Notizen verlassen ihren Ordner.
+struct NotesUnfiledHeader: View {
+    let drop: ([NoteDragItem]) -> Bool
+    @State private var isTargeted = false
+
+    var body: some View {
+        Text(String(localized: "notes.folders.unfiled"))
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .contentShape(Rectangle())
+            .background(RoundedRectangle(cornerRadius: 5).fill(Color.accentColor.opacity(isTargeted ? 0.2 : 0)))
+            .dropDestination(for: NoteDragItem.self) { items, _ in drop(items) } isTargeted: { isTargeted = $0 }
+    }
+}
+
+/// „In Ordner bewegen“ im Kontextmenü, für eine oder mehrere Notizen.
 struct NotesMoveToFolderMenu: View {
     let folders: [NoteFolder]
-    let current: UUID?
+    /// Gemeinsamer Ordner aller betroffenen Notizen; `nil` = ohne Ordner. Uneinheitlich → kein Häkchen.
+    let current: UUID??
     let move: (UUID?) -> Void
     let newFolder: () -> Void
 
     var body: some View {
         Menu {
-            Button {
-                move(nil)
-            } label: {
-                if current == nil {
-                    Label(String(localized: "notes.folders.none"), systemImage: "checkmark")
-                } else {
-                    Text(String(localized: "notes.folders.none"))
-                }
-            }
+            item(String(localized: "notes.folders.none"), id: nil)
             if !folders.isEmpty { Divider() }
-            ForEach(folders) { folder in
-                Button {
-                    move(folder.id)
-                } label: {
-                    if current == folder.id {
-                        Label(folder.name, systemImage: "checkmark")
-                    } else {
-                        Text(folder.name)
-                    }
-                }
-            }
+            ForEach(folders) { folder in item(folder.name, id: folder.id) }
             Divider()
             Button(String(localized: "notes.folders.new"), action: newFolder)
         } label: {
             Label(String(localized: "notes.folders.move"), systemImage: "folder")
+        }
+    }
+
+    @ViewBuilder
+    private func item(_ title: String, id: UUID?) -> some View {
+        Button {
+            move(id)
+        } label: {
+            if case .some(let common) = current, common == id {
+                Label(title, systemImage: "checkmark")
+            } else {
+                Text(title)
+            }
         }
     }
 }
@@ -111,7 +125,7 @@ struct NotesMoveToFolderMenu: View {
 private struct NotesFolderPrompts: ViewModifier {
     @Binding var prompt: NotesFolderPrompt?
     @ObservedObject var store: NoteFolderStore
-    let didCreate: (NoteFolder, UUID?) -> Void
+    let didCreate: (NoteFolder, [UUID]) -> Void
     @State private var newName = ""
 
     private var isCreating: Binding<Bool> {
@@ -130,8 +144,8 @@ private struct NotesFolderPrompts: ViewModifier {
             .alert(String(localized: "notes.folders.new.title"), isPresented: isCreating) {
                 TextField(String(localized: "notes.folders.new.placeholder"), text: $newName)
                 Button(String(localized: "notes.folders.new.create")) {
-                    if case .create(let noteID) = prompt, let folder = store.createFolder(named: newName) {
-                        didCreate(folder, noteID)
+                    if case .create(let noteIDs) = prompt, let folder = store.createFolder(named: newName) {
+                        didCreate(folder, noteIDs)
                     }
                     prompt = nil
                     newName = ""
@@ -171,7 +185,7 @@ extension View {
     func notesFolderPrompts(
         prompt: Binding<NotesFolderPrompt?>,
         store: NoteFolderStore,
-        didCreate: @escaping (NoteFolder, UUID?) -> Void
+        didCreate: @escaping (NoteFolder, [UUID]) -> Void
     ) -> some View {
         modifier(NotesFolderPrompts(prompt: prompt, store: store, didCreate: didCreate))
     }
