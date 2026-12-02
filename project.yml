@@ -20,24 +20,24 @@ packages:
     from: 2.10.1   # GHSA-hg88-v3cw-3qrh + GHSA-g3hp-f6mg-559v betreffen <= 2.9.1 (2026-11-11)
   GRDB:
     url: https://github.com/groue/GRDB.swift
-    from: 7.0.0
+    from: 7.12.1
   FluidAudio:
     url: https://github.com/FluidInference/FluidAudio
-    from: 0.17.3
+    from: 0.18.5
   Yams:
     url: https://github.com/jpsim/Yams
-    from: 5.0.0
+    from: 6.3.0
   # Autovervollständigung im eigenen Prozess (2026-10-13, SECURE-DESIGN-autocomplete §10).
   # Bewusst exakte Versionen: bringen Metal-Code und Modell-Lader mit.
   MLXSwift:
     url: https://github.com/ml-explore/mlx-swift
-    exactVersion: 0.32.3
+    exactVersion: 0.33.0
   MLXSwiftLM:
     url: https://github.com/ml-explore/mlx-swift-lm
-    exactVersion: 3.32.3
+    exactVersion: 3.33.0
   SwiftTransformers:
     url: https://github.com/huggingface/swift-transformers
-    exactVersion: 1.3.5
+    exactVersion: 1.4.0
 
 targets:
   Tippi:
