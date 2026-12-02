@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [2.52.0] — 2026-12-02
 
 ### Neu
 - **Ordner in der Seitenleiste, Notizen per Ziehen verschieben.** Die Ordner stehen jetzt als aufklappbare Gruppen in der Notizliste, mit Pfeil zum Auf- und Zuklappen (wird gemerkt) und der Anzahl der Notizen. Darunter steht „Ohne Ordner“. Mehrere Notizen markierst du mit command- oder shift-Klick und ziehst sie auf einen Ordner oder zurück nach „Ohne Ordner“. Rechtsklick wirkt auf alle markierten Notizen: verschieben, Favorit, löschen (mit Rückfrage und Anzahl). „Neuer Ordner“ steht unten in der Leiste, Rechtsklick auf einen Ordner bietet „Neue Notiz in …“ und „Ordner löschen …“. Eine neue Notiz landet im Ordner der gerade markierten Notiz. Die Ordnerauswahl oben in der Liste entfällt.
