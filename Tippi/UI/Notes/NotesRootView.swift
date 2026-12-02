@@ -30,12 +30,14 @@ struct NotesRootView: View {
             NotesListView(store: store, selection: $selection)
                 .navigationSplitViewColumnWidth(min: 180, ideal: 220, max: 320)
         } detail: {
-            if selection.count == 1, let id = selection.first, let note = store.notes.first(where: { $0.id == id }) {
+            // Markierte Ordner (Rechtsklick-Ziel) zählen hier nicht mit.
+            let notes = store.notes.filter { selection.contains($0.id) }
+            if notes.count == 1, let note = notes.first {
                 NotesEditorView(store: store, note: note)
                     .id(note.id) // forces the editor's @State to reset when switching notes
-            } else if selection.count > 1 {
+            } else if notes.count > 1 {
                 ContentUnavailableView(
-                    String(format: String(localized: "notes.selection.count"), selection.count),
+                    String(format: String(localized: "notes.selection.count"), notes.count),
                     systemImage: "square.stack",
                     description: Text(String(localized: "notes.selection.subtitle"))
                 )

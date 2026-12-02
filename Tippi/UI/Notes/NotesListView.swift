@@ -53,6 +53,14 @@ struct NotesListView: View {
     }
 
     /// Ohne Ordner; Favoriten stehen oben schon in ihrem eigenen Abschnitt.
+    /// Schlüssel für „Ohne Ordner“ in `collapsedRaw` (kein Ordner kann so heißen, Ordner haben UUIDs).
+    private static let unfiledKey = "ohne-ordner"
+
+    /// Markierte Notizen ohne markierte Ordner.
+    private var selectedNoteIDs: Set<UUID> {
+        selection.intersection(store.notes.map(\.id))
+    }
+
     private var unfiledNotes: [Note] {
         otherNotes.filter { folderStore.folderID(for: $0.id) == nil }
     }
@@ -65,23 +73,20 @@ struct NotesListView: View {
             if showsFolders {
                 Section(String(localized: "notes.folders.section")) {
                     ForEach(folderStore.folders) { folder in
-                        DisclosureGroup(isExpanded: expanded(folder)) {
+                        DisclosureGroup(isExpanded: expanded(folder.id.uuidString)) {
                             rows(notes(in: folder))
                         } label: {
-                            NotesFolderRow(
-                                folder: folder,
-                                count: notes(in: folder).count,
-                                drop: { drop($0, into: folder.id) },
-                                newNote: { createNote(in: folder.id) },
-                                delete: { folderPrompt = .delete(folder) }
-                            )
+                            // Auswählbar wie im Finder: so erreicht der Rechtsklick das Listenmenü.
+                            NotesFolderRow(folder: folder, count: notes(in: folder).count,
+                                           drop: { drop($0, into: folder.id) })
+                                .tag(folder.id)
                         }
                     }
-                }
-                Section {
-                    rows(unfiledNotes)
-                } header: {
-                    NotesUnfiledHeader(drop: { drop($0, into: nil) })
+                    DisclosureGroup(isExpanded: expanded(Self.unfiledKey)) {
+                        rows(unfiledNotes)
+                    } label: {
+                        NotesUnfiledRow(count: unfiledNotes.count, drop: { drop($0, into: nil) })
+                    }
                 }
             } else if favoriteNotes.isEmpty {
                 // No section headers at all while nothing is starred and there are no
@@ -199,9 +204,8 @@ struct NotesListView: View {
         }
         ToolbarItem {
             Button {
-                // Neben der markierten Notiz: gleicher Ordner. Sonst ohne Ordner.
-                let folder = selection.count == 1 ? selection.first.flatMap(folderStore.folderID(for:)) : nil
-                createNote(in: folder)
+                // Markierter Ordner oder Ordner der markierten Notiz. Sonst ohne Ordner.
+                createNote(in: selection.count == 1 ? selection.first.flatMap(folderForNewNote) : nil)
             } label: {
                 Label(String(localized: "notes.new"), systemImage: "square.and.pencil")
             }
@@ -236,8 +240,9 @@ struct NotesListView: View {
     }
 
     private func dragTitle(for note: Note) -> String {
-        guard selection.contains(note.id), selection.count > 1 else { return note.title }
-        return String(format: String(localized: "notes.selection.count"), selection.count)
+        let count = selectedNoteIDs.count
+        guard selectedNoteIDs.contains(note.id), count > 1 else { return note.title }
+        return String(format: String(localized: "notes.selection.count"), count)
     }
 
     // MARK: - Rechtsklick auf eine oder mehrere Notizen
@@ -245,7 +250,17 @@ struct NotesListView: View {
     @ViewBuilder
     private func selectionMenu(for ids: Set<UUID>) -> some View {
         let notes = store.notes.filter { ids.contains($0.id) }
-        if notes.isEmpty {
+        let folders = folderStore.folders.filter { ids.contains($0.id) }
+        if notes.isEmpty, let folder = folders.first {
+            Button(String(format: String(localized: "notes.folders.newNoteIn"), folder.name)) {
+                createNote(in: folder.id)
+            }
+            Button(String(localized: "notes.folders.new")) { folderPrompt = .create(movingNotes: []) }
+            Divider()
+            Button(String(localized: "notes.folders.deleteShort"), role: .destructive) {
+                folderPrompt = .delete(folder)
+            }
+        } else if notes.isEmpty {
             Button(String(localized: "notes.folders.new")) { folderPrompt = .create(movingNotes: []) }
         } else {
             let allFavorite = notes.allSatisfy { favoriteIDs.contains($0.id) }
@@ -258,10 +273,10 @@ struct NotesListView: View {
             if let note = notes.first, notes.count == 1 {
                 quickNoteButton(for: note)
             }
-            let folders = Set(notes.map { folderStore.folderID(for: $0.id) })
+            let current = Set(notes.map { folderStore.folderID(for: $0.id) })
             NotesMoveToFolderMenu(
                 folders: folderStore.folders,
-                current: folders.count == 1 ? .some(folders.first ?? nil) : .none,
+                current: current.count == 1 ? .some(current.first ?? nil) : .none,
                 move: { folderStore.move(noteIDs: notes.map(\.id), to: $0) },
                 newFolder: { folderPrompt = .create(movingNotes: notes.map(\.id)) }
             )
@@ -293,6 +308,11 @@ struct NotesListView: View {
     }
 
     // MARK: - Aktionen
+
+    /// Eine markierte Zeile ist ein Ordner (dann dieser) oder eine Notiz (dann ihr Ordner).
+    private func folderForNewNote(_ id: UUID) -> UUID? {
+        folderStore.folders.contains { $0.id == id } ? id : folderStore.folderID(for: id)
+    }
 
     private func createNote(in folderID: UUID?) {
         let note = store.create()
@@ -326,18 +346,22 @@ struct NotesListView: View {
         Set(collapsedRaw.split(separator: ",").map(String.init))
     }
 
-    private func expanded(_ folder: NoteFolder) -> Binding<Bool> {
+    private func expanded(_ key: String) -> Binding<Bool> {
         Binding(
-            get: { !collapsed.contains(folder.id.uuidString) },
-            set: { setExpanded(folder.id, $0) }
+            get: { !collapsed.contains(key) },
+            set: { setExpanded(key, $0) }
         )
     }
 
     private func setExpanded(_ id: UUID, _ isExpanded: Bool) {
+        setExpanded(id.uuidString, isExpanded)
+    }
+
+    private func setExpanded(_ key: String, _ isExpanded: Bool) {
         var set = collapsed
-        if isExpanded { set.remove(id.uuidString) } else { set.insert(id.uuidString) }
+        if isExpanded { set.remove(key) } else { set.insert(key) }
         // Nur Ordner, die es noch gibt — gelöschte fallen beim nächsten Umschalten heraus.
-        let known = Set(folderStore.folders.map(\.id.uuidString))
+        let known = Set(folderStore.folders.map(\.id.uuidString) + [Self.unfiledKey])
         collapsedRaw = set.filter(known.contains).sorted().joined(separator: ",")
     }
 }

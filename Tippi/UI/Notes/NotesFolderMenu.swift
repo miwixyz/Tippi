@@ -41,13 +41,13 @@ struct NoteDragItem: Codable, Transferable {
     }
 }
 
-/// Ordner als Zeile in der Seitenleiste: Ziel zum Ablegen, Rechtsklick für „Neue Notiz hier“ und Löschen.
+/// Ordner als Zeile in der Seitenleiste und Ziel zum Ablegen. Das Rechtsklick-Menü kommt aus der Liste
+/// (`NotesListView.selectionMenu`): Ein eigenes `.contextMenu` an der Zeile überdeckt die Liste und blieb leer
+/// (Michaels Test 02.12.).
 struct NotesFolderRow: View {
     let folder: NoteFolder
     let count: Int
     let drop: ([NoteDragItem]) -> Bool
-    let newNote: () -> Void
-    let delete: () -> Void
     @State private var isTargeted = false
 
     var body: some View {
@@ -65,24 +65,30 @@ struct NotesFolderRow: View {
         .padding(.vertical, 1)
         .background(RoundedRectangle(cornerRadius: 5).fill(Color.accentColor.opacity(isTargeted ? 0.2 : 0)))
         .dropDestination(for: NoteDragItem.self) { items, _ in drop(items) } isTargeted: { isTargeted = $0 }
-        .contextMenu {
-            Button(String(format: String(localized: "notes.folders.newNoteIn"), folder.name), action: newNote)
-            Divider()
-            Button(String(localized: "notes.folders.deleteShort"), role: .destructive, action: delete)
-        }
         .accessibilityLabel(Text(String(format: String(localized: "notes.folders.rowLabel"), folder.name, count)))
     }
 }
 
-/// Kopf des Bereichs „Ohne Ordner“: Hier abgelegte Notizen verlassen ihren Ordner.
-struct NotesUnfiledHeader: View {
+/// Zeile „Ohne Ordner“: Hier abgelegte Notizen verlassen ihren Ordner. Eine echte Zeile wie die Ordner,
+/// keine Abschnitts-Überschrift — Überschriften der Seitenleiste nehmen kein Ablegen an (Michaels Test 02.12.).
+struct NotesUnfiledRow: View {
+    let count: Int
     let drop: ([NoteDragItem]) -> Bool
     @State private var isTargeted = false
 
     var body: some View {
-        Text(String(localized: "notes.folders.unfiled"))
-            .frame(maxWidth: .infinity, alignment: .leading)
+        HStack(spacing: 6) {
+            Label(String(localized: "notes.folders.unfiled"), systemImage: isTargeted ? "tray.fill" : "tray")
+                .font(FamilyTheme.font(.callout))
+                .lineLimit(1)
+            Spacer(minLength: 4)
+            Text("\(count)")
+                .font(FamilyTheme.font(.caption))
+                .foregroundStyle(.secondary)
+                .monospacedDigit()
+        }
             .contentShape(Rectangle())
+            .padding(.vertical, 1)
             .background(RoundedRectangle(cornerRadius: 5).fill(Color.accentColor.opacity(isTargeted ? 0.2 : 0)))
             .dropDestination(for: NoteDragItem.self) { items, _ in drop(items) } isTargeted: { isTargeted = $0 }
     }
