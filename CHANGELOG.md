@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+### Neu
+- **Ordner in der Seitenleiste, Notizen per Ziehen verschieben.** Die Ordner stehen jetzt als aufklappbare Gruppen in der Notizliste, mit Pfeil zum Auf- und Zuklappen (wird gemerkt) und der Anzahl der Notizen. Darunter steht „Ohne Ordner“. Mehrere Notizen markierst du mit command- oder shift-Klick und ziehst sie auf einen Ordner oder zurück nach „Ohne Ordner“. Rechtsklick wirkt auf alle markierten Notizen: verschieben, Favorit, löschen (mit Rückfrage und Anzahl). „Neuer Ordner“ steht unten in der Leiste, Rechtsklick auf einen Ordner bietet „Neue Notiz in …“ und „Ordner löschen …“. Eine neue Notiz landet im Ordner der gerade markierten Notiz. Die Ordnerauswahl oben in der Liste entfällt.
+
+### Intern
+- `NoteFolderChange.move(notes:folder:)` verschiebt mehrere Notizen in einem Schreibvorgang. Gezogen wird `NoteDragItem` (nur Kennungen) als eigener Typ `dev.mwlr.tippi.note-ids` (Info.plist `UTExportedTypeDeclarations`), damit nichts als Text in anderen Apps landet; beim Ablegen zählen nur bestehende Notizen. `NotesRootView` hält eine Mehrfachauswahl, der Editor zeigt nur bei genau einer Notiz etwas. Zeile ausgelagert nach `NoteRowView`. Neue Tests: Mehrfach-Verschieben, Ziehen/Ablegen (3). 1048 Tests gesamt.
+
 ## [2.51.0] — 2026-12-02
 
 ### Neu

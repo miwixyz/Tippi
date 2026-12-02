@@ -6,7 +6,8 @@ import SwiftUI
 /// sync model agreed for v1 (see `NotesStore`).
 struct NotesRootView: View {
     @ObservedObject private var store = NotesStore.shared
-    @State private var selectedNoteID: UUID?
+    /// Mehrfachauswahl seit den Ordnern (2026-12-02); der Editor zeigt nur bei genau einer Notiz etwas.
+    @State private var selection: Set<UUID> = []
     @State private var isPinned: Bool = NotesPreferences.isPinned
     @State private var columnVisibility: NavigationSplitViewVisibility =
         NotesSettings.isSidebarVisible ? .all : .detailOnly
@@ -26,12 +27,18 @@ struct NotesRootView: View {
 
     var body: some View {
         NavigationSplitView(columnVisibility: $columnVisibility) {
-            NotesListView(store: store, selectedNoteID: $selectedNoteID)
+            NotesListView(store: store, selection: $selection)
                 .navigationSplitViewColumnWidth(min: 180, ideal: 220, max: 320)
         } detail: {
-            if let id = selectedNoteID, let note = store.notes.first(where: { $0.id == id }) {
+            if selection.count == 1, let id = selection.first, let note = store.notes.first(where: { $0.id == id }) {
                 NotesEditorView(store: store, note: note)
                     .id(note.id) // forces the editor's @State to reset when switching notes
+            } else if selection.count > 1 {
+                ContentUnavailableView(
+                    String(format: String(localized: "notes.selection.count"), selection.count),
+                    systemImage: "square.stack",
+                    description: Text(String(localized: "notes.selection.subtitle"))
+                )
             } else {
                 ContentUnavailableView(
                     String(localized: "notes.empty.title"),
@@ -43,16 +50,16 @@ struct NotesRootView: View {
         .onAppear {
             store.refresh()
             if let requested = Self.requestedNoteID {
-                selectedNoteID = requested
+                selection = [requested]
                 Self.requestedNoteID = nil
-            } else if selectedNoteID == nil {
-                selectedNoteID = store.notes.first?.id
+            } else if selection.isEmpty, let first = store.notes.first?.id {
+                selection = [first]
             }
         }
         // „Im Notizfenster öffnen“ from the quick-notes popover while this window already exists.
         .onReceive(NotificationCenter.default.publisher(for: .selectNote)) { _ in
             if let requested = Self.requestedNoteID {
-                selectedNoteID = requested
+                selection = [requested]
                 Self.requestedNoteID = nil
             }
         }

@@ -242,7 +242,7 @@ final class DebugBridge {
         return win
     }
 
-    /// Notizliste mit Ordnerauswahl: drei Demo-Notizen, zwei Demo-Ordner, „Arbeit“ gewählt. Eigene Speicher in
+    /// Notizliste mit Ordnern in der Seitenleiste: drei Demo-Notizen, zwei Demo-Ordner („Arbeit“ mit zwei Notizen). Eigene Speicher in
     /// einem Unterordner der Kopie — nie die geteilten, damit das Bild keinen echten Inhalt zeigen kann (B5).
     private func notesFoldersWindow() -> NSWindow {
         let id = DebugCommand.notesFoldersWindow
@@ -262,9 +262,8 @@ final class DebugBridge {
             store.save(note)
             if inWork, let work { folders.move(noteID: note.id, to: work.id) }
         }
-        if let work { UserDefaults.standard.set(work.id.uuidString, forKey: "notes.selectedFolderID") }
-        let view = NotesListView(store: store, selectedNoteID: .constant(nil), folderStore: folders)
-            .frame(width: 280, height: 420)
+        let view = NotesListView(store: store, selection: .constant([]), folderStore: folders)
+            .frame(width: 300, height: 460)
         let win = NSWindow(contentViewController: NSHostingController(rootView: view))
         win.identifier = NSUserInterfaceItemIdentifier(id)
         win.isReleasedWhenClosed = false

@@ -79,5 +79,18 @@
             <string>Tippi</string>
         </dict>
     </dict>
+    <key>UTExportedTypeDeclarations</key>
+    <array>
+        <dict>
+            <key>UTTypeIdentifier</key>
+            <string>dev.mwlr.tippi.note-ids</string>
+            <key>UTTypeDescription</key>
+            <string>Tippi notes (drag and drop)</string>
+            <key>UTTypeConformsTo</key>
+            <array>
+                <string>public.data</string>
+            </array>
+        </dict>
+    </array>
 </dict>
 </plist>

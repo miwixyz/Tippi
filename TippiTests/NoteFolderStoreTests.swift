@@ -42,7 +42,7 @@ final class NoteFolderStoreTests: XCTestCase {
 
     func testUpdateKeepsTippAIFavoritesAndFolders() throws {
         try writeTippAIFile()
-        let result = NoteFolderFile.update(in: directory, applying: .move(note: note2, folder: folderB))
+        let result = NoteFolderFile.update(in: directory, applying: .move(notes: [note2], folder: folderB))
         guard case .success = result else { return XCTFail("Schreiben gescheitert: \(result)") }
 
         // Gegenprobe mit dem rohen JSON, unabhängig von Tippis Decoder.
@@ -94,7 +94,18 @@ final class NoteFolderStoreTests: XCTestCase {
 
     func testMoveIntoFolderDeletedElsewhereLeavesNoteWithoutFolder() {
         var document = NoteFolderDocument(folders: [], assignments: [note1.uuidString: folderA.uuidString], favorites: nil)
-        NoteFolderFile.apply(.move(note: note1, folder: folderA), to: &document)
+        NoteFolderFile.apply(.move(notes: [note1], folder: folderA), to: &document)
+        XCTAssertEqual(document.assignments, [:])
+    }
+
+    func testMoveSeveralNotesAtOnce() {
+        var document = NoteFolderDocument(
+            folders: [NoteFolder(id: folderA, name: "A")],
+            assignments: [note2.uuidString: folderA.uuidString], favorites: nil
+        )
+        NoteFolderFile.apply(.move(notes: [note1, note2], folder: folderA), to: &document)
+        XCTAssertEqual(document.assignments, [note1.uuidString: folderA.uuidString, note2.uuidString: folderA.uuidString])
+        NoteFolderFile.apply(.move(notes: [note1, note2], folder: nil), to: &document)
         XCTAssertEqual(document.assignments, [:])
     }
 
@@ -108,5 +119,20 @@ final class NoteFolderStoreTests: XCTestCase {
         XCTAssertEqual(NoteFolderFile.validatedName("  Ein\nOrdner  "), "Ein Ordner")
         XCTAssertEqual(NoteFolderFile.validatedName(String(repeating: "x", count: 100)).count, 80)
         XCTAssertEqual(NoteFolderFile.validatedName("   "), "")
+    }
+
+    // MARK: - Ziehen und Ablegen
+
+    func testDragTakesWholeSelectionOnlyWhenGrabbedNoteIsSelected() {
+        let order = [note2, note1, folderA]
+        XCTAssertEqual(NoteDragItem.dragging(note1, selection: [note1, note2], order: order).ids, [note2, note1])
+        XCTAssertEqual(NoteDragItem.dragging(folderA, selection: [note1, note2], order: order).ids, [folderA])
+        XCTAssertEqual(NoteDragItem.dragging(note1, selection: [note1], order: order).ids, [note1])
+    }
+
+    func testDropKeepsOnlyExistingNotesOnce() {
+        let items = [NoteDragItem(ids: [note1, UUID(), note1]), NoteDragItem(ids: [note2])]
+        XCTAssertEqual(NoteDragItem.noteIDs(in: items, existing: [note1, note2]), [note1, note2])
+        XCTAssertEqual(NoteDragItem.noteIDs(in: items, existing: []), [])
     }
 }

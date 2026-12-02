@@ -2,10 +2,16 @@ import SwiftUI
 
 /// Note list with new/delete. Deletion always confirms first — permanent,
 /// no trash in v1 (agreed feature scope, 2026-09-13).
+///
+/// Ordner (Michael, 2026-12-02): als aufklappbare Gruppen in der Seitenleiste, geteilt mit TippAI
+/// (`NoteFolderStore`). Mehrere Notizen markierbar (⌘/⇧-Klick), per Ziehen in einen Ordner oder in
+/// „Ohne Ordner“ zurück; Rechtsklick wirkt auf die ganze Auswahl.
 struct NotesListView: View {
     @ObservedObject var store: NotesStore
-    @Binding var selectedNoteID: UUID?
-    @State private var noteToDelete: Note?
+    @Binding var selection: Set<UUID>
+    /// Von außen setzbar nur für die Demo-Ansicht der Bild-Testkopie (`DebugBridge.notesFoldersWindow`).
+    @ObservedObject var folderStore = NoteFolderStore.shared
+    @State private var notesToDelete: [Note] = []
     // Mirrors `NotesPreferences.favoriteIDs` locally so toggling a star
     // re-renders immediately — the preference itself isn't `@Published`.
     @State private var favoriteIDs: Set<UUID> = NotesPreferences.favoriteIDs
@@ -17,16 +23,9 @@ struct NotesListView: View {
     @State private var fileTasks: PorterFileTasks.State?
     /// Volltextsuche (Michael, 2026-11-26), Logik in `NoteSearch`.
     @State private var searchText = ""
-    /// Ordner, geteilt mit TippAI (Michael, 2026-12-02), Logik in `NoteFolderStore`.
-    /// Von außen setzbar nur für die Demo-Ansicht der Bild-Testkopie (`DebugBridge.notesFoldersWindow`).
-    @ObservedObject var folderStore = NoteFolderStore.shared
-    @AppStorage("notes.selectedFolderID") private var selectedFolderRaw = ""
+    /// Zugeklappte Ordner, kommagetrennte Kennungen. Neue Ordner sind aufgeklappt.
+    @AppStorage("notes.collapsedFolderIDs") private var collapsedRaw = ""
     @State private var folderPrompt: NotesFolderPrompt?
-
-    /// `nil` = „Alle Notizen“, auch wenn der gemerkte Ordner inzwischen gelöscht wurde.
-    private var selectedFolder: NoteFolder? {
-        folderStore.folders.first { $0.id.uuidString == selectedFolderRaw }
-    }
 
     private var searchTerms: [String] { NoteSearch.terms(searchText) }
     private var isSearching: Bool { !searchTerms.isEmpty }
@@ -39,34 +38,57 @@ struct NotesListView: View {
 
     private var sortedNotes: [Note] {
         let terms = searchTerms
-        var notes = terms.isEmpty ? store.notes : store.notes.filter { NoteSearch.matches($0.content, terms: terms) }
-        if let folderID = selectedFolder?.id {
-            notes = notes.filter { folderStore.folderID(for: $0.id) == folderID }
-        }
+        let notes = terms.isEmpty ? store.notes : store.notes.filter { NoteSearch.matches($0.content, terms: terms) }
         return NoteSortOrder.sorted(notes, by: sortOrder, reversed: sortReversed)
     }
 
-    private var favoriteNotes: [Note] {
-        sortedNotes.filter { favoriteIDs.contains($0.id) }
+    private var favoriteNotes: [Note] { sortedNotes.filter { favoriteIDs.contains($0.id) } }
+    private var otherNotes: [Note] { sortedNotes.filter { !favoriteIDs.contains($0.id) } }
+
+    /// Ordnerbaum nur ohne Suche: Treffer stehen wie bisher flach untereinander.
+    private var showsFolders: Bool { !isSearching && !folderStore.folders.isEmpty }
+
+    private func notes(in folder: NoteFolder) -> [Note] {
+        sortedNotes.filter { folderStore.folderID(for: $0.id) == folder.id }
     }
 
-    private var otherNotes: [Note] {
-        sortedNotes.filter { !favoriteIDs.contains($0.id) }
+    /// Ohne Ordner; Favoriten stehen oben schon in ihrem eigenen Abschnitt.
+    private var unfiledNotes: [Note] {
+        otherNotes.filter { folderStore.folderID(for: $0.id) == nil }
     }
 
     var body: some View {
-        List(selection: $selectedNoteID) {
-            // No section headers at all while nothing is starred yet — the
-            // common case on first use should look exactly like before.
-            if favoriteNotes.isEmpty {
-                ForEach(sortedNotes) { row(for: $0) }
+        List(selection: $selection) {
+            if !favoriteNotes.isEmpty {
+                Section(String(localized: "notes.section.favorites")) { rows(favoriteNotes) }
+            }
+            if showsFolders {
+                Section(String(localized: "notes.folders.section")) {
+                    ForEach(folderStore.folders) { folder in
+                        DisclosureGroup(isExpanded: expanded(folder)) {
+                            rows(notes(in: folder))
+                        } label: {
+                            NotesFolderRow(
+                                folder: folder,
+                                count: notes(in: folder).count,
+                                drop: { drop($0, into: folder.id) },
+                                newNote: { createNote(in: folder.id) },
+                                delete: { folderPrompt = .delete(folder) }
+                            )
+                        }
+                    }
+                }
+                Section {
+                    rows(unfiledNotes)
+                } header: {
+                    NotesUnfiledHeader(drop: { drop($0, into: nil) })
+                }
+            } else if favoriteNotes.isEmpty {
+                // No section headers at all while nothing is starred and there are no
+                // folders — the common case on first use should look exactly like before.
+                rows(sortedNotes)
             } else {
-                Section(String(localized: "notes.section.favorites")) {
-                    ForEach(favoriteNotes) { row(for: $0) }
-                }
-                Section(String(localized: "notes.section.all")) {
-                    ForEach(otherNotes) { row(for: $0) }
-                }
+                Section(String(localized: "notes.section.all")) { rows(otherNotes) }
             }
             if let fileTasks, !isSearching {
                 FileTasksSection(state: fileTasks)
@@ -74,13 +96,21 @@ struct NotesListView: View {
         }
         .scrollContentBackground(.hidden)
         .searchable(text: $searchText, placement: .sidebar, prompt: Text(String(localized: "notes.search.prompt")))
-        .safeAreaInset(edge: .top, spacing: 0) {
-            NotesFolderMenu(
-                folders: folderStore.folders,
-                selected: selectedFolder,
-                select: { selectedFolderRaw = $0?.id.uuidString ?? "" },
-                prompt: { folderPrompt = $0 }
-            )
+        .contextMenu(forSelectionType: UUID.self) { ids in selectionMenu(for: ids) }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            HStack {
+                Button {
+                    folderPrompt = .create(movingNotes: [])
+                } label: {
+                    Label(String(localized: "notes.folders.newButton"), systemImage: "folder.badge.plus")
+                        .font(FamilyTheme.font(.callout))
+                }
+                .buttonStyle(.borderless)
+                .help(String(localized: "notes.folders.newButton.help"))
+                Spacer()
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 6)
         }
         .overlay {
             if isSearching && sortedNotes.isEmpty {
@@ -89,23 +119,14 @@ struct NotesListView: View {
                     systemImage: "magnifyingglass",
                     description: Text(String(localized: "notes.search.empty.subtitle"))
                 )
-            } else if selectedFolder != nil && sortedNotes.isEmpty {
-                ContentUnavailableView(
-                    String(localized: "notes.folders.empty.title"),
-                    systemImage: "folder",
-                    description: Text(String(localized: "notes.folders.empty.subtitle"))
-                )
             }
         }
         .notesFolderPrompts(
             prompt: $folderPrompt,
             store: folderStore,
-            didCreate: { folder, noteID in
-                if let noteID {
-                    folderStore.move(noteID: noteID, to: folder.id)
-                } else {
-                    selectedFolderRaw = folder.id.uuidString
-                }
+            didCreate: { folder, noteIDs in
+                if !noteIDs.isEmpty { folderStore.move(noteIDs: noteIDs, to: folder.id) }
+                setExpanded(folder.id, true)
             }
         )
         // Ordner können in TippAI geändert worden sein: wie die Notizen neu lesen.
@@ -137,154 +158,186 @@ struct NotesListView: View {
         }
         .onChange(of: sortOrder) { _, value in NotesPreferences.sortOrder = value }
         .onChange(of: sortReversed) { _, value in NotesPreferences.sortReversed = value }
-        .toolbar {
-            ToolbarItem {
-                Menu {
-                    Picker(String(localized: "notes.sort.by"), selection: $sortOrder) {
-                        ForEach(NoteSortOrder.allCases) { order in
-                            Text(order.label).tag(order)
-                        }
-                    }
-                    .pickerStyle(.inline)
-                    Toggle(String(localized: "notes.sort.reversed"), isOn: $sortReversed)
-                } label: {
-                    Label(String(localized: "notes.sort"), systemImage: "arrow.up.arrow.down")
-                }
-                .help(String(localized: "notes.sort.help"))
-            }
-            ToolbarItem {
-                Button {
-                    let note = store.create()
-                    // Neue Notiz landet im gewählten Ordner, sonst wäre sie sofort unsichtbar.
-                    if let folderID = selectedFolder?.id {
-                        folderStore.move(noteID: note.id, to: folderID)
-                    }
-                    selectedNoteID = note.id
-                } label: {
-                    Label(String(localized: "notes.new"), systemImage: "square.and.pencil")
-                }
-                .help(String(localized: "notes.new.help"))
-            }
-        }
+        .toolbar { toolbarContent }
         .alert(
-            String(localized: "notes.delete.confirm.title"),
+            deleteTitle,
             isPresented: Binding(
-                get: { noteToDelete != nil },
-                set: { isPresented in if !isPresented { noteToDelete = nil } }
+                get: { !notesToDelete.isEmpty },
+                set: { isPresented in if !isPresented { notesToDelete = [] } }
             )
         ) {
             Button(String(localized: "notes.delete.confirm.cancel"), role: .cancel) {
-                noteToDelete = nil
+                notesToDelete = []
             }
             Button(String(localized: "notes.delete.confirm.ok"), role: .destructive) {
-                if let note = noteToDelete {
-                    if selectedNoteID == note.id { selectedNoteID = nil }
+                for note in notesToDelete {
+                    selection.remove(note.id)
                     store.delete(note)
                 }
-                noteToDelete = nil
+                notesToDelete = []
             }
         } message: {
             Text(String(localized: "notes.delete.confirm.body"))
         }
     }
 
+    @ToolbarContentBuilder
+    private var toolbarContent: some ToolbarContent {
+        ToolbarItem {
+            Menu {
+                Picker(String(localized: "notes.sort.by"), selection: $sortOrder) {
+                    ForEach(NoteSortOrder.allCases) { order in
+                        Text(order.label).tag(order)
+                    }
+                }
+                .pickerStyle(.inline)
+                Toggle(String(localized: "notes.sort.reversed"), isOn: $sortReversed)
+            } label: {
+                Label(String(localized: "notes.sort"), systemImage: "arrow.up.arrow.down")
+            }
+            .help(String(localized: "notes.sort.help"))
+        }
+        ToolbarItem {
+            Button {
+                // Neben der markierten Notiz: gleicher Ordner. Sonst ohne Ordner.
+                let folder = selection.count == 1 ? selection.first.flatMap(folderStore.folderID(for:)) : nil
+                createNote(in: folder)
+            } label: {
+                Label(String(localized: "notes.new"), systemImage: "square.and.pencil")
+            }
+            .help(String(localized: "notes.new.help"))
+        }
+    }
+
+    private var deleteTitle: String {
+        notesToDelete.count > 1
+            ? String(format: String(localized: "notes.delete.confirm.titleMany"), notesToDelete.count)
+            : String(localized: "notes.delete.confirm.title")
+    }
+
+    private func rows(_ notes: [Note]) -> some View {
+        let order = sortedNotes.map(\.id)
+        return ForEach(notes) { note in
+            NoteRowView(
+                note: note,
+                searchTerms: searchTerms,
+                sortOrder: sortOrder,
+                isFavorite: favoriteIDs.contains(note.id),
+                isQuickNote: quickNoteIDs.contains(note.id),
+                toggleFavorite: { toggleFavorites([note.id]) }
+            )
+            .tag(note.id)
+            .draggable(NoteDragItem.dragging(note.id, selection: selection, order: order)) {
+                Label(dragTitle(for: note), systemImage: "note.text")
+                    .padding(6)
+                    .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 6))
+            }
+        }
+    }
+
+    private func dragTitle(for note: Note) -> String {
+        guard selection.contains(note.id), selection.count > 1 else { return note.title }
+        return String(format: String(localized: "notes.selection.count"), selection.count)
+    }
+
+    // MARK: - Rechtsklick auf eine oder mehrere Notizen
+
     @ViewBuilder
-    private func row(for note: Note) -> some View {
-        let isFavorite = favoriteIDs.contains(note.id)
+    private func selectionMenu(for ids: Set<UUID>) -> some View {
+        let notes = store.notes.filter { ids.contains($0.id) }
+        if notes.isEmpty {
+            Button(String(localized: "notes.folders.new")) { folderPrompt = .create(movingNotes: []) }
+        } else {
+            let allFavorite = notes.allSatisfy { favoriteIDs.contains($0.id) }
+            Button {
+                toggleFavorites(notes.map(\.id), makeFavorite: !allFavorite)
+            } label: {
+                Label(String(localized: allFavorite ? "notes.unfavorite" : "notes.favorite"),
+                      systemImage: allFavorite ? "star.slash" : "star")
+            }
+            if let note = notes.first, notes.count == 1 {
+                quickNoteButton(for: note)
+            }
+            let folders = Set(notes.map { folderStore.folderID(for: $0.id) })
+            NotesMoveToFolderMenu(
+                folders: folderStore.folders,
+                current: folders.count == 1 ? .some(folders.first ?? nil) : .none,
+                move: { folderStore.move(noteIDs: notes.map(\.id), to: $0) },
+                newFolder: { folderPrompt = .create(movingNotes: notes.map(\.id)) }
+            )
+            Button(role: .destructive) {
+                notesToDelete = notes
+            } label: {
+                Label(notes.count == 1 ? String(localized: "notes.delete")
+                      : String(format: String(localized: "notes.deleteMany"), notes.count),
+                      systemImage: "trash")
+            }
+        }
+    }
+
+    private func quickNoteButton(for note: Note) -> some View {
         let isQuickNote = quickNoteIDs.contains(note.id)
         let quickNotesFull = NotesPreferences.quickNotes(ids: quickNoteIDs, in: store.notes).count
             >= NotesPreferences.maxQuickNotes
-        HStack(alignment: .top, spacing: 4) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(NoteSearch.highlighted(note.title, terms: searchTerms))
-                    .font(FamilyTheme.font(.callout))
-                    .lineLimit(1)
-                // Nur während der Suche: Ausschnitt ab dem ersten Treffer im Text unter dem Titel.
-                if isSearching {
-                    let body = note.content
-                        .split(separator: "\n", omittingEmptySubsequences: true)
-                        .dropFirst()
-                        .joined(separator: " ")
-                    if !body.isEmpty {
-                        Text(NoteSearch.highlighted(NoteSearch.excerpt(body, terms: searchTerms), terms: searchTerms))
-                            .font(FamilyTheme.font(.caption))
-                            .foregroundStyle(.secondary)
-                            .lineLimit(2)
-                    }
-                }
-                Group {
-                    if sortOrder == .created {
-                        Text(String(format: String(localized: "notes.sort.createdDate"),
-                                    note.createdAt.formatted(.relative(presentation: .numeric))))
-                    } else {
-                        Text(note.modifiedAt, format: .relative(presentation: .numeric))
-                    }
-                }
-                    .font(FamilyTheme.font(.caption2))
-                    .foregroundStyle(.secondary)
-            }
-            Spacer(minLength: 4)
-            if isQuickNote {
-                Image(systemName: "menubar.rectangle")
-                    .foregroundStyle(.secondary)
-                    .help(String(localized: "notes.quick.badge"))
-                    .accessibilityLabel(Text(String(localized: "notes.quick.badge")))
-            }
-            Button {
-                toggleFavorite(note)
-            } label: {
-                Image(systemName: isFavorite ? "star.fill" : "star")
-                    .foregroundStyle(isFavorite ? Color.yellow : Color.secondary.opacity(0.5))
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel(Text(String(localized: isFavorite ? "notes.unfavorite" : "notes.favorite")))
-            .help(String(localized: isFavorite ? "notes.unfavorite" : "notes.favorite"))
+        return Button {
+            NotesPreferences.toggleQuickNote(note.id, existing: Set(store.notes.map(\.id)))
+            quickNoteIDs = NotesPreferences.quickNoteIDs
+        } label: {
+            Label(
+                String(localized: isQuickNote ? "notes.quick.remove"
+                       : quickNotesFull ? "notes.quick.full" : "notes.quick.add"),
+                systemImage: "menubar.rectangle"
+            )
         }
-        .tag(note.id)
-        .contextMenu {
-            Button {
-                toggleFavorite(note)
-            } label: {
-                Label(
-                    String(localized: isFavorite ? "notes.unfavorite" : "notes.favorite"),
-                    systemImage: isFavorite ? "star.slash" : "star"
-                )
-            }
-            Button {
-                toggleQuickNote(note)
-            } label: {
-                Label(
-                    String(localized: isQuickNote ? "notes.quick.remove"
-                           : quickNotesFull ? "notes.quick.full" : "notes.quick.add"),
-                    systemImage: "menubar.rectangle"
-                )
-            }
-            .disabled(!isQuickNote && quickNotesFull)
-            moveToFolderMenu(for: note)
-            Button(role: .destructive) {
-                noteToDelete = note
-            } label: {
-                Label(String(localized: "notes.delete"), systemImage: "trash")
-            }
-        }
+        .disabled(!isQuickNote && quickNotesFull)
     }
 
-    private func moveToFolderMenu(for note: Note) -> some View {
-        NotesMoveToFolderMenu(
-            folders: folderStore.folders,
-            current: folderStore.folderID(for: note.id),
-            move: { folderStore.move(noteID: note.id, to: $0) },
-            newFolder: { folderPrompt = .create(movingNote: note.id) }
+    // MARK: - Aktionen
+
+    private func createNote(in folderID: UUID?) {
+        let note = store.create()
+        if let folderID {
+            folderStore.move(noteID: note.id, to: folderID)
+            setExpanded(folderID, true)
+        }
+        selection = [note.id]
+    }
+
+    /// Ablegen auf einem Ordner (oder `nil` = „Ohne Ordner“). Nur Kennungen bestehender Notizen zählen.
+    private func drop(_ items: [NoteDragItem], into folderID: UUID?) -> Bool {
+        let ids = NoteDragItem.noteIDs(in: items, existing: Set(store.notes.map(\.id)))
+        guard !ids.isEmpty else { return false }
+        folderStore.move(noteIDs: ids, to: folderID)
+        if let folderID { setExpanded(folderID, true) }
+        return true
+    }
+
+    /// Ein Stern schaltet um; im Rechtsklick-Menü für mehrere gilt „alle an“ bzw. „alle aus“.
+    private func toggleFavorites(_ ids: [UUID], makeFavorite: Bool? = nil) {
+        for id in ids where makeFavorite.map({ $0 != favoriteIDs.contains(id) }) ?? true {
+            NotesPreferences.toggleFavorite(id)
+        }
+        favoriteIDs = NotesPreferences.favoriteIDs
+    }
+
+    // MARK: - Auf- und Zuklappen
+
+    private var collapsed: Set<String> {
+        Set(collapsedRaw.split(separator: ",").map(String.init))
+    }
+
+    private func expanded(_ folder: NoteFolder) -> Binding<Bool> {
+        Binding(
+            get: { !collapsed.contains(folder.id.uuidString) },
+            set: { setExpanded(folder.id, $0) }
         )
     }
 
-    private func toggleQuickNote(_ note: Note) {
-        NotesPreferences.toggleQuickNote(note.id, existing: Set(store.notes.map(\.id)))
-        quickNoteIDs = NotesPreferences.quickNoteIDs
-    }
-
-    private func toggleFavorite(_ note: Note) {
-        NotesPreferences.toggleFavorite(note.id)
-        favoriteIDs = NotesPreferences.favoriteIDs
+    private func setExpanded(_ id: UUID, _ isExpanded: Bool) {
+        var set = collapsed
+        if isExpanded { set.remove(id.uuidString) } else { set.insert(id.uuidString) }
+        // Nur Ordner, die es noch gibt — gelöschte fallen beim nächsten Umschalten heraus.
+        let known = Set(folderStore.folders.map(\.id.uuidString))
+        collapsedRaw = set.filter(known.contains).sorted().joined(separator: ",")
     }
 }

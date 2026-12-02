@@ -35,7 +35,8 @@ struct NoteFolderDocument: Codable, Equatable, Sendable {
 enum NoteFolderChange: Equatable, Sendable {
     case create(NoteFolder)
     case delete(UUID)
-    case move(note: UUID, folder: UUID?)
+    /// Mehrere Notizen in einem Schreibvorgang (Ziehen und Ablegen, Mehrfachauswahl).
+    case move(notes: [UUID], folder: UUID?)
 }
 
 /// Lesen und Schreiben der Ordnerdatei, ohne Zustand — testbar ohne iCloud.
@@ -143,11 +144,14 @@ enum NoteFolderFile {
         case .delete(let id):
             document.folders.removeAll { $0.id == id }
             document.assignments = document.assignments.filter { $0.value != id.uuidString }
-        case .move(let note, let folder):
-            if let folder, document.folders.contains(where: { $0.id == folder }) {
-                document.assignments[note.uuidString] = folder.uuidString
-            } else {
-                document.assignments.removeValue(forKey: note.uuidString)
+        case .move(let notes, let folder):
+            let exists = folder.map { id in document.folders.contains { $0.id == id } } ?? false
+            for note in notes {
+                if let folder, exists {
+                    document.assignments[note.uuidString] = folder.uuidString
+                } else {
+                    document.assignments.removeValue(forKey: note.uuidString)
+                }
             }
         }
     }
@@ -242,8 +246,13 @@ final class NoteFolderStore: ObservableObject {
     }
 
     func move(noteID: UUID, to folderID: UUID?) {
-        guard assignments[noteID] != folderID else { return }
-        perform(.move(note: noteID, folder: folderID))
+        move(noteIDs: [noteID], to: folderID)
+    }
+
+    func move(noteIDs: [UUID], to folderID: UUID?) {
+        let changing = noteIDs.filter { assignments[$0] != folderID }
+        guard !changing.isEmpty else { return }
+        perform(.move(notes: changing, folder: folderID))
     }
 
     func waitForPendingWrites() async {
