@@ -2,7 +2,11 @@
 
 ## [2.51.0] — 2026-12-02
 
-- _Add release notes here._
+### Neu
+- **Ordner für Notizen, dieselben wie in TippAI.** Oben in der Notizliste wählst du „Alle Notizen“ oder einen Ordner, legst dort neue Ordner an oder löschst den gewählten. Rechtsklick auf eine Notiz → „In Ordner bewegen“ ordnet sie zu, eine neue Notiz landet im gerade gewählten Ordner. Tippi nutzt dieselbe Ordnerdatei wie TippAI im gemeinsamen iCloud-Ordner: Was du in einer App anlegst oder zuordnest, siehst du in der anderen. Ordner aus TippAI erscheinen, wenn du das Notizfenster öffnest oder Tippi wieder nach vorn holst. Einen Ordner zu löschen, löscht keine Notiz.
+
+### Intern
+- `NoteFolderStore` mit `NoteFolderFile` (Format von `TippAI/Storage/FolderStore.swift`, `.tippai-folders.json`, Version 1). Jede Änderung liest die Datei im selben koordinierten Schreibvorgang neu (`.forMerging`), damit TippAIs Ordner und Favoriten erhalten bleiben; `favorites` reicht Tippi unverändert weiter. Kaputte, zu große oder nur in iCloud liegende Dateien werden nie überschrieben (Meldung statt stillem Leerstand). Tippi räumt keine Zuordnungen auf, das bleibt bei TippAI. Bild-Testkopie: Demo-Ansicht `notizordner` mit festen Demo-Daten. Neue Tests: `NoteFolderStoreTests` (9). 1045 Tests gesamt.
 
 ## [2.50.0] — 2026-12-01
 

@@ -62,6 +62,7 @@ for anything that touches AI.
 
 ## What's in the box
 
+- **Note folders shared with TippAI (v2.51)** — pick a folder at the top of the note list, create or delete folders there, right-click a note to move it. Same folders as in TippAI, in both directions; deleting a folder never deletes notes.
 - **Snippet Search with ⌥⌘B (v2.50)** — a small window over any app with all your snippets, imported Espanso ones included. Type to search by name, trigger or text, Return inserts at the cursor. “More formal” (⌘1) and “more casual” (⌘2) rewrite a snippet with your AI first, and you see the result before it goes in.
 - **Every dictation in History (v2.49)** — with History on, short dictations and ones where AI cleanup was off or failed are kept too, labelled with the reason. Shows what the speech recognition really heard. Encrypted, opt-in as before.
 - **Sound after a dictation (v2.48)** — if you like, a short Tippi sound as soon as your dictation is in the text field. Off by default; no sound when the text only lands on the clipboard. Comes with the new app family icon.
