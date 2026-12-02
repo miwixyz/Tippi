@@ -163,6 +163,7 @@ Tippi/
 │       │                                   #   wird eigene Notiz (Kennung aus UUID+Text), nie geloescht
 │       ├── NotesUploadState.swift          # v2.43.0 — zählt Notizen, die iCloud > 60 s nicht hochgeladen hat (Editor-Fußzeile)
 │       ├── NoteCreationIndex.swift         # v2.31 — Erstellungsdatum je Notiz (.notes-created.json, mit TippAI geteilt) + NoteSortOrder
+│       ├── NoteFolderStore.swift           # 2.51 — Ordner (.tippai-folders.json, mit TippAI geteilt), koordiniertes Lesen+Schreiben
 │       ├── NotesLiveSync.swift             # v2.11.6 — NSMetadataQuery auf den Notes-Ordner.
 │       │                                   #   Meldet NUR Neues/Geaendertes. Abwesenheit einer Datei
 │       │                                   #   heisst im Ubiquity-Container auch „noch nicht geladen"
@@ -241,6 +242,7 @@ Tippi/
 │   │   ├── NotesWindowController.swift     # NSWindow, aktivierend (kein Panel wie Preview/Translate)
 │   │   ├── NotesRootView.swift             # Split View
 │   │   ├── NotesListView.swift             # Liste + Neu/Löschen (Bestätigungsdialog)
+│   │   ├── NotesFolderMenu.swift           # 2.51 — Ordnerauswahl, „In Ordner bewegen“, Anlegen/Löschen-Dialoge
 │   │   ├── FileTasksSection.swift          # 2.38 — Abschnitt „Datei-Aufgaben“ unter den Notizen
 │   │   ├── NotesEditorView.swift           # Autosave debounced, Wort-/Zeichenzähler
 │   │   ├── QuickNotesView.swift            # v2.34 — Schnellnotizen: Panel unter dem Menüleisten-Symbol, bis zu 3 Tabs
