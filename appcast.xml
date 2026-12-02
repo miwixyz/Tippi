@@ -3,6 +3,16 @@
     <channel>
         <title>Tippi</title>
         <item>
+            <title>2.51.0</title>
+            <pubDate>Wed, 02 Dec 2026 09:52:33 +0100</pubDate>
+            <sparkle:version>791</sparkle:version>
+            <sparkle:shortVersionString>2.51.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<meta charset="utf-8"><h3>Neu</h3><ul><li><b>Ordner für Notizen, dieselben wie in TippAI.</b> Oben in der Notizliste wählst du „Alle Notizen“ oder einen Ordner, legst dort neue Ordner an oder löschst den gewählten. Rechtsklick auf eine Notiz → „In Ordner bewegen“ ordnet sie zu, eine neue Notiz landet im gerade gewählten Ordner. Tippi nutzt dieselbe Ordnerdatei wie TippAI im gemeinsamen iCloud-Ordner: Was du in einer App anlegst oder zuordnest, siehst du in der anderen. Ordner aus TippAI erscheinen, wenn du das Notizfenster öffnest oder Tippi wieder nach vorn holst. Einen Ordner zu löschen, löscht keine Notiz.</li></ul>]]></description>
+            <enclosure url="https://github.com/miwixyz/Tippi/releases/download/v2.51.0/Tippi-2.51.0.dmg" length="27369633" type="application/octet-stream" sparkle:edSignature="ontcFeJENlNf8Y+L8pd0ARljOnYKqlvKZtxnbtL5F+FAj6/WRLC2FAVdH+He/z1awQOe/QBIxh9cCnn3etXfBA=="/>
+        </item>
+        <item>
             <title>2.50.0</title>
             <pubDate>Tue, 01 Dec 2026 18:36:56 +0100</pubDate>
             <sparkle:version>786</sparkle:version>
@@ -21,16 +31,6 @@
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
             <description><![CDATA[<meta charset="utf-8"><h3>Neu</h3><ul><li><b>Verlauf zeigt jetzt jedes Diktat, auch ungeglättete.</b> Bisher landeten nur Diktate im Verlauf, die die KI geglättet hatte. Jetzt kommen auch die übrigen dazu: zu kurz für die Glättung (unter 50 Zeichen), Glättung aus, fehlgeschlagen, leer oder als Plauderantwort verworfen. Sie heißen „Dictation unpolished“, statt des Anbieters steht der Grund (<code>too-short</code>, <code>off</code>, <code>failed</code>, <code>empty</code>, <code>conversational</code>). Damit lässt sich zählen, wo Fragezeichen fehlen: Eine Auswertung von 1.018 geglätteten Diktaten zeigte, dass die Glättung sie meist ergänzt, kurze Fragen gehen aber ungeglättet hinein. Wie bisher nur bei eingeschaltetem Verlauf, verschlüsselt.</li></ul>]]></description>
             <enclosure url="https://github.com/miwixyz/Tippi/releases/download/v2.49.0/Tippi-2.49.0.dmg" length="27293302" type="application/octet-stream" sparkle:edSignature="QgARaANFXzSsBkQIYg4Z5tQ7gBqWFdMWNS2jzQfbbJO7cqBtpbRnH534klQZscKPXwA/MC1pFFTOrDA5YMj3DA=="/>
-        </item>
-        <item>
-            <title>2.48.1</title>
-            <pubDate>Sat, 28 Nov 2026 21:11:02 +0100</pubDate>
-            <sparkle:version>776</sparkle:version>
-            <sparkle:shortVersionString>2.48.1</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description><![CDATA[<meta charset="utf-8"><h3>Behoben</h3><ul><li><b>Importierte Textbausteine verschwunden, ohne dass Tippi es zeigte.</b> Fehlte die Datei mit den importierten Espanso-Kürzeln, galten die Espanso-Dateien trotzdem als importiert: Kein Kürzel wirkte, nach „:“ kamen nur Emojis, und ein erneuter Import war nicht möglich (gemessen am 28.11. auf dem MacBook). Jetzt bietet Tippi die Dateien beim Start wieder zum Import an, und Einstellungen → Wörterbuch &amp; Snippets nennt, welche Dateien betroffen sind.</li></ul>]]></description>
-            <enclosure url="https://github.com/miwixyz/Tippi/releases/download/v2.48.1/Tippi-2.48.1.dmg" length="27813585" type="application/octet-stream" sparkle:edSignature="r/SkCVk1ebLyTmsN6GwjBSkbayoDKyT7rxyxi1RBpOx0DiKU5PvRNy+z7Q+psHHJYMfrvFJ+Ge6DRS7400bnCg=="/>
         </item>
     </channel>
 </rss>
