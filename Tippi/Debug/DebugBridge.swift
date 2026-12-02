@@ -242,6 +242,37 @@ final class DebugBridge {
         return win
     }
 
+    /// Notizliste mit Ordnerauswahl: drei Demo-Notizen, zwei Demo-Ordner, „Arbeit“ gewählt. Eigene Speicher in
+    /// einem Unterordner der Kopie — nie die geteilten, damit das Bild keinen echten Inhalt zeigen kann (B5).
+    private func notesFoldersWindow() -> NSWindow {
+        let id = DebugCommand.notesFoldersWindow
+        if let win = windows[id] { return win }
+        // Je Aufbau ein frischer Unterordner: `appearance` baut die Fenster neu, ein zweiter Lauf im selben
+        // Ordner legte „Arbeit“ ein zweites Mal an (gemessen 2026-12-02).
+        let demo = directory.appendingPathComponent("Ordner-Demo/\(UUID().uuidString)", isDirectory: true)
+        let store = NotesStore(directory: demo, refreshOnInit: false)
+        let folders = NoteFolderStore(directory: demo)
+        let work = folders.folders.first { $0.name == "Arbeit" } ?? folders.createFolder(named: "Arbeit")
+        if !folders.folders.contains(where: { $0.name == "Privat" }) { folders.createFolder(named: "Privat") }
+        for (text, inWork) in [("Kinostarts Dezember\nListe für den Newsletter", true),
+                               ("Einkauf\n- Milch\n- Brot", false),
+                               ("Besprechung Montag\nAgenda", true)] {
+            var note = store.create()
+            note.content = text
+            store.save(note)
+            if inWork, let work { folders.move(noteID: note.id, to: work.id) }
+        }
+        if let work { UserDefaults.standard.set(work.id.uuidString, forKey: "notes.selectedFolderID") }
+        let view = NotesListView(store: store, selectedNoteID: .constant(nil), folderStore: folders)
+            .frame(width: 280, height: 420)
+        let win = NSWindow(contentViewController: NSHostingController(rootView: view))
+        win.identifier = NSUserInterfaceItemIdentifier(id)
+        win.isReleasedWhenClosed = false
+        win.center()
+        windows[id] = win
+        return win
+    }
+
     /// Öffnet das eigene Fenster, wartet kurz und nimmt NUR dieses Fenster per ScreenCaptureKit auf. Das Fenster
     /// öffnet auch ohne Freigabe – `status` zeigt dann, dass es sich ohne Absturz aufbaut.
     private func snapshot(window id: String, id answerID: String) async -> [String: Any] {
@@ -250,6 +281,8 @@ final class DebugBridge {
             win = quickNotesWindow()
         } else if id == DebugCommand.fileTasksWindow {
             win = fileTasksWindow()
+        } else if id == DebugCommand.notesFoldersWindow {
+            win = notesFoldersWindow()
         } else if id == DebugCommand.popupWindow || id == DebugCommand.popupFullWindow {
             win = popupWindow(id)
         } else if let surface = DebugSurfaces.view(for: id) {

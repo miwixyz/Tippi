@@ -32,8 +32,12 @@ struct DebugCommand: Equatable, Sendable {
     /// Autovervollständigung, Notizen zeigen im echten Tippi echte Inhalte und fehlen bewusst.
     /// Wie `popupWindow`, aber mit dem Block der Schnellaktionen (Prüfung der Optik des ganzen Popups).
     static let popupFullWindow = "popupvoll"
+    /// Notizliste mit Ordnern (2026-12-02) — nur feste Demo-Notizen und -Ordner in einem eigenen Ordner der Kopie,
+    /// nie `NotesStore.shared` oder `NoteFolderStore.shared` (B5). „notizen“ bleibt gesperrt.
+    static let notesFoldersWindow = "notizordner"
     static let snapshotWindows: Set<String> =
-        Set([settingsWindow, helpWindow, aboutWindow, quickNotesWindow, fileTasksWindow, popupWindow, popupFullWindow])
+        Set([settingsWindow, helpWindow, aboutWindow, quickNotesWindow, fileTasksWindow, popupWindow, popupFullWindow,
+             notesFoldersWindow])
             .union(DebugSurfaces.ids)
     static let appearances: Set<String> = ["light", "dark", "system"]
 

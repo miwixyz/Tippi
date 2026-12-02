@@ -19,7 +19,7 @@ final class DebugCommandTests: XCTestCase {
     func testAcceptsDemoSurfaceWindows() {
         // Schwebende Oberflächen mit festen Demo-Inhalten im Code (B5), nie mit echten Daten.
         for window in ["popup", "popupvoll", "emojivorschlag", "emojipicker", "auswahlleiste", "uebersetzenbild",
-                       "toast", "aufnahme", "korrektur", "popupsprache", "vorschlag"] {
+                       "toast", "aufnahme", "korrektur", "popupsprache", "vorschlag", "notizordner"] {
             XCTAssertEqual(parse(#"{"v":1,"id":"a","cmd":"snapshot","window":"\#(window)"}"#)?.kind,
                            .snapshot(window: window), window)
         }

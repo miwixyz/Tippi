@@ -77,7 +77,8 @@ final class NotesStore: ObservableObject {
     /// container. A change in iCloud availability is picked up on the next
     /// `refresh()` (i.e. next time the Notes window opens) — consistent with
     /// the "refresh on open, not live" model above.
-    private var currentDirectory: URL = NotesStore.localFallbackDirectory
+    /// Lesbar für `NoteFolderStore`: die Ordnerdatei liegt neben den Notizen.
+    private(set) var currentDirectory: URL = NotesStore.localFallbackDirectory
     /// A refresh reads off-actor. Mutations made after it starts must win over
     /// that older disk snapshot, including deletions (which must not reappear).
     private var mutationRevision = 0

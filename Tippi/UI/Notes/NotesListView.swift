@@ -17,6 +17,16 @@ struct NotesListView: View {
     @State private var fileTasks: PorterFileTasks.State?
     /// Volltextsuche (Michael, 2026-11-26), Logik in `NoteSearch`.
     @State private var searchText = ""
+    /// Ordner, geteilt mit TippAI (Michael, 2026-12-02), Logik in `NoteFolderStore`.
+    /// Von außen setzbar nur für die Demo-Ansicht der Bild-Testkopie (`DebugBridge.notesFoldersWindow`).
+    @ObservedObject var folderStore = NoteFolderStore.shared
+    @AppStorage("notes.selectedFolderID") private var selectedFolderRaw = ""
+    @State private var folderPrompt: NotesFolderPrompt?
+
+    /// `nil` = „Alle Notizen“, auch wenn der gemerkte Ordner inzwischen gelöscht wurde.
+    private var selectedFolder: NoteFolder? {
+        folderStore.folders.first { $0.id.uuidString == selectedFolderRaw }
+    }
 
     private var searchTerms: [String] { NoteSearch.terms(searchText) }
     private var isSearching: Bool { !searchTerms.isEmpty }
@@ -29,7 +39,10 @@ struct NotesListView: View {
 
     private var sortedNotes: [Note] {
         let terms = searchTerms
-        let notes = terms.isEmpty ? store.notes : store.notes.filter { NoteSearch.matches($0.content, terms: terms) }
+        var notes = terms.isEmpty ? store.notes : store.notes.filter { NoteSearch.matches($0.content, terms: terms) }
+        if let folderID = selectedFolder?.id {
+            notes = notes.filter { folderStore.folderID(for: $0.id) == folderID }
+        }
         return NoteSortOrder.sorted(notes, by: sortOrder, reversed: sortReversed)
     }
 
@@ -61,6 +74,14 @@ struct NotesListView: View {
         }
         .scrollContentBackground(.hidden)
         .searchable(text: $searchText, placement: .sidebar, prompt: Text(String(localized: "notes.search.prompt")))
+        .safeAreaInset(edge: .top, spacing: 0) {
+            NotesFolderMenu(
+                folders: folderStore.folders,
+                selected: selectedFolder,
+                select: { selectedFolderRaw = $0?.id.uuidString ?? "" },
+                prompt: { folderPrompt = $0 }
+            )
+        }
         .overlay {
             if isSearching && sortedNotes.isEmpty {
                 ContentUnavailableView(
@@ -68,7 +89,35 @@ struct NotesListView: View {
                     systemImage: "magnifyingglass",
                     description: Text(String(localized: "notes.search.empty.subtitle"))
                 )
+            } else if selectedFolder != nil && sortedNotes.isEmpty {
+                ContentUnavailableView(
+                    String(localized: "notes.folders.empty.title"),
+                    systemImage: "folder",
+                    description: Text(String(localized: "notes.folders.empty.subtitle"))
+                )
             }
+        }
+        .notesFolderPrompts(
+            prompt: $folderPrompt,
+            store: folderStore,
+            didCreate: { folder, noteID in
+                if let noteID {
+                    folderStore.move(noteID: noteID, to: folder.id)
+                } else {
+                    selectedFolderRaw = folder.id.uuidString
+                }
+            }
+        )
+        // Ordner können in TippAI geändert worden sein: wie die Notizen neu lesen.
+        .onChange(of: store.hasLoaded, initial: true) { _, loaded in
+            if loaded { folderStore.refresh(in: store.currentDirectory) }
+        }
+        // iCloud an/aus wechselt den Notizordner und damit die Ordnerdatei.
+        .onChange(of: store.isUsingiCloud) { _, _ in
+            if store.hasLoaded { folderStore.refresh(in: store.currentDirectory) }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            if store.hasLoaded { folderStore.refresh(in: store.currentDirectory) }
         }
         // Datei-Aufgaben: beim Öffnen und beim Zurückkehren zu Tippi neu lesen, abseits des
         // Hauptthreads (koordiniertes Lesen kann auf iCloud warten). `nil` = Bereich ausblenden.
@@ -106,6 +155,10 @@ struct NotesListView: View {
             ToolbarItem {
                 Button {
                     let note = store.create()
+                    // Neue Notiz landet im gewählten Ordner, sonst wäre sie sofort unsichtbar.
+                    if let folderID = selectedFolder?.id {
+                        folderStore.move(noteID: note.id, to: folderID)
+                    }
                     selectedNoteID = note.id
                 } label: {
                     Label(String(localized: "notes.new"), systemImage: "square.and.pencil")
@@ -207,12 +260,22 @@ struct NotesListView: View {
                 )
             }
             .disabled(!isQuickNote && quickNotesFull)
+            moveToFolderMenu(for: note)
             Button(role: .destructive) {
                 noteToDelete = note
             } label: {
                 Label(String(localized: "notes.delete"), systemImage: "trash")
             }
         }
+    }
+
+    private func moveToFolderMenu(for note: Note) -> some View {
+        NotesMoveToFolderMenu(
+            folders: folderStore.folders,
+            current: folderStore.folderID(for: note.id),
+            move: { folderStore.move(noteID: note.id, to: $0) },
+            newFolder: { folderPrompt = .create(movingNote: note.id) }
+        )
     }
 
     private func toggleQuickNote(_ note: Note) {
