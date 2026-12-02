@@ -3,6 +3,16 @@
     <channel>
         <title>Tippi</title>
         <item>
+            <title>2.52.0</title>
+            <pubDate>Wed, 02 Dec 2026 11:33:21 +0100</pubDate>
+            <sparkle:version>800</sparkle:version>
+            <sparkle:shortVersionString>2.52.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<meta charset="utf-8"><h3>Neu</h3><ul><li><b>Ordner in der Seitenleiste, Notizen per Ziehen verschieben.</b> Die Ordner stehen jetzt als aufklappbare Gruppen in der Notizliste, mit Pfeil zum Auf- und Zuklappen (wird gemerkt) und der Anzahl der Notizen. Darunter steht „Ohne Ordner“. Mehrere Notizen markierst du mit command- oder shift-Klick und ziehst sie auf einen Ordner oder zurück nach „Ohne Ordner“. Rechtsklick wirkt auf alle markierten Notizen: verschieben, Favorit, löschen (mit Rückfrage und Anzahl). „Neuer Ordner“ steht unten in der Leiste, Rechtsklick auf einen Ordner bietet „Neue Notiz in …“ und „Ordner löschen …“. Ein Klick auf einen Ordner markiert ihn wie im Finder; eine neue Notiz landet im markierten Ordner oder im Ordner der markierten Notiz. Die Ordnerauswahl oben in der Liste entfällt.</li></ul>]]></description>
+            <enclosure url="https://github.com/miwixyz/Tippi/releases/download/v2.52.0/Tippi-2.52.0.dmg" length="30469787" type="application/octet-stream" sparkle:edSignature="+Xdf4Svy3wnPSCrKK++8qbo4AyGK4c6xB/yu5KHxw/0CdNoAkTe5Tp8/ZEVLvdywHWEqNd8FW/hEQVXDejEwCg=="/>
+        </item>
+        <item>
             <title>2.51.0</title>
             <pubDate>Wed, 02 Dec 2026 09:52:33 +0100</pubDate>
             <sparkle:version>791</sparkle:version>
@@ -21,16 +31,6 @@
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
             <description><![CDATA[<meta charset="utf-8"><h3>Neu</h3><ul><li><b>Bausteinsuche mit ⌥⌘B.</b> Aus jedem Programm öffnet sich ein kleines Fenster mit deinen Textbausteinen. Ein paar Buchstaben suchen nach Name, Kürzel und Text, ↑/↓ wählen, Return fügt den Baustein dort ein, wo der Cursor stand. Die Zwischenablage bleibt dabei erhalten.</li><li><b>„förmlicher“ und „lockerer“.</b> Beim ausgewählten Baustein formulieren zwei Knöpfe (oder ⌘1 und ⌘2) den Text mit deinem KI-Anbieter um. Das Ergebnis erscheint zuerst im Fenster, erst Return fügt es ein, Escape führt zurück zum Original. Klappt das Umformulieren nicht, sagt Tippi warum, und Return fügt den Baustein unverändert ein.</li><li><b>Bausteine haben einen Namen.</b> Im Editor gibt es das Feld „Name“, zum Beispiel „Rechnung im Anhang“, auch bei importierten Espanso-Bausteinen. Die Bausteinsuche zeigt und findet ihn, die Liste in den Einstellungen zeigt ihn vor dem Kürzel. Bei importierten Bausteinen kostet der Name keine Freigabe, gilt nicht als Bearbeitung und übersteht einen erneuten Import. Alte Bausteine laden unverändert, ohne Namen.</li><li><b>Kürzel brauchen mindestens zwei Zeichen.</b> Ein einzelnes „:“ ließ sich bisher speichern und löste dann bei jedem getippten Doppelpunkt aus, auch mitten im Satz. Der Editor sagt jetzt, warum „Speichern“ gesperrt ist. Das Feld „Name“ steht unter dem Text, damit die Abkürzung nicht dort landet.</li><li>Das Kürzel lässt sich unter Einstellungen → Kürzel ändern oder abschalten. Im Tippi-Menü gibt es den Eintrag „Bausteinsuche…“.</li></ul>]]></description>
             <enclosure url="https://github.com/miwixyz/Tippi/releases/download/v2.50.0/Tippi-2.50.0.dmg" length="27344273" type="application/octet-stream" sparkle:edSignature="HVtrdRyA6q9+/YHJc9XbQM2H+R8J2vkOU+b3C4hxO1dg4PMGUpSFuvbOOy4v1l16XwFHMTlhUBArd4aa60faDQ=="/>
-        </item>
-        <item>
-            <title>2.49.0</title>
-            <pubDate>Tue, 01 Dec 2026 16:11:41 +0100</pubDate>
-            <sparkle:version>781</sparkle:version>
-            <sparkle:shortVersionString>2.49.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description><![CDATA[<meta charset="utf-8"><h3>Neu</h3><ul><li><b>Verlauf zeigt jetzt jedes Diktat, auch ungeglättete.</b> Bisher landeten nur Diktate im Verlauf, die die KI geglättet hatte. Jetzt kommen auch die übrigen dazu: zu kurz für die Glättung (unter 50 Zeichen), Glättung aus, fehlgeschlagen, leer oder als Plauderantwort verworfen. Sie heißen „Dictation unpolished“, statt des Anbieters steht der Grund (<code>too-short</code>, <code>off</code>, <code>failed</code>, <code>empty</code>, <code>conversational</code>). Damit lässt sich zählen, wo Fragezeichen fehlen: Eine Auswertung von 1.018 geglätteten Diktaten zeigte, dass die Glättung sie meist ergänzt, kurze Fragen gehen aber ungeglättet hinein. Wie bisher nur bei eingeschaltetem Verlauf, verschlüsselt.</li></ul>]]></description>
-            <enclosure url="https://github.com/miwixyz/Tippi/releases/download/v2.49.0/Tippi-2.49.0.dmg" length="27293302" type="application/octet-stream" sparkle:edSignature="QgARaANFXzSsBkQIYg4Z5tQ7gBqWFdMWNS2jzQfbbJO7cqBtpbRnH534klQZscKPXwA/MC1pFFTOrDA5YMj3DA=="/>
         </item>
     </channel>
 </rss>
