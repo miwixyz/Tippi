@@ -3,6 +3,16 @@
     <channel>
         <title>Tippi</title>
         <item>
+            <title>2.54.0</title>
+            <pubDate>Thu, 03 Dec 2026 15:30:19 +0100</pubDate>
+            <sparkle:version>809</sparkle:version>
+            <sparkle:shortVersionString>2.54.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<meta charset="utf-8"><h3>Neu</h3><ul><li><b>Stream-Deck-Profil direkt aus Tippi installieren.</b> Unter Einstellungen → Allgemein → Stream Deck steht neben „Plugin installieren …“ jetzt „Profil installieren“. Du wählst dein Gerät (MK.2, Stream Deck + oder Neo), und Stream Deck übernimmt das fertige Profil als neues Profil. Der Umweg über den Plugin-Ordner und einen Doppelklick entfällt. Ist die Stream-Deck-App nicht installiert, sagt Tippi das.</li></ul><h3>Geändert</h3><ul><li><b>„Übersetzen → ES“ übersetzt jetzt in lateinamerikanisches Spanisch</b> („ustedes“ statt „vosotros“, Wörter wie „carro“, „computadora“, „celular“). Spanien-Spanisch nur noch, wenn der Text das erkennbar verlangt.</li></ul>]]></description>
+            <enclosure url="https://github.com/miwixyz/Tippi/releases/download/v2.54.0/Tippi-2.54.0.dmg" length="30753810" type="application/octet-stream" sparkle:edSignature="sg2ENuH6eP8zK2CN4VHlakQ+vRB5zLLDNKswO/g18cDI1dQENsMqlgLz9UtIlqYYqN/iM+8Loe712zXxU8DWAQ=="/>
+        </item>
+        <item>
             <title>2.53.0</title>
             <pubDate>Thu, 03 Dec 2026 14:44:11 +0100</pubDate>
             <sparkle:version>807</sparkle:version>
@@ -21,16 +31,6 @@
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
             <description><![CDATA[<meta charset="utf-8"><h3>Neu</h3><ul><li><b>Stream-Deck-Profil für das Stream Deck MK.2 (15 Tasten).</b> Fünf Seiten nach Thema: Sprechen (Diktat, Mail, Sprachnotiz, Antwort per Sprache, letztes Diktat, die vier Diktat-Modi, Diktatsprache, Halten zum Sprechen), Umschreiben, Zusammenfassen, Übersetzen und Werkzeuge. Zusammen sind das alle Funktionen des Plugins und alle eingebauten Prompts, dazu eine Taste für die Textbausteine-Suche (⌥⌘B). Unten auf jeder Seite liegen Start, Zurück und Weiter. Start bringt dich zu deinem Hauptprofil; welches das ist, legst du einmal in der Stream-Deck-App fest. Stream Deck legt mitgelieferte Profile nur bei der ersten Installation des Plugins an. Hast du das Plugin schon, öffne <code>~/Library/Application Support/com.elgato.StreamDeck/Plugins/dev.mwlr.tippi.deck.sdPlugin/profiles/tippi-mk2.streamDeckProfile</code> per Doppelklick.</li></ul>]]></description>
             <enclosure url="https://github.com/miwixyz/Tippi/releases/download/v2.52.1/Tippi-2.52.1.dmg" length="30693090" type="application/octet-stream" sparkle:edSignature="aRJakxp24njPH8/AzCrHbzQ2g4nbMqjb6RgLs5JSRs9386PAgUd+YSiVLYCwS8tY7RocWa7m5ibcF+B4XdkwBw=="/>
-        </item>
-        <item>
-            <title>2.52.0</title>
-            <pubDate>Wed, 02 Dec 2026 11:33:21 +0100</pubDate>
-            <sparkle:version>800</sparkle:version>
-            <sparkle:shortVersionString>2.52.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description><![CDATA[<meta charset="utf-8"><h3>Neu</h3><ul><li><b>Ordner in der Seitenleiste, Notizen per Ziehen verschieben.</b> Die Ordner stehen jetzt als aufklappbare Gruppen in der Notizliste, mit Pfeil zum Auf- und Zuklappen (wird gemerkt) und der Anzahl der Notizen. Darunter steht „Ohne Ordner“. Mehrere Notizen markierst du mit command- oder shift-Klick und ziehst sie auf einen Ordner oder zurück nach „Ohne Ordner“. Rechtsklick wirkt auf alle markierten Notizen: verschieben, Favorit, löschen (mit Rückfrage und Anzahl). „Neuer Ordner“ steht unten in der Leiste, Rechtsklick auf einen Ordner bietet „Neue Notiz in …“ und „Ordner löschen …“. Ein Klick auf einen Ordner markiert ihn wie im Finder; eine neue Notiz landet im markierten Ordner oder im Ordner der markierten Notiz. Die Ordnerauswahl oben in der Liste entfällt.</li></ul>]]></description>
-            <enclosure url="https://github.com/miwixyz/Tippi/releases/download/v2.52.0/Tippi-2.52.0.dmg" length="30469787" type="application/octet-stream" sparkle:edSignature="+Xdf4Svy3wnPSCrKK++8qbo4AyGK4c6xB/yu5KHxw/0CdNoAkTe5Tp8/ZEVLvdywHWEqNd8FW/hEQVXDejEwCg=="/>
         </item>
     </channel>
 </rss>
