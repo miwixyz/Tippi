@@ -3,6 +3,16 @@
     <channel>
         <title>Tippi</title>
         <item>
+            <title>2.53.0</title>
+            <pubDate>Thu, 03 Dec 2026 14:44:11 +0100</pubDate>
+            <sparkle:version>807</sparkle:version>
+            <sparkle:shortVersionString>2.53.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<meta charset="utf-8"><h3>Neu</h3><ul><li><b>Vier neue Prompts für den Arbeitsalltag.</b> „Wichtigstes zuerst“ baut eine Nachricht so um, dass Anliegen und Bitte im ersten Satz stehen. „Nachfassen“ macht aus ein paar Stichworten eine freundliche Erinnerung ohne Vorwurf. „Höflich absagen“ schreibt ein klares Nein mit dem Grund aus deinen Notizen, ohne Ausreden zu erfinden. „Protokoll“ ordnet Gesprächsnotizen in Entscheidungen, Aufgaben (mit Zuständigkeit und Termin, wenn genannt) und offene Fragen.</li></ul><h3>Geändert</h3><ul><li><b>„Verbessern“ korrigiert jetzt auch Rechtschreibung und Grammatik</b> und entfernt typische KI-Spuren: Modewörter, Gedankenstriche als Satzverbinder, Floskeln, Dreieraufzählungen, zusammenfassende Schlusssätze. Sätze, die schon gut sind, bleiben stehen.</li><li><b>Doppelte Prompts zusammengelegt.</b> „Für 10-Jährige“ entfällt, „Vereinfachen“ schreibt jetzt verständlich für Erwachsene ohne Vorwissen. „Stichpunkte“ entfällt, „Zusammenfassen“ liefert dafür 3 bis 5 Punkte. Steckte einer der beiden in einer Kette, auf einer Diktat-Taste oder in deiner Sortierung, wird er übersprungen. 26 eingebaute Prompts.</li><li><b>Prompts überarbeitet:</b> „Verlängern“ erfindet keine Details mehr, sondern führt nur aus, was im Text angelegt ist. „Emojis einfügen“ setzt deutlich weniger Emojis. „Humanize“ darf Sätze umbauen und grenzt sich so von „Verbessern“ ab. „Formell“ ohne Floskeln wie „Vielen Dank im Voraus“. „To-Dos“ meldet „keine Aufgaben“ in der Sprache des Textes. „Für App anpassen“ und „LinkedIn-Post“ widersprechen sich bei Hashtags nicht mehr. Kein Prompt enthält mehr Gedankenstriche, die das Modell nachahmt.</li><li><b>Stream-Deck-Profil MK.2:</b> sechs statt fünf Seiten, neue Seite „Nachrichten“ (E-Mail-Antwort, Nachfassen, Höflich absagen, Dampf ablassen, Für App anpassen); „Wichtigstes zuerst“ auf „Umschreiben“, „Protokoll“ auf „Zusammenfassen“. Bestehende Installationen bekommen das neue Profil nur per Doppelklick auf <code>tippi-mk2.streamDeckProfile</code>.</li></ul>]]></description>
+            <enclosure url="https://github.com/miwixyz/Tippi/releases/download/v2.53.0/Tippi-2.53.0.dmg" length="30742107" type="application/octet-stream" sparkle:edSignature="ieZPE27UjjSSH/eqFU+xYS9nFRZ40wcLBxHiu4akEHGBPJ2R+GklZFlFGgkcUWqS3trs1/RMkvKwlGLCLcaQBQ=="/>
+        </item>
+        <item>
             <title>2.52.1</title>
             <pubDate>Thu, 03 Dec 2026 10:43:26 +0100</pubDate>
             <sparkle:version>805</sparkle:version>
@@ -21,16 +31,6 @@
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
             <description><![CDATA[<meta charset="utf-8"><h3>Neu</h3><ul><li><b>Ordner in der Seitenleiste, Notizen per Ziehen verschieben.</b> Die Ordner stehen jetzt als aufklappbare Gruppen in der Notizliste, mit Pfeil zum Auf- und Zuklappen (wird gemerkt) und der Anzahl der Notizen. Darunter steht „Ohne Ordner“. Mehrere Notizen markierst du mit command- oder shift-Klick und ziehst sie auf einen Ordner oder zurück nach „Ohne Ordner“. Rechtsklick wirkt auf alle markierten Notizen: verschieben, Favorit, löschen (mit Rückfrage und Anzahl). „Neuer Ordner“ steht unten in der Leiste, Rechtsklick auf einen Ordner bietet „Neue Notiz in …“ und „Ordner löschen …“. Ein Klick auf einen Ordner markiert ihn wie im Finder; eine neue Notiz landet im markierten Ordner oder im Ordner der markierten Notiz. Die Ordnerauswahl oben in der Liste entfällt.</li></ul>]]></description>
             <enclosure url="https://github.com/miwixyz/Tippi/releases/download/v2.52.0/Tippi-2.52.0.dmg" length="30469787" type="application/octet-stream" sparkle:edSignature="+Xdf4Svy3wnPSCrKK++8qbo4AyGK4c6xB/yu5KHxw/0CdNoAkTe5Tp8/ZEVLvdywHWEqNd8FW/hEQVXDejEwCg=="/>
-        </item>
-        <item>
-            <title>2.51.0</title>
-            <pubDate>Wed, 02 Dec 2026 09:52:33 +0100</pubDate>
-            <sparkle:version>791</sparkle:version>
-            <sparkle:shortVersionString>2.51.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description><![CDATA[<meta charset="utf-8"><h3>Neu</h3><ul><li><b>Ordner für Notizen, dieselben wie in TippAI.</b> Oben in der Notizliste wählst du „Alle Notizen“ oder einen Ordner, legst dort neue Ordner an oder löschst den gewählten. Rechtsklick auf eine Notiz → „In Ordner bewegen“ ordnet sie zu, eine neue Notiz landet im gerade gewählten Ordner. Tippi nutzt dieselbe Ordnerdatei wie TippAI im gemeinsamen iCloud-Ordner: Was du in einer App anlegst oder zuordnest, siehst du in der anderen. Ordner aus TippAI erscheinen, wenn du das Notizfenster öffnest oder Tippi wieder nach vorn holst. Einen Ordner zu löschen, löscht keine Notiz.</li></ul>]]></description>
-            <enclosure url="https://github.com/miwixyz/Tippi/releases/download/v2.51.0/Tippi-2.51.0.dmg" length="27369633" type="application/octet-stream" sparkle:edSignature="ontcFeJENlNf8Y+L8pd0ARljOnYKqlvKZtxnbtL5F+FAj6/WRLC2FAVdH+He/z1awQOe/QBIxh9cCnn3etXfBA=="/>
         </item>
     </channel>
 </rss>
