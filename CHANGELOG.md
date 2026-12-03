@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.53.0] — 2026-12-03
+
+### Neu
+- **Vier neue Prompts für den Arbeitsalltag.** „Wichtigstes zuerst“ baut eine Nachricht so um, dass Anliegen und Bitte im ersten Satz stehen. „Nachfassen“ macht aus ein paar Stichworten eine freundliche Erinnerung ohne Vorwurf. „Höflich absagen“ schreibt ein klares Nein mit dem Grund aus deinen Notizen, ohne Ausreden zu erfinden. „Protokoll“ ordnet Gesprächsnotizen in Entscheidungen, Aufgaben (mit Zuständigkeit und Termin, wenn genannt) und offene Fragen.
+
+### Geändert
+- **„Verbessern“ korrigiert jetzt auch Rechtschreibung und Grammatik** und entfernt typische KI-Spuren: Modewörter, Gedankenstriche als Satzverbinder, Floskeln, Dreieraufzählungen, zusammenfassende Schlusssätze. Sätze, die schon gut sind, bleiben stehen.
+- **Doppelte Prompts zusammengelegt.** „Für 10-Jährige“ entfällt, „Vereinfachen“ schreibt jetzt verständlich für Erwachsene ohne Vorwissen. „Stichpunkte“ entfällt, „Zusammenfassen“ liefert dafür 3 bis 5 Punkte. Steckte einer der beiden in einer Kette, auf einer Diktat-Taste oder in deiner Sortierung, wird er übersprungen. 26 eingebaute Prompts.
+- **Prompts überarbeitet:** „Verlängern“ erfindet keine Details mehr, sondern führt nur aus, was im Text angelegt ist. „Emojis einfügen“ setzt deutlich weniger Emojis. „Humanize“ darf Sätze umbauen und grenzt sich so von „Verbessern“ ab. „Formell“ ohne Floskeln wie „Vielen Dank im Voraus“. „To-Dos“ meldet „keine Aufgaben“ in der Sprache des Textes. „Für App anpassen“ und „LinkedIn-Post“ widersprechen sich bei Hashtags nicht mehr. Kein Prompt enthält mehr Gedankenstriche, die das Modell nachahmt.
+- **Stream-Deck-Profil MK.2:** sechs statt fünf Seiten, neue Seite „Nachrichten“ (E-Mail-Antwort, Nachfassen, Höflich absagen, Dampf ablassen, Für App anpassen); „Wichtigstes zuerst“ auf „Umschreiben“, „Protokoll“ auf „Zusammenfassen“. Bestehende Installationen bekommen das neue Profil nur per Doppelklick auf `tippi-mk2.streamDeckProfile`.
+
+### Intern
+- `BuiltInPromptCatalogTests` (5): eindeutige IDs, Titel in `Localizable.strings`, kein Gedankenstrich in Prompt-Texten, Kettenschritte existieren, gestrichene IDs in gespeicherter Sortierung werden übersprungen. Stream-Deck-Profile neu erzeugt (Plus und Neo byte-gleich).
+
 ## [2.52.1] — 2026-12-03
 
 ### Neu

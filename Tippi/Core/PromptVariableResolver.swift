@@ -29,7 +29,7 @@ enum PromptVariableResolver {
 
         /// Phrase substituted for `{language}` when detection isn't confident.
         /// Deliberately a valid instruction fragment, not an empty string: 21 of
-        /// the 24 built-in prompts embed the token as "Stay in {language}", so an
+        /// the built-in prompts embed the token as "Stay in {language}", so an
         /// empty value rendered the literal, meaningless order "Stay in ."
         static let languageFallback = "the same language as the input"
 

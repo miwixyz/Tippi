@@ -48,7 +48,7 @@ covers that whole row:
 | Insert the last dictation again | EnviousWispr | **Last dictation again** (⌃⌥⌘V): once more at the cursor; memory only, 30 minutes |
 | Answer a message by voice | Blip · Wispr Flow (cloud) | **Reply by voice** (⌃⌥⌘A, Labs): local model drafts the reply, preview before insert |
 | Pull text off the screen | TextSniper · CleanShot X | **Screen OCR** (⌥⌘2), local, freezes the screen — captures pop-ups too |
-| AI rewriting, grammar, tone | Grammarly · the copy-paste round trip into a chat app | **24 prompts + your own**, 8 providers — in place, no app switch |
+| AI rewriting, grammar, tone | Grammarly · the copy-paste round trip into a chat app | **26 prompts + your own**, 8 providers — in place, no app switch |
 | Text case/formatting one-offs | TextSoap, a word-count widget | **Local Quick Actions** — instant, offline, no AI call |
 
 Several of those are cheap or free — the saving isn't mainly money. It's eight
@@ -62,6 +62,7 @@ for anything that touches AI.
 
 ## What's in the box
 
+- **Prompts for everyday work (v2.53)** — Lead with the point, Follow up, Decline politely and Meeting notes; Improve now fixes spelling and grammar and leaves out typical AI tells, sentences that are already fine stay untouched.
 - **Note folders shared with TippAI (v2.52)** — folders as collapsible groups in the notes sidebar; select several notes and drag them onto a folder, right-click acts on all selected notes. Same folders as in TippAI, in both directions; deleting a folder never deletes notes.
 - **Snippet Search with ⌥⌘B (v2.50)** — a small window over any app with all your snippets, imported Espanso ones included. Type to search by name, trigger or text, Return inserts at the cursor. “More formal” (⌘1) and “more casual” (⌘2) rewrite a snippet with your AI first, and you see the result before it goes in.
 - **Every dictation in History (v2.49)** — with History on, short dictations and ones where AI cleanup was off or failed are kept too, labelled with the reason. Shows what the speech recognition really heard. Encrypted, opt-in as before.
@@ -91,7 +92,7 @@ for anything that touches AI.
 - **Screen OCR, faster and clearer (v2.25)** — the selection is ready in 0.3–0.5 s (measured, two monitors), the screen dims noticeably with an immediate crosshair and a hint, and the overlay follows the macOS screenshot tool: white frame, corner marks, dimensions in a glass capsule
 - **Quiet when idle (v2.24)** — no lasting CPU load after dictating anymore; Claude Haiku 5.5 selectable; 7 providers after removing Kimi, Scaleway, Groq and Nebius
 - **Lists in notes (v2.23)** — bulleted, checklist and numbered lists: buttons at the bottom, Return continues the list, a click on `[ ]` checks it off; the counter now also shows lines
-- **24 curated built-in prompts** — Improve · Fix grammar · Shorten · Lengthen · Make formal · Make casual · Simplify · Explain like I'm 10 · Humanize · Add emojis · Defuse · Summarize · TL;DR · Bullet points · Key points · Action items · Email reply · Adapt for App · LinkedIn / Instagram / Facebook post · Translate (DE/EN/ES)
+- **26 curated built-in prompts** — Improve · Fix grammar · Shorten · Lengthen · Make formal · Make casual · Simplify · Humanize · Add emojis · Defuse · Lead with the point · Follow up · Decline politely · Summarize · TL;DR · Bullet points · Meeting notes · Action items · Email reply · Adapt for App · LinkedIn / Instagram / Facebook post · Translate (DE/EN/ES)
 - **Type or speak a free-form instruction** — select text, then type ("reply to this email", "translate to Spanish") or speak it; Tippi applies it via AI directly
 - **Live text while dictating (v2.22)** — the recording window shows your words as you speak, from the same on-device model that writes the final text; three text sizes, six positions for the indicator. Off by default, Parakeet only.
 - **Dictation for emails (v2.21)** — a second dictation hotkey (⌃⌥⌘B) writes like an email: greeting on its own line, one sentence per line, the sign-off set apart. Your normal dictation stays plain for chats.

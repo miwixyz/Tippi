@@ -4,7 +4,7 @@
 Format as Stream Deck's own export (measured by Gnotchi on the profile Elgato's Codex plugin ships): ZIP with `package.json`
 and `Profiles/<UUID>.sdProfile/{manifest.json, Profiles/<page>/manifest.json}`. Fixed UUIDs, so every run gives the same file.
 Two pages for Stream Deck + and Neo (they switch pages on the device itself: touch strip swipe / Neo's page buttons),
-five topic pages for the MK.2 with Start · ← · → keys in the bottom row.
+six topic pages for the MK.2 with Start · ← · → keys in the bottom row.
 
 Run:  python3 -I tools/deck-profiles.py TippiDeck/dev.mwlr.tippi.deck.sdPlugin/profiles
       (--home <profile UUID> before the folder: own install, Start key returns to that profile)
@@ -129,14 +129,17 @@ def mk2_pages(home=""):
             "0,0": prompt(P + "2a", "improve"), "1,0": prompt(P + "2b", "fixGrammar"),
             "2,0": prompt(P + "2c", "shorten"), "3,0": prompt(P + "2d", "lengthen"), "4,0": prompt(P + "2e", "humanize"),
             "0,1": prompt(P + "2f", "makeFormal"), "1,1": prompt(P + "2g", "makeCasual"),
-            "2,1": prompt(P + "2h", "simplify"), "3,1": prompt(P + "2i", "defuse"), "4,1": prompt(P + "2j", "addEmojis"),
-            "1,2": prompt(P + "2k", "explainForChild"), "2,2": tool(P + "2l", "popup")}),
+            "2,1": prompt(P + "2h", "simplify"), "3,1": prompt(P + "2k", "leadWithPoint"),
+            "4,1": prompt(P + "2j", "addEmojis"), "2,2": tool(P + "2l", "popup")}),
         ("Zusammenfassen", {
             "0,0": prompt(P + "3a", "summarize"), "1,0": prompt(P + "3b", "tldr"),
-            "2,0": prompt(P + "3c", "bulletpoints"), "3,0": prompt(P + "3d", "keypoints"), "4,0": prompt(P + "3e", "todos"),
-            "0,1": prompt(P + "3f", "emailReply"), "1,1": prompt(P + "3g", "linkedinPost"),
-            "2,1": prompt(P + "3h", "instagramCaption"), "3,1": prompt(P + "3i", "facebookPost"),
-            "4,1": prompt(P + "3j", "adaptForApp"), "2,2": tool(P + "3l", "popup")}),
+            "2,0": prompt(P + "3c", "bulletpoints"), "3,0": prompt(P + "3d", "meetingNotes"), "4,0": prompt(P + "3e", "todos"),
+            "0,1": prompt(P + "3g", "linkedinPost"), "1,1": prompt(P + "3h", "instagramCaption"),
+            "2,1": prompt(P + "3i", "facebookPost"), "2,2": tool(P + "3l", "popup")}),
+        ("Nachrichten", {
+            "0,0": prompt(P + "6a", "emailReply"), "1,0": prompt(P + "6b", "followUp"),
+            "2,0": prompt(P + "6c", "declinePolitely"), "3,0": prompt(P + "6d", "defuse"),
+            "4,0": prompt(P + "6e", "adaptForApp"), "2,2": tool(P + "6l", "popup")}),
         ("Übersetzen", {
             "0,0": prompt(P + "4a", "translateDE"), "1,0": prompt(P + "4b", "translateEN"),
             "2,0": prompt(P + "4c", "translateES"), "3,0": prompt(P + "4d", "chainCleanupEN"),

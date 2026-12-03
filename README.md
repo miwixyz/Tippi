@@ -41,7 +41,7 @@ mechanism, and its own hotkeys to keep out of each other's way.
 | Insert the last dictation again | EnviousWispr (“Paste Last Dictation”) | **Last dictation again** (⌃⌥⌘V): writes it once more at the cursor when it landed in the wrong place; kept in memory only, 30 minutes at most, never into a password field |
 | Answer a message by voice | Blip · Wispr Flow (cloud, subscription) | **Reply by voice** (⌃⌥⌘A or “Hey Tippi …”, Labs): say what you want to answer, Tippi reads the message and drafts the reply with a **local** model, shown in a preview before anything is inserted |
 | Pull text off the screen (OCR) | TextSniper, CleanShot X | **Screen OCR** (⌥⌘2) — local, via Apple Vision; freezes the screen, so pop-ups are captured too (v2.12) |
-| AI rewriting, grammar, tone | Grammarly · the copy-paste round trip into a chat app | **24 built-in prompts + your own**, 8 providers — in place, no app switch, your own keys |
+| AI rewriting, grammar, tone | Grammarly · the copy-paste round trip into a chat app | **26 built-in prompts + your own**, 8 providers — in place, no app switch, your own keys |
 | Silence the helpers for a while (no popup, no autocomplete, no snippets) | quitting each helper app, or toggling settings one by one | **Pause** (⌃⌥⌘P or menu bar), timed or until you resume — hotkeys keep working (v2.29) |
 | Text case/formatting one-offs (bold, UPPERCASE, join lines, word count) | TextSoap, a word-count widget | **Local Quick Actions** — instant, no AI call, works offline (v2.0) |
 
@@ -84,7 +84,7 @@ your text for anything that touches AI.
 - **New app-family design (v2.20)** — shared look with Kalli, TippAI and Qotti: the calm "Slate" palette (accent slate blue, light and dark), the typeface **Plus Jakarta Sans** (SIL Open Font License, bundled), and tinted glass so the selection bar and popups no longer take on the colors of the app underneath. Prominent buttons and selected rows stay readable in dark mode (white text ≥ 4.6 : 1)
 - **Works everywhere** — Mail, Safari, Notes, Slack, VS Code, Pages, every text field on macOS
 - **It tells you what broke and what to do (v2.11.5)** — the menu bar used to say only "Fehler". It now names the cause, puts the next step on its own clickable row that opens the right place in Settings, and announces a failure on its own — once per new problem, silently. If notifications are denied the menu still carries everything. A stale local server holding the MLX port is cleared automatically (v2.11.7); a *foreign* program holding it is named with its pid rather than killed
-- **24 built-in prompts** — Improve, Fix Grammar, Shorten, Lengthen, Make Formal, Make Casual, Simplify, Humanize, Add Emojis, Defuse, Summarize, TL;DR, Bullet points, Key points, Action items, Explain like I'm 10, Email reply, LinkedIn post, Instagram caption, Facebook post, Adapt for App, Translate → DE, Translate → EN, Translate → ES; language-aware prompts use `{language}`
+- **26 built-in prompts** — Improve, Fix Grammar, Shorten, Lengthen, Make Formal, Make Casual, Simplify, Humanize, Add Emojis, Defuse, Lead with the point, Follow up, Decline politely, Summarize, TL;DR, Bullet points, Meeting notes, Action items, Email reply, LinkedIn post, Instagram caption, Facebook post, Adapt for App, Translate → DE, Translate → EN, Translate → ES; language-aware prompts use `{language}`
 - **Per-prompt provider override** (Settings → Prompts → edit a prompt, or "Switch provider" right in the result) — pin any prompt to a specific AI provider/model, independent of your global default. Useful when a fast local model is right for most tasks but too small for one specific prompt on long or fact-dense text; the preview also flags a result that came back identical to the input
 - **Ambient prompt filtering** — the prompt list narrows live while you type, no shortcut or mode switch. With text selected the instruction field feeds the filter behind the scenes (Return still runs your instruction verbatim, `↓` then Return picks from the pre-filtered list). Without a selection you just type at the popup — query appears in the header, `⌫` shrinks it, `⎋` first clears the query then closes the popup, digit shortcuts `1–9` still work when nothing is typed
 - **Custom prompts** — write your own AI instructions for repeatable tasks (e.g. "Rewrite as Slack message", "Translate to Bavarian", "Convert to bullet list"); supports `{clipboard}`, `{app_name}`, `{language}`, `{selected_text}` variables resolved at trigger time
@@ -412,18 +412,21 @@ Share your custom prompts with teammates or between devices using `.tippipack` f
 
 ### Built-in prompts
 
-Tippi ships with 24 built-in prompts — all language-aware via `{language}`. A few of the most-used ones (full list lives in the app's prompt popup):
+Tippi ships with 26 built-in prompts — all language-aware via `{language}`. A few of the most-used ones (full list lives in the app's prompt popup):
 
 | Prompt | What it does |
 |--------|-------------|
-| **Improve** | Cuts filler and redundant phrases, tightens wordy constructions, fixes awkward phrasing, varies sentence length, sharpens vague word choices — same meaning, trimming filler is fine |
+| **Improve** | Fixes spelling and grammar, cuts filler, tightens wordy phrasing and removes typical AI tells (buzzwords, dash connectors, stock phrases). Leaves sentences that are already fine alone; same meaning |
 | **Fix Grammar** | Corrects spelling, punctuation, grammar only — no rewording |
 | **Shorten** | Trims ~30%, keeps all key information |
-| **Lengthen** | Expands ~50% with relevant context and detail |
+| **Lengthen** | Expands ~50% by spelling out what the text already implies, never inventing facts |
 | **Make Formal** | Professional tone, no filler words |
 | **Make Casual** | Conversational, natural language |
-| **Simplify** | Short sentences, no jargon, no passive voice |
-| **Summarize** | 3 concise bullet points with key info |
+| **Simplify** | Plain language for adults new to the topic: short sentences, jargon explained |
+| **Summarize** | 3–5 concise bullet points with the key facts |
+| **Meeting notes** | Notes or transcript → decisions, tasks (with owner and deadline if named), open questions |
+| **Lead with the point** | Restructures a message so the request comes first |
+| **Follow up** / **Decline politely** | Friendly reminder or clear refusal from a few notes, no invented reasons |
 | **Adapt for App** | Tone adapts to `{app_name}` — casual for Slack/WhatsApp, formal for Mail, bullets for Notes |
 | **Translate → DE** | German translation, preserves tone and formatting |
 | **Translate → EN** | English translation, preserves tone and formatting |
@@ -535,6 +538,7 @@ Provider-specific privacy varies — review each provider's data policy if you h
 | v2.40.1 | ✅ Done | **Safer notes sync** — a note renamed on two Macs keeps both versions; autocomplete no longer queues stale requests |
 | v2.40.2 | ✅ Done | **Hardening** — local MLX runs with a fixed environment; a hung app no longer freezes typing for seconds |
 | v2.50.0 | ✅ Done | **Snippet Search** (⌥⌘B): search your snippets by name, trigger or text from any app; “more formal” / “more casual” rewrite one first, shown before inserting. Snippets get a name, imported ones too; triggers need two characters |
+| v2.53.0 | ✅ Done | **Prompt overhaul**: four new prompts (lead with the point, follow up, decline politely, meeting notes), Improve also fixes grammar and removes AI tells, two duplicates merged, MK.2 profile with a Messages page |
 | v2.52.1 | ✅ Done | **Stream Deck MK.2 profile**: five topic pages with every plugin function and every built-in prompt, page keys and a key back to your main profile |
 | v2.52.0 | ✅ Done | **Notes sidebar folders**: collapsible folder groups, multi-select, drag and drop onto folders |
 | v2.51.0 | ✅ Done | **Note folders** shared with TippAI: choose, create and delete folders in the note list, “Move to Folder” on right-click |
