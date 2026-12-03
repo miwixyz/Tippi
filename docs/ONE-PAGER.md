@@ -62,6 +62,7 @@ for anything that touches AI.
 
 ## What's in the box
 
+- **Stream Deck profiles from the settings (v2.54)** — Settings → General → Stream Deck → Install Profile hands the ready-made profile for the MK.2, Stream Deck + or Neo to Stream Deck; no digging in the plugin folder.
 - **Prompts for everyday work (v2.53)** — Lead with the point, Follow up, Decline politely and Meeting notes; Improve now fixes spelling and grammar and leaves out typical AI tells, sentences that are already fine stay untouched.
 - **Note folders shared with TippAI (v2.52)** — folders as collapsible groups in the notes sidebar; select several notes and drag them onto a folder, right-click acts on all selected notes. Same folders as in TippAI, in both directions; deleting a folder never deletes notes.
 - **Snippet Search with ⌥⌘B (v2.50)** — a small window over any app with all your snippets, imported Espanso ones included. Type to search by name, trigger or text, Return inserts at the cursor. “More formal” (⌘1) and “more casual” (⌘2) rewrite a snippet with your AI first, and you see the result before it goes in.

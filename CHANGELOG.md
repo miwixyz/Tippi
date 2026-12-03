@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.54.0] — 2026-12-03
+
+### Neu
+- **Stream-Deck-Profil direkt aus Tippi installieren.** Unter Einstellungen → Allgemein → Stream Deck steht neben „Plugin installieren …“ jetzt „Profil installieren“. Du wählst dein Gerät (MK.2, Stream Deck + oder Neo), und Stream Deck übernimmt das fertige Profil als neues Profil. Der Umweg über den Plugin-Ordner und einen Doppelklick entfällt. Ist die Stream-Deck-App nicht installiert, sagt Tippi das.
+
+### Geändert
+- **„Übersetzen → ES“ übersetzt jetzt in lateinamerikanisches Spanisch** („ustedes“ statt „vosotros“, Wörter wie „carro“, „computadora“, „celular“). Spanien-Spanisch nur noch, wenn der Text das erkennbar verlangt.
+
+### Intern
+- `StreamDeckLink.installProfile(_:)` mit fester Liste `Profile` (kein Dateiname von außen), kopiert die Datei in einen frischen 0700-Ordner und öffnet sie mit der Stream-Deck-App (`com.elgato.StreamDeck`); Tippi schreibt nie in Elgatos Ordner und beendet Stream Deck nie. Neuer Test: jedes angebotene Profil liegt in der App.
+
 ## [2.53.0] — 2026-12-03
 
 ### Neu

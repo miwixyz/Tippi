@@ -248,4 +248,15 @@ final class StreamDeckTests: XCTestCase {
         XCTAssertTrue(m.tick())
         XCTAssertEqual(m.offset, 5)
     }
+
+    // MARK: Ready-made profiles
+
+    /// Settings → Stream Deck → „Install Profile“ offers every device; each file must ship in the app bundle.
+    func testEveryOfferedProfileShipsInTheApp() throws {
+        for profile in StreamDeckLink.Profile.allCases {
+            let url = try XCTUnwrap(StreamDeckLink.profileSource(profile), profile.rawValue)
+            XCTAssertTrue(FileManager.default.fileExists(atPath: url.path), "missing \(url.lastPathComponent)")
+            XCTAssertFalse(profile.title.isEmpty)
+        }
+    }
 }

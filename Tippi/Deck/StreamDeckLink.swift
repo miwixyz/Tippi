@@ -170,6 +170,63 @@ final class StreamDeckLink: ObservableObject {
         return .success(())
     }
 
+    // MARK: Install a ready-made profile
+
+    /// The profiles `tools/deck-profiles.py` ships inside the plugin folder. A fixed list: no file name ever comes
+    /// from outside.
+    enum Profile: String, CaseIterable, Identifiable {
+        case mk2 = "tippi-mk2", plus = "tippi-plus", neo = "tippi-neo"
+        var id: String { rawValue }
+        var title: String {
+            switch self {
+            case .mk2: "Stream Deck MK.2"
+            case .plus: "Stream Deck +"
+            case .neo: "Stream Deck Neo"
+            }
+        }
+    }
+
+    enum ProfileError: Error, Equatable { case missing, noStreamDeck, copy, open }
+
+    static let streamDeckBundleID = "com.elgato.StreamDeck"
+
+    nonisolated static func profileSource(_ profile: Profile) -> URL? {
+        pluginSource?.appendingPathComponent("profiles/\(profile.rawValue).streamDeckProfile")
+    }
+
+    /// Copies the bundled profile into a fresh 0700 temp folder and opens it with Stream Deck, which imports it as a
+    /// new profile (same as a double-click). Tippi never writes into Elgato's folders and never quits Stream Deck.
+    /// `done` runs on the main actor once Stream Deck accepted or refused the file.
+    static func installProfile(_ profile: Profile, done: @escaping @MainActor (Result<Void, ProfileError>) -> Void) {
+        guard let src = profileSource(profile), FileManager.default.fileExists(atPath: src.path) else {
+            return done(.failure(.missing))
+        }
+        guard let app = NSWorkspace.shared.urlForApplication(withBundleIdentifier: streamDeckBundleID) else {
+            return done(.failure(.noStreamDeck))
+        }
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("TippiDeck-\(UUID().uuidString)", isDirectory: true)
+        let copy = dir.appendingPathComponent(src.lastPathComponent)
+        do {
+            try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: false,
+                                                    attributes: [.posixPermissions: 0o700])
+            try FileManager.default.copyItem(at: src, to: copy)
+        } catch {
+            log.error("Stream Deck: profile not copied")
+            return done(.failure(.copy))
+        }
+        NSWorkspace.shared.open([copy], withApplicationAt: app, configuration: NSWorkspace.OpenConfiguration()) { _, error in
+            Task { @MainActor in
+                if error != nil {
+                    log.error("Stream Deck: profile \(profile.rawValue, privacy: .public) not opened")
+                    done(.failure(.open))
+                } else {
+                    log.notice("Stream Deck: profile \(profile.rawValue, privacy: .public) handed over")
+                    done(.success(()))
+                }
+            }
+        }
+    }
+
     nonisolated static func isGenuinePlugin(_ url: URL) -> Bool {
         var code: SecStaticCode?
         var req: SecRequirement?
