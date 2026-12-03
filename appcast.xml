@@ -3,6 +3,16 @@
     <channel>
         <title>Tippi</title>
         <item>
+            <title>2.52.1</title>
+            <pubDate>Thu, 03 Dec 2026 10:43:26 +0100</pubDate>
+            <sparkle:version>805</sparkle:version>
+            <sparkle:shortVersionString>2.52.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<meta charset="utf-8"><h3>Neu</h3><ul><li><b>Stream-Deck-Profil für das Stream Deck MK.2 (15 Tasten).</b> Fünf Seiten nach Thema: Sprechen (Diktat, Mail, Sprachnotiz, Antwort per Sprache, letztes Diktat, die vier Diktat-Modi, Diktatsprache, Halten zum Sprechen), Umschreiben, Zusammenfassen, Übersetzen und Werkzeuge. Zusammen sind das alle Funktionen des Plugins und alle eingebauten Prompts, dazu eine Taste für die Textbausteine-Suche (⌥⌘B). Unten auf jeder Seite liegen Start, Zurück und Weiter. Start bringt dich zu deinem Hauptprofil; welches das ist, legst du einmal in der Stream-Deck-App fest. Stream Deck legt mitgelieferte Profile nur bei der ersten Installation des Plugins an. Hast du das Plugin schon, öffne <code>~/Library/Application Support/com.elgato.StreamDeck/Plugins/dev.mwlr.tippi.deck.sdPlugin/profiles/tippi-mk2.streamDeckProfile</code> per Doppelklick.</li></ul>]]></description>
+            <enclosure url="https://github.com/miwixyz/Tippi/releases/download/v2.52.1/Tippi-2.52.1.dmg" length="30693090" type="application/octet-stream" sparkle:edSignature="aRJakxp24njPH8/AzCrHbzQ2g4nbMqjb6RgLs5JSRs9386PAgUd+YSiVLYCwS8tY7RocWa7m5ibcF+B4XdkwBw=="/>
+        </item>
+        <item>
             <title>2.52.0</title>
             <pubDate>Wed, 02 Dec 2026 11:33:21 +0100</pubDate>
             <sparkle:version>800</sparkle:version>
@@ -21,16 +31,6 @@
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
             <description><![CDATA[<meta charset="utf-8"><h3>Neu</h3><ul><li><b>Ordner für Notizen, dieselben wie in TippAI.</b> Oben in der Notizliste wählst du „Alle Notizen“ oder einen Ordner, legst dort neue Ordner an oder löschst den gewählten. Rechtsklick auf eine Notiz → „In Ordner bewegen“ ordnet sie zu, eine neue Notiz landet im gerade gewählten Ordner. Tippi nutzt dieselbe Ordnerdatei wie TippAI im gemeinsamen iCloud-Ordner: Was du in einer App anlegst oder zuordnest, siehst du in der anderen. Ordner aus TippAI erscheinen, wenn du das Notizfenster öffnest oder Tippi wieder nach vorn holst. Einen Ordner zu löschen, löscht keine Notiz.</li></ul>]]></description>
             <enclosure url="https://github.com/miwixyz/Tippi/releases/download/v2.51.0/Tippi-2.51.0.dmg" length="27369633" type="application/octet-stream" sparkle:edSignature="ontcFeJENlNf8Y+L8pd0ARljOnYKqlvKZtxnbtL5F+FAj6/WRLC2FAVdH+He/z1awQOe/QBIxh9cCnn3etXfBA=="/>
-        </item>
-        <item>
-            <title>2.50.0</title>
-            <pubDate>Tue, 01 Dec 2026 18:36:56 +0100</pubDate>
-            <sparkle:version>786</sparkle:version>
-            <sparkle:shortVersionString>2.50.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description><![CDATA[<meta charset="utf-8"><h3>Neu</h3><ul><li><b>Bausteinsuche mit ⌥⌘B.</b> Aus jedem Programm öffnet sich ein kleines Fenster mit deinen Textbausteinen. Ein paar Buchstaben suchen nach Name, Kürzel und Text, ↑/↓ wählen, Return fügt den Baustein dort ein, wo der Cursor stand. Die Zwischenablage bleibt dabei erhalten.</li><li><b>„förmlicher“ und „lockerer“.</b> Beim ausgewählten Baustein formulieren zwei Knöpfe (oder ⌘1 und ⌘2) den Text mit deinem KI-Anbieter um. Das Ergebnis erscheint zuerst im Fenster, erst Return fügt es ein, Escape führt zurück zum Original. Klappt das Umformulieren nicht, sagt Tippi warum, und Return fügt den Baustein unverändert ein.</li><li><b>Bausteine haben einen Namen.</b> Im Editor gibt es das Feld „Name“, zum Beispiel „Rechnung im Anhang“, auch bei importierten Espanso-Bausteinen. Die Bausteinsuche zeigt und findet ihn, die Liste in den Einstellungen zeigt ihn vor dem Kürzel. Bei importierten Bausteinen kostet der Name keine Freigabe, gilt nicht als Bearbeitung und übersteht einen erneuten Import. Alte Bausteine laden unverändert, ohne Namen.</li><li><b>Kürzel brauchen mindestens zwei Zeichen.</b> Ein einzelnes „:“ ließ sich bisher speichern und löste dann bei jedem getippten Doppelpunkt aus, auch mitten im Satz. Der Editor sagt jetzt, warum „Speichern“ gesperrt ist. Das Feld „Name“ steht unter dem Text, damit die Abkürzung nicht dort landet.</li><li>Das Kürzel lässt sich unter Einstellungen → Kürzel ändern oder abschalten. Im Tippi-Menü gibt es den Eintrag „Bausteinsuche…“.</li></ul>]]></description>
-            <enclosure url="https://github.com/miwixyz/Tippi/releases/download/v2.50.0/Tippi-2.50.0.dmg" length="27344273" type="application/octet-stream" sparkle:edSignature="HVtrdRyA6q9+/YHJc9XbQM2H+R8J2vkOU+b3C4hxO1dg4PMGUpSFuvbOOy4v1l16XwFHMTlhUBArd4aa60faDQ=="/>
         </item>
     </channel>
 </rss>
