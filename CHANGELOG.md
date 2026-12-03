@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.54.1] — 2026-12-03
+
+### Behoben
+- **Verfeinern mit einer Bemerkung statt einer Anweisung.** Ein Wunsch wie „anfangen klingt mau“ führte bei Mistral Small zur Meldung „Das Modell hat nur deine Anweisung wiederholt“ oder stand vorne im Ergebnis („Anfangen klingt mau, …“). Tippi sagt dem Modell jetzt, dass ein Wunsch auch Kritik an einer Stelle sein kann: Dann wird genau diese Stelle verbessert, der Rest bleibt. Einleitungen wie „Hier ist …“ fallen weg.
+
+### Intern
+- `RefinePrompt.system` neu formuliert; gemessen mit 3 Texten × 4 Wünschen: Mistral Small alt 4/36 Wiederholungen, neu 0/36; Gemma 4 E4B unverändert 0/24. Neuer Test `testRefinePromptTreatsRemarkAsWishAndForbidsRepeatingIt`.
+
 ## [2.54.0] — 2026-12-03
 
 ### Neu

@@ -31,7 +31,16 @@ final class RefineEchoTests: XCTestCase {
     func testRefinePromptFramesShortWishAsChange() {
         let prompt = RefinePrompt.system(for: "cooler", text: "")
         XCTAssertTrue(prompt.contains("WISH: “cooler”"))
-        XCTAssertTrue(prompt.contains("never the answer itself"))
+        XCTAssertTrue(prompt.contains("It is never part of the result"))
+    }
+
+    /// 2026-12-03: Mistral Small echoed or prefixed a remark ("anfangen klingt
+    /// mau") 4/36; naming remarks and forbidding the repeat fixed it (0/36).
+    func testRefinePromptTreatsRemarkAsWishAndForbidsRepeatingIt() {
+        let prompt = RefinePrompt.system(for: "anfangen klingt mau", text: "")
+        XCTAssertTrue(prompt.contains("a remark about the text"))
+        XCTAssertTrue(prompt.contains("Never repeat or quote the wish"))
+        XCTAssertFalse(prompt.contains("—"))
     }
 
     /// 2026-10-15: E4B rewrote German text in English for "cooler" (3/3);

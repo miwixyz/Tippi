@@ -538,6 +538,7 @@ Provider-specific privacy varies — review each provider's data policy if you h
 | v2.40.1 | ✅ Done | **Safer notes sync** — a note renamed on two Macs keeps both versions; autocomplete no longer queues stale requests |
 | v2.40.2 | ✅ Done | **Hardening** — local MLX runs with a fixed environment; a hung app no longer freezes typing for seconds |
 | v2.50.0 | ✅ Done | **Snippet Search** (⌥⌘B): search your snippets by name, trigger or text from any app; “more formal” / “more casual” rewrite one first, shown before inserting. Snippets get a name, imported ones too; triggers need two characters |
+| v2.54.1 | ✅ Done | **Refine understands remarks**: a wish like “the opening sounds weak” fixes that part instead of being echoed back (Mistral Small) |
 | v2.54.0 | ✅ Done | **Install Stream Deck profiles from Tippi**: Settings → General → Stream Deck → Install Profile (MK.2, Stream Deck +, Neo); Translate → ES now Latin American Spanish |
 | v2.53.0 | ✅ Done | **Prompt overhaul**: four new prompts (lead with the point, follow up, decline politely, meeting notes), Improve also fixes grammar and removes AI tells, two duplicates merged, MK.2 profile with a Messages page |
 | v2.52.1 | ✅ Done | **Stream Deck MK.2 profile**: five topic pages with every plugin function and every built-in prompt, page keys and a key back to your main profile |
