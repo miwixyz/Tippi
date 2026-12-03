@@ -2,7 +2,11 @@
 
 ## [2.52.1] — 2026-12-03
 
-- _Add release notes here._
+### Neu
+- **Stream-Deck-Profil für das Stream Deck MK.2 (15 Tasten).** Fünf Seiten nach Thema: Sprechen (Diktat, Mail, Sprachnotiz, Antwort per Sprache, letztes Diktat, die vier Diktat-Modi, Diktatsprache, Halten zum Sprechen), Umschreiben, Zusammenfassen, Übersetzen und Werkzeuge. Zusammen sind das alle Funktionen des Plugins und alle eingebauten Prompts, dazu eine Taste für die Textbausteine-Suche (⌥⌘B). Unten auf jeder Seite liegen Start, Zurück und Weiter. Start bringt dich zu deinem Hauptprofil; welches das ist, legst du einmal in der Stream-Deck-App fest. Stream Deck legt mitgelieferte Profile nur bei der ersten Installation des Plugins an. Hast du das Plugin schon, öffne `~/Library/Application Support/com.elgato.StreamDeck/Plugins/dev.mwlr.tippi.deck.sdPlugin/profiles/tippi-mk2.streamDeckProfile` per Doppelklick.
+
+### Intern
+- `tools/deck-profiles.py` baut `tippi-mk2` (nur Controller „Keypad“, wie Stream Decks eigener Export für das MK.2). Navigation über Elgatos eigene Aktionen `profile.rotate`, `page.previous`, `page.next`, die Textbausteine-Taste über `system.hotkey`; Glas-Bilder dafür in `tools/deck-profile-imgs/`, im Profil unter `Images/`. Start bleibt im mitgelieferten Profil leer, für eine eigene Installation setzt `--home <Profil-UUID>` das Ziel. Profile für Stream Deck + und Neo unverändert (byte-gleich neu erzeugt). 1048 Tests gesamt.
 
 ## [2.52.0] — 2026-12-02
 
