@@ -15,6 +15,7 @@
   "CategoryIcon": "imgs/category",
   "PropertyInspectorPath": "pi/index.html",
   "Profiles": [
+    { "Name": "profiles/tippi-mk2", "DeviceType": 0, "Readonly": false, "DontAutoSwitchWhenInstalled": true, "AutoInstall": true },
     { "Name": "profiles/tippi-plus", "DeviceType": 7, "Readonly": false, "DontAutoSwitchWhenInstalled": true, "AutoInstall": true },
     { "Name": "profiles/tippi-neo", "DeviceType": 9, "Readonly": false, "DontAutoSwitchWhenInstalled": true, "AutoInstall": true }
   ],
