@@ -62,6 +62,7 @@ for anything that touches AI.
 
 ## What's in the box
 
+- **Math in notes (v2.55)** — type a calculation in a note and end it with =, Tippi writes the result after it. German-style numbers and percent work, and a line like “Rent = 1.200” defines a name that later lines can use.
 - **Stream Deck profiles from the settings (v2.54)** — Settings → General → Stream Deck → Install Profile hands the ready-made profile for the MK.2, Stream Deck + or Neo to Stream Deck; no digging in the plugin folder.
 - **Prompts for everyday work (v2.53)** — Lead with the point, Follow up, Decline politely and Meeting notes; Improve now fixes spelling and grammar and leaves out typical AI tells, sentences that are already fine stay untouched.
 - **Note folders shared with TippAI (v2.52)** — folders as collapsible groups in the notes sidebar; select several notes and drag them onto a folder, right-click acts on all selected notes. Same folders as in TippAI, in both directions; deleting a folder never deletes notes.

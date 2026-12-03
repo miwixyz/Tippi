@@ -86,6 +86,30 @@ struct PlainTextEditor: NSViewRepresentable {
             }
         }
 
+        // MARK: Rechnen (2026-12-03) — Logik in `NoteMath`, hier nur der Anschluss.
+
+        /// Ein `=` am Zeilenende hinter einer Rechnung schreibt das Ergebnis dazu: `12 * 4 =` → `12 * 4 = 48`.
+        /// Ein Schritt ⌘Z nimmt `=` und Ergebnis zusammen zurück. Mitten in der Zeile, bei Auswahl oder
+        /// Eingabe über eine Eingabemethode bleibt `=` ein normales Zeichen.
+        override func insertText(_ insertString: Any, replacementRange: NSRange) {
+            guard let typed = insertString as? String, typed == "=", !hasMarkedText(),
+                  replacementRange.location == NSNotFound, selectedRange().length == 0 else {
+                return super.insertText(insertString, replacementRange: replacementRange)
+            }
+            let cursor = selectedRange().location
+            let ns = string as NSString
+            let lineRange = ns.lineRange(for: NSRange(location: cursor, length: 0))
+            let lineEnd = lineRange.location + lineRange.length
+                - (ns.substring(with: lineRange).hasSuffix("\n") ? 1 : 0)
+            let line = ns.substring(with: NSRange(location: lineRange.location, length: cursor - lineRange.location))
+            guard cursor == lineEnd,
+                  let result = NoteMath.result(forLine: line, textBefore: ns.substring(to: lineRange.location)) else {
+                return super.insertText(insertString, replacementRange: replacementRange)
+            }
+            let spacer = line.hasSuffix(" ") ? "" : " "
+            super.insertText(spacer + "= " + result, replacementRange: replacementRange)
+        }
+
         // MARK: Lists (2026-10-05) — logic in `NoteListEditing`, only the wiring here.
         // All edits go through `insertText(_:replacementRange:)`: that registers
         // undo (⌘Z) and fires `textDidChange`, so the binding and autosave follow.

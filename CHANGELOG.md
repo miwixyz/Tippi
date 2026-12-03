@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.55.0] — 2026-12-03
+
+### Neu
+- **Rechnen in Notizen.** Eine Rechnung tippen und mit `=` abschließen: Tippi schreibt das Ergebnis dahinter (`12 * 4 =` → `12 * 4 = 48`). `+ − * / ^ %`, Klammern, deutsche Zahlen (`1.200,50`), `€` darf dabeistehen. Zeilen wie `Miete = 1.200` legen einen Namen an, den spätere Zeilen derselben Notiz nutzen (`Miete * 12 =`). Ein ⌘Z nimmt `=` und Ergebnis zusammen zurück. Mitten in der Zeile oder hinter normalem Text bleibt `=` ein Zeichen. Gilt im Notizen-Fenster und in den Schnellnotizen. Vorbild: der Notizblock Antinote.
+
+### Intern
+- `NoteMath` (eigener kleiner Rechner statt `NSExpression`, der bei kaputter Eingabe abstürzt und Funktionen aufrufen kann; Länge ≤ 200 Zeichen, Klammertiefe ≤ 50), Anschluss in `PasteAwareTextView.insertText`. Neue Tests `NoteMathTests` (8).
+
 ## [2.54.1] — 2026-12-03
 
 ### Behoben
