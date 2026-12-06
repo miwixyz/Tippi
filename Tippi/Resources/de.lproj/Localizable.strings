@@ -1060,3 +1060,20 @@ Speicher: Ab Werk gibt Tippi das Modell nach 15 Minuten ohne Nutzung frei. Läuf
 "snippetSearch.error.timeout" = "Die KI hat nach 30 Sekunden nicht geantwortet. Mit Return fügst du den Baustein unverändert ein.";
 "snippetSearch.error.promptMissing" = "Der Prompt zum Umformulieren fehlt.";
 "settings.snippets.editor.triggerTooShort" = "Das Kürzel braucht mindestens zwei Zeichen, zum Beispiel :mfg. Ein einzelnes Zeichen würde bei jedem Tippen auslösen.";
+
+/* Menüleiste: Funktionen mit Kurzbefehl (2026-12-06) */
+"menu.shortcut.dictation" = "Diktat starten";
+"menu.shortcut.dictation.stop" = "Diktat beenden";
+"menu.shortcut.lastDictation" = "Letztes Diktat einfügen";
+"menu.shortcut.mailDictation" = "Diktat für Mails";
+"menu.shortcut.reply" = "Antwort per Sprache";
+"menu.shortcut.voiceNote" = "Sprachnotiz";
+"menu.shortcut.emoji" = "Emoji-Auswahl…";
+"menu.shortcut.screenOCR" = "Text vom Bildschirm…";
+"menu.shortcut.tapOrHold" = "%@ doppelt tippen oder halten";
+"menu.shortcut.side.left" = "Linke %@-Taste";
+"menu.shortcut.side.right" = "Rechte %@-Taste";
+"menu.shortcut.speechNotReady" = "Spracherkennung noch nicht bereit";
+
+"settings.voice.dictation.punctuation.enable" = "Fragezeichen und Doppelpunkte ergänzen (Deutsch)";
+"settings.voice.dictation.punctuation.body" = "Setzt ein Fragezeichen, wenn ein Satz eindeutig als Frage gebaut ist („Kannst du …“, „Wann …“), und einen Doppelpunkt nach „Zur Erinnerung“, „Wichtig“ oder vor einer Aufzählung. Ändert nur Satzzeichen, nie Wörter, und braucht keine KI.";

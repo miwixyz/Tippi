@@ -818,9 +818,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let triggerItem = NSMenuItem(
             title: String(localized: "menu.trigger"),
             action: #selector(triggerManually),
-            keyEquivalent: "t"
+            keyEquivalent: ""
         )
-        triggerItem.keyEquivalentModifierMask = [.command, .shift]
         triggerItem.image = menuIcon("wand.and.stars")
         menu.addItem(triggerItem)
 
@@ -839,6 +838,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         )
         snippetSearchItem.image = menuIcon("text.badge.plus")
         menu.addItem(snippetSearchItem)
+        addTextShortcutItems(to: menu)
 
         let passwordItem = NSMenuItem(
             title: String(localized: "password.generate"),
@@ -851,9 +851,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let notesItem = NSMenuItem(
             title: String(localized: "menu.notes"),
             action: #selector(showNotesWindow),
-            keyEquivalent: "n"
+            keyEquivalent: ""
         )
-        notesItem.keyEquivalentModifierMask = [.command, .option]
         notesItem.image = menuIcon("note.text")
         menu.addItem(notesItem)
 
@@ -899,6 +898,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         updateMenuItem = updateItem
 
         menu.addItem(.separator())
+
+        addDictationShortcutItems(to: menu)
 
         // ── Dictation language quick switcher ──────────────────────────
         // Mirrors the picker in Settings → Voice → Language, but lets the
@@ -1070,6 +1071,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         guard let item = statusItem, let menu = statusMenu else { return }
         if quickNotesPopover.isShown { quickNotesPopover.close() }
         dictationCorrectionMenuItem?.isHidden = DictationCorrections.shared.recent == nil
+        refreshMenuShortcuts(in: menu)
         item.menu = menu
         item.button?.performClick(nil)
         item.menu = nil
@@ -1725,6 +1727,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// Nothing to insert is said, not ignored.
     func handleLastDictationHotkey() async {
         guard LastDictationSettings.isEnabled else { return }
+        await insertLastDictation()
+    }
+
+    /// The insert itself, shared by the hot key and the menu entry.
+    func insertLastDictation() async {
         guard let text = LastDictation.shared.recall() else {
             ToastWindowController.shared.show(message: String(localized: "lastDictation.toast.none"))
             return

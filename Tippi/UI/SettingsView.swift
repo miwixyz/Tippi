@@ -1676,6 +1676,7 @@ private struct VoiceTab: View {
     @State private var dictationIndicatorPosition: DictationSettings.IndicatorPosition = DictationSettings.indicatorPosition
     @State private var dictationPostProcess: Bool = DictationSettings.postProcessEnabled
     @State private var dictationLayout: Bool = DictationSettings.layoutEnabled
+    @State private var dictationPunctuation = DictationPunctuation.isEnabled
     @State private var dictationFitInsertion: Bool = DictationSettings.fitInsertionEnabled
     @State private var dictationInsertSound: Bool = DictationSettings.insertSoundEnabled
     @State private var dictationLivePreview: Bool = DictationSettings.livePreviewEnabled
@@ -1814,6 +1815,13 @@ private struct VoiceTab: View {
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
 
+                    // Rule, no AI: question marks and colons flat speech leaves out.
+                    Toggle(String(localized: "settings.voice.dictation.punctuation.enable"), isOn: $dictationPunctuation)
+                        .onChange(of: dictationPunctuation) { _, new in DictationPunctuation.isEnabled = new }
+                    Text(String(localized: "settings.voice.dictation.punctuation.body"))
+                        .font(FamilyTheme.font(.caption))
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
                     // Outside the polish block: the closing rule works without AI.
                     Toggle(String(localized: "settings.voice.dictation.layout.enable"), isOn: $dictationLayout)
                         .onChange(of: dictationLayout) { _, new in DictationSettings.layoutEnabled = new }

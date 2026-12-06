@@ -490,7 +490,7 @@ final class DictationController: ObservableObject {
                 dictationLog.notice("dictation became reply intent (raw=\(raw.count, privacy: .public))")
                 return
             }
-            let (polished, cleanupNotice) = await processTranscript(raw, appName: targetApp?.localizedName ?? "")
+            let (polished, cleanupNotice) = await processTranscript(DictationPunctuation.forDictation(raw), appName: targetApp?.localizedName ?? "")
             let targetID = notesTextView == nil ? targetApp?.bundleIdentifier : nil
             let (final, correction) = prepareInsertion(polished, targetID: targetID,
                                                        isNotes: notesTextView != nil || source == .inbox)

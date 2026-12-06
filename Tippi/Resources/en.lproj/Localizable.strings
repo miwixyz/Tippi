@@ -1058,3 +1058,20 @@ Memory: By default Tippi frees the model after 15 minutes without use. While dic
 "snippetSearch.error.timeout" = "The AI did not answer within 30 seconds. Return inserts the snippet unchanged.";
 "snippetSearch.error.promptMissing" = "The rewrite prompt is missing.";
 "settings.snippets.editor.triggerTooShort" = "The trigger needs at least two characters, e.g. :mfg. A single character would fire every time you type it.";
+
+/* Menu bar: functions with a hot key (2026-12-06) */
+"menu.shortcut.dictation" = "Start Dictation";
+"menu.shortcut.dictation.stop" = "Stop Dictation";
+"menu.shortcut.lastDictation" = "Insert Last Dictation";
+"menu.shortcut.mailDictation" = "Dictation for Mail";
+"menu.shortcut.reply" = "Reply by Voice";
+"menu.shortcut.voiceNote" = "Voice Note";
+"menu.shortcut.emoji" = "Emoji Picker…";
+"menu.shortcut.screenOCR" = "Text from Screen…";
+"menu.shortcut.tapOrHold" = "Double-tap or hold %@";
+"menu.shortcut.side.left" = "left %@ key";
+"menu.shortcut.side.right" = "right %@ key";
+"menu.shortcut.speechNotReady" = "Speech recognition not ready yet";
+
+"settings.voice.dictation.punctuation.enable" = "Add question marks and colons (German)";
+"settings.voice.dictation.punctuation.body" = "Adds a question mark when a sentence is clearly built as a question („Kannst du …“, „Wann …“), and a colon after „Zur Erinnerung“, „Wichtig“ or before a list. Changes punctuation only, never words, and needs no AI.";

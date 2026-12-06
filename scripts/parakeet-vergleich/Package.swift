@@ -18,6 +18,11 @@ let package = Package(
             name: "parakeet-vergleich",
             dependencies: ["Wortfehler", .product(name: "FluidAudio", package: "FluidAudio")]
         ),
+        // Satzzeichen-Prüfstand (2026-12-06): Rohtexte Parakeet v3/Ultra + Apple DictationTranscriber.
+        .executableTarget(
+            name: "satzzeichen-roh",
+            dependencies: [.product(name: "FluidAudio", package: "FluidAudio")]
+        ),
         .testTarget(name: "WortfehlerTests", dependencies: ["Wortfehler"]),
     ],
     // Swift-5-Modus wie die App (SWIFT_VERSION 5.10).

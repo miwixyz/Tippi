@@ -1,0 +1,36 @@
+# Satzzeichen-Prüfstand (2026-12-06). Eine Zeile = ein Diktat, so geschrieben, wie es am Ende dastehen soll.
+# Gewertet werden nur „?“ und „:“ (Anzahl je Diktat). Zeilen mit # sind Kommentare.
+# Kurz (< 50 Zeichen, Tippi bearbeitet sie heute NICHT nach)
+Kommst du morgen mit ins Kino?
+Hast du die Datei schon bekommen?
+Wann fängt die Vorstellung an?
+Wie viele Karten brauchst du?
+Passt dir Donnerstag um 18 Uhr?
+Wer kümmert sich um das Plakat?
+Das klingt gut, oder?
+Ist das Programm schon online?
+Warum ist der Trailer so leise?
+Kannst du mich kurz zurückrufen?
+# Lang (≥ 50 Zeichen, Tippi bearbeitet sie nach)
+Kannst du mir bis morgen Mittag die Liste mit den Vorstellungen für nächste Woche schicken?
+Hast du schon mit dem Kinobetreiber gesprochen, ob wir den Familienfilm am Wochenende zeigen dürfen?
+Wie viele Besucher hatten wir am Samstag in der Spätvorstellung, und lohnt sich das noch?
+Ich habe die Datei überarbeitet. Kannst du sie dir heute noch anschauen?
+Wäre es möglich, das Plakat noch einmal in einer helleren Version zu bekommen?
+Wo finde ich in den Einstellungen die Option für die Vorschau?
+Was hältst du davon, wenn wir die Aktion auf Instagram und Facebook gleichzeitig starten?
+Danke für die schnelle Rückmeldung. Weißt du schon, wann die neuen Bilder kommen?
+Sollen wir den Termin auf Donnerstag verschieben oder lieber gleich absagen?
+Warum funktioniert der Link im Newsletter nicht, obwohl er gestern noch ging?
+# Doppelpunkt
+Für nächste Woche brauchen wir drei Dinge: ein Plakat, ein paar Bilder und einen kurzen Text.
+Wichtig: Die Vorstellung am Freitag beginnt eine halbe Stunde später.
+Meine Frage an dich: Wer übernimmt den Newsletter, solange ich im Urlaub bin?
+Zur Erinnerung: Die Abrechnung muss bis Monatsende beim Verleih sein.
+Folgendes ist mir aufgefallen: Der Trailer läuft auf der Startseite ohne Ton.
+# Gegenprobe (keine Frage, also kein Fragezeichen)
+Ich frage mich, ob wir das Programm nicht früher veröffentlichen sollten.
+Sag mir bitte Bescheid, wann du die Liste fertig hast.
+Ich weiß nicht, wie viele Karten noch übrig sind.
+Er hat gefragt, ob die Vorstellung ausverkauft ist.
+Schick mir einfach kurz, was du davon hältst.
