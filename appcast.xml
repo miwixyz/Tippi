@@ -3,6 +3,16 @@
     <channel>
         <title>Tippi</title>
         <item>
+            <title>2.56.0</title>
+            <pubDate>Mon, 07 Dec 2026 12:10:12 +0100</pubDate>
+            <sparkle:version>820</sparkle:version>
+            <sparkle:shortVersionString>2.56.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<meta charset="utf-8"><h3>Neu</h3><ul><li><b>Fragezeichen und Doppelpunkte beim Diktat.</b> Wer frei spricht, hebt am Satzende selten die Stimme, und die Erkennung setzt dann einen Punkt statt eines Fragezeichens. Tippi ergänzt jetzt „?“, wenn ein Satz eindeutig als Frage gebaut ist („Kannst du mir die Liste schicken“, „Wann kommt das Paket“, „…, oder“), und „:“ nach Ankündigungen wie „Zur Erinnerung“ oder „Wichtig“ und vor Aufzählungen („drei Dinge: …“). Es ändert nur Satzzeichen, nie Wörter. Gilt für deutsche Diktate; Schalter „Fragezeichen und Doppelpunkte ergänzen“ unter Einstellungen → Diktat (ab Werk an).</li><li><b>Alle Kurzbefehl-Funktionen im Menü.</b> Das Tippi-Menü in der Menüleiste enthält jetzt jede Funktion, die einen Kurzbefehl hat: Diktat starten/beenden, Letztes Diktat einfügen, Diktat für Mails, Antwort per Sprache, Sprachnotiz, Emoji-Auswahl und Text vom Bildschirm. Daneben steht der Kurzbefehl, den du eingestellt hast. Abgeschaltete Funktionen bleiben ausgeblendet.</li></ul><h3>Behoben</h3><ul><li><b>„Tippi auslösen“ zeigte im Menü immer ⇧⌘T</b>, auch wenn eine andere Taste eingestellt war. Jetzt steht dort die echte Taste.</li></ul>]]></description>
+            <enclosure url="https://github.com/miwixyz/Tippi/releases/download/v2.56.0/Tippi-2.56.0.dmg" length="30780902" type="application/octet-stream" sparkle:edSignature="yxYZ1ab930/VknUZrZU4qz34MLtVlxaE+NgS9j5MbdjuAUsjtvrsVwFJ6Aah/AYW5YyOOHQJ0ZK7TccaNL+/CQ=="/>
+        </item>
+        <item>
             <title>2.55.0</title>
             <pubDate>Thu, 03 Dec 2026 17:18:53 +0100</pubDate>
             <sparkle:version>815</sparkle:version>
@@ -21,16 +31,6 @@
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
             <description><![CDATA[<meta charset="utf-8"><h3>Behoben</h3><ul><li><b>Verfeinern mit einer Bemerkung statt einer Anweisung.</b> Ein Wunsch wie „anfangen klingt mau“ führte bei Mistral Small zur Meldung „Das Modell hat nur deine Anweisung wiederholt“ oder stand vorne im Ergebnis („Anfangen klingt mau, …“). Tippi sagt dem Modell jetzt, dass ein Wunsch auch Kritik an einer Stelle sein kann: Dann wird genau diese Stelle verbessert, der Rest bleibt. Einleitungen wie „Hier ist …“ fallen weg.</li></ul>]]></description>
             <enclosure url="https://github.com/miwixyz/Tippi/releases/download/v2.54.1/Tippi-2.54.1.dmg" length="30246058" type="application/octet-stream" sparkle:edSignature="sURPL5zyW0DcGY/VSR3+U7kJvRNYeqZ/rwPAMeYgENx5UCdVTQlbDoMSns39ViLWLjRjnqxk20CC+9NAhGaaCg=="/>
-        </item>
-        <item>
-            <title>2.54.0</title>
-            <pubDate>Thu, 03 Dec 2026 15:30:19 +0100</pubDate>
-            <sparkle:version>809</sparkle:version>
-            <sparkle:shortVersionString>2.54.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description><![CDATA[<meta charset="utf-8"><h3>Neu</h3><ul><li><b>Stream-Deck-Profil direkt aus Tippi installieren.</b> Unter Einstellungen → Allgemein → Stream Deck steht neben „Plugin installieren …“ jetzt „Profil installieren“. Du wählst dein Gerät (MK.2, Stream Deck + oder Neo), und Stream Deck übernimmt das fertige Profil als neues Profil. Der Umweg über den Plugin-Ordner und einen Doppelklick entfällt. Ist die Stream-Deck-App nicht installiert, sagt Tippi das.</li></ul><h3>Geändert</h3><ul><li><b>„Übersetzen → ES“ übersetzt jetzt in lateinamerikanisches Spanisch</b> („ustedes“ statt „vosotros“, Wörter wie „carro“, „computadora“, „celular“). Spanien-Spanisch nur noch, wenn der Text das erkennbar verlangt.</li></ul>]]></description>
-            <enclosure url="https://github.com/miwixyz/Tippi/releases/download/v2.54.0/Tippi-2.54.0.dmg" length="30753810" type="application/octet-stream" sparkle:edSignature="sg2ENuH6eP8zK2CN4VHlakQ+vRB5zLLDNKswO/g18cDI1dQENsMqlgLz9UtIlqYYqN/iM+8Loe712zXxU8DWAQ=="/>
         </item>
     </channel>
 </rss>
