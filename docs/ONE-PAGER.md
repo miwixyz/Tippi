@@ -62,6 +62,7 @@ for anything that touches AI.
 
 ## What's in the box
 
+- **Whisper Large v3 Turbo (v2.57)** — an optional, more accurate local speech model next to Whisper Small (874 MB, slower). Parakeet stays the default and the fastest. With several models downloaded, you pick the one that runs.
 - **Question marks in dictation (v2.56)** — when you speak freely your voice rarely rises at the end of a question. Tippi adds the “?” when a German sentence is clearly built as a question, and a colon after announcements or before a list. Punctuation only, never words. Every shortcut feature is now also in the menu, with the key you set.
 - **Math in notes (v2.55)** — type a calculation in a note and end it with =, Tippi writes the result after it. German-style numbers and percent work, and a line like “Rent = 1.200” defines a name that later lines can use.
 - **Stream Deck profiles from the settings (v2.54)** — Settings → General → Stream Deck → Install Profile hands the ready-made profile for the MK.2, Stream Deck + or Neo to Stream Deck; no digging in the plugin folder.

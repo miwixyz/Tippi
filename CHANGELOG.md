@@ -2,12 +2,11 @@
 
 ## [2.57.0] — 2026-12-07
 
-- _Add release notes here._
-
-## [Unveröffentlicht]
-
 ### Neu
 - **Whisper Large v3 Turbo als Spracherkennung wählbar** (Einstellungen → Diktat, 874 MB, mehrsprachig). Genauer als Whisper Small, dafür langsamer (Testsätze: 1,4 s statt 0,8 s je Satz). Parakeet v3 bleibt Standard und ist deutlich schneller. Sind mehrere Whisper-Modelle geladen, zeigt jede Zeile jetzt „Aktiv“ oder einen Knopf „Verwenden“; bisher galt still das zuletzt geladene.
+
+### Intern
+- `scripts/diktat-pruefstand.py` nimmt wie der Modell-Prüfstand Anfrage-Extras als zweites Argument (Messung Sonnet 5 / 5.5 am 07.12.: Sonnet 5 bleibt, 36/36 gegen 34/36). 1071 Tests.
 
 ## [2.56.0] — 2026-12-07
 
