@@ -25,6 +25,9 @@ struct Optionen {
     /// Varianten: ohne Boosting, Boosting mit FluidAudio-Standardschwellen,
     /// Boosting mit Diktat-Schwellen (cbw 0, Ähnlichkeit 0,7, FluidAudio #967).
     var vokabular: URL?
+    /// Whisper-Modelle zusätzlich zu Parakeet (2026-12-07): `small`, `turbo`. Läuft wie in
+    /// Tippi über das whisper-cli der installierten App (`--language de --flash-attn`).
+    var whisper: [String] = []
 }
 
 func hilfe() -> Never {
@@ -39,6 +42,8 @@ func hilfe() -> Never {
       --vokabular Datei mit Begriffen (eine Zeile je Begriff, Varianten nach „:“);
                   misst zusätzlich CTC-Vokabular-Boosting (lädt CTC 110M ≈ 98 MB)
                   und zählt Namenstreffer
+      --whisper   Zusätzlich Whisper messen: small, turbo (Komma-Liste), über
+                  whisper-cli und Modelle der installierten Tippi-App
     """)
     exit(2)
 }
@@ -76,6 +81,14 @@ func leseOptionen() -> Optionen {
             }
         case "--laden": opt.laden = true
         case "--texte": opt.texte = true
+        case "--whisper":
+            guard let wert = args.first else { hilfe() }
+            args.removeFirst()
+            opt.whisper = wert.split(separator: ",").map(String.init)
+            for w in opt.whisper where whisperModelle[w] == nil {
+                print("Unbekanntes Whisper-Modell: \(w) (erlaubt: \(whisperModelle.keys.sorted().joined(separator: ", ")))")
+                exit(2)
+            }
         case "--vokabular":
             guard let wert = args.first else { hilfe() }
             args.removeFirst()
@@ -124,9 +137,58 @@ struct Messung {
 
 /// Eine Spalte der Auswertung: Modell, optional mit Boosting-Sitzung.
 struct Variante {
-    let version: AsrModelVersion
-    let boost: (titel: String, schwellen: VocabularyBoostingSession.Thresholds)?
-    var titel: String { name(version) + (boost.map { "+" + $0.titel } ?? "") }
+    let titel: String
+
+    init(version: AsrModelVersion, boost: (titel: String, schwellen: VocabularyBoostingSession.Thresholds)?) {
+        titel = name(version) + (boost.map { "+" + $0.titel } ?? "")
+    }
+
+    init(titel: String) { self.titel = titel }
+}
+
+// MARK: Whisper (2026-12-07)
+
+/// Dateinamen wie im Tippi-Katalog (`WhisperModel.catalog`).
+let whisperModelle = ["small": "ggml-small.bin", "turbo": "ggml-large-v3-turbo-q8_0.bin"]
+let whisperCli = "/Applications/Tippi.app/Contents/MacOS/whisper-cli"
+let whisperOrdner = FileManager.default.homeDirectoryForCurrentUser
+    .appendingPathComponent("Library/Application Support/com.tippi.app/Models")
+
+/// Ein whisper-cli-Aufruf je Datei, genau wie `WhisperTranscriber`. Die Rechenzeit
+/// enthält deshalb das Laden des Modells — so wartet man in Tippi auch.
+func whisperText(modell: URL, wav: URL, sprache: String) throws -> String {
+    let ausgabe = URL(fileURLWithPath: wav.path + ".txt")
+    try? FileManager.default.removeItem(at: ausgabe)
+    let p = Process()
+    p.executableURL = URL(fileURLWithPath: whisperCli)
+    p.arguments = ["--model", modell.path, "--language", sprache, "--flash-attn", "--output-txt", "--file", wav.path]
+    p.standardOutput = FileHandle.nullDevice
+    p.standardError = FileHandle.nullDevice
+    try p.run()
+    p.waitUntilExit()
+    guard p.terminationStatus == 0 else {
+        throw NSError(domain: "whisper", code: Int(p.terminationStatus),
+                      userInfo: [NSLocalizedDescriptionKey: "whisper-cli Exit \(p.terminationStatus) bei \(wav.lastPathComponent)"])
+    }
+    defer { try? FileManager.default.removeItem(at: ausgabe) }
+    return try String(contentsOf: ausgabe, encoding: .utf8)
+        .split(whereSeparator: \.isNewline).map { $0.trimmingCharacters(in: .whitespaces) }
+        .joined(separator: " ").trimmingCharacters(in: .whitespaces)
+}
+
+func messeWhisper(_ kurz: String, paare: [Paar], sprache: String, begriffe: [String]) throws -> (Variante, Double, [Messung]) {
+    let modell = whisperOrdner.appendingPathComponent(whisperModelle[kurz]!)
+    // Aufwärmen: erster Lauf füllt Dateicache und Metal-Shader, gehört nicht in die Zeit.
+    if let erstes = paare.first { _ = try whisperText(modell: modell, wav: erstes.wav, sprache: sprache) }
+    var je: [Messung] = []
+    for paar in paare {
+        let t0 = Date()
+        let text = try whisperText(modell: modell, wav: paar.wav, sprache: sprache)
+        je.append(Messung(ergebnis: Wortfehler.vergleiche(referenz: paar.referenz, erkannt: text),
+                          rechenzeit: Date().timeIntervalSince(t0), text: text,
+                          namen: Namen.zaehle(referenz: paar.referenz, erkannt: text, begriffe: begriffe)))
+    }
+    return (Variante(titel: kurz == "turbo" ? "W-Turbo" : "W-Small"), 0, je)
 }
 
 /// Boosting-Stufen. „Std“ = FluidAudio-Standard (auf Trefferquote getrimmt),
@@ -226,6 +288,14 @@ guard !paare.isEmpty else {
 // Erst prüfen, ob alles da ist — sonst rechnet v3 eine Minute und erst dann
 // fällt auf, dass Ultra fehlt.
 let fehlend = opt.modelle.filter { !AsrModels.modelsExist(at: AsrModels.defaultCacheDirectory(for: $0), version: $0) }
+for w in opt.whisper {
+    let pfad = whisperOrdner.appendingPathComponent(whisperModelle[w]!).path
+    guard FileManager.default.fileExists(atPath: pfad), FileManager.default.isExecutableFile(atPath: whisperCli) else {
+        print("✗ Whisper \(w): \(pfad) oder \(whisperCli) fehlt")
+        print("  → ZU TUN: in Tippi unter Einstellungen › Spracheingabe das Modell laden")
+        exit(1)
+    }
+}
 if !fehlend.isEmpty, !opt.laden {
     print("✗ Nicht geladen: \(fehlend.map { "Parakeet " + name($0) }.joined(separator: ", "))")
     print("  → ZU TUN: mit --laden erneut starten (lädt v3 ≈ 470 MB bzw. Ultra ≈ 630 MB von Hugging Face)")
@@ -260,6 +330,15 @@ for version in opt.modelle {
     }
 }
 
+for w in opt.whisper {
+    do {
+        messungen.append(try messeWhisper(w, paare: paare, sprache: opt.sprache?.rawValue ?? "auto", begriffe: begriffe))
+    } catch {
+        print("✗ Whisper \(w): \(error.localizedDescription)")
+        exit(1)
+    }
+}
+
 let audioGesamt = paare.reduce(0) { $0 + $1.sekunden }
 print("")
 print("\(paare.count) Dateien, \(sek(audioGesamt)) Audio, Sprachhinweis: \(opt.sprache?.rawValue ?? "auto")")
@@ -282,5 +361,5 @@ for (v, laden, je) in messungen {
     let namen = je.reduce(Namen.Bilanz()) { $0 + $1.namen }
     let namenText = begriffe.isEmpty ? "" : " · Namen \(namen.treffer)/\(namen.soll), falsch eingesetzt \(namen.falsch)"
     print("Gesamt \(spalte(v.titel, 11)) WER \(prozent(summe.rate)) (\(summe.fehler) Fehler / \(summe.referenzWoerter) Wörter) · "
-          + "Rechenzeit \(sek(zeit)) (\(String(format: "%.0f", audioGesamt / max(zeit, 0.001)))× Echtzeit) · Laden \(sek(laden))" + namenText)
+          + "Rechenzeit \(sek(zeit)) (\(String(format: "%.0f", audioGesamt / max(zeit, 0.001)))× Echtzeit) · " + (laden > 0 ? "Laden \(sek(laden))" : "Laden je Datei in der Zeit") + namenText)
 }

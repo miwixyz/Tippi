@@ -3,6 +3,8 @@
 #
 #   bash scripts/parakeet-vergleich.sh <ordner> [--modelle v3,ultra] [--sprache de|auto] [--laden] [--texte]
 #   bash scripts/parakeet-vergleich.sh --eichsatz <ordner>
+#   bash scripts/parakeet-vergleich.sh --aufnahmen <ordner>      # Sprachmemos → satz-NN.wav + .txt
+#   bash scripts/parakeet-vergleich.sh <ordner> --vokabular … --whisper small,turbo --texte
 #   bash scripts/parakeet-vergleich.sh <ordner> --modelle v3 --vokabular scripts/parakeet-vergleich/vokabular-beispiel.txt --texte
 #
 # --vokabular (2026-11-21, Anlass Hex): misst zusaetzlich FluidAudios CTC-Vokabular-Boosting
@@ -27,6 +29,13 @@
 # geloescht). Also z. B. mit QuickTime/Sprachmemos aufnehmen, dann:
 #   afconvert -f WAVE -d LEI16@16000 -c 1 aufnahme.m4a name.wav
 # und den gesprochenen Text als name.txt danebenlegen (so geschrieben, wie er dastehen soll).
+#
+# --aufnahmen (2026-12-07) nimmt das ab: Michael liest die Saetze aus
+# parakeet-vergleich/diktat-saetze.txt der Reihe nach vor (je Satz ein Sprachmemo) und
+# zieht die Memos in <ordner>. Die Audiodateien werden nach Entstehungszeit sortiert,
+# zu satz-NN.wav (16 kHz mono) umgewandelt und bekommen den NN-ten Satz als satz-NN.txt.
+# Stimmt die Anzahl nicht, bricht es ab (ein wiederholter Satz verschiebt sonst alles).
+# --whisper small,turbo misst Whisper ueber das whisper-cli der installierten Tippi-App mit.
 set -euo pipefail
 HIER="$(cd "$(dirname "$0")" && pwd)"
 PAKET="$HIER/parakeet-vergleich"
@@ -59,6 +68,38 @@ Liebe Grüße aus München und bis bald.
 SAETZE
     echo "✓ $i synthetische Paare in $ziel — nur zum Eichen, keine Entscheidungsgrundlage"
 }
+
+aufnahmen() {
+    local ordner="$1" liste="$PAKET/diktat-saetze.txt"
+    local saetze=() dateien=() zeile
+    while IFS= read -r zeile; do
+        case "$zeile" in ''|'#'*) continue ;; esac
+        saetze+=("$zeile")
+    done < "$liste"
+    # Audiodateien nach Entstehungszeit (Sprachmemos: .m4a / .qta), schon erzeugte satz-NN.wav nicht
+    while IFS= read -r zeile; do dateien+=("$zeile"); done < <(
+        find "$ordner" -maxdepth 1 -type f \( -iname '*.m4a' -o -iname '*.qta' -o -iname '*.mp4' -o -iname '*.aiff' -o -iname '*.wav' \) \
+            ! -name 'satz-*.wav' -exec stat -f '%B %N' {} + | sort -n | cut -d' ' -f2-)
+    if [ "${#dateien[@]}" -ne "${#saetze[@]}" ]; then
+        echo "✗ ${#dateien[@]} Aufnahmen, aber ${#saetze[@]} Saetze in $liste"
+        echo "  → ZU TUN: je Satz genau eine Aufnahme (wiederholte Versuche vorher loeschen)"
+        exit 1
+    fi
+    local i name
+    for i in "${!saetze[@]}"; do
+        name=$(printf 'satz-%02d' $((i + 1)))
+        afconvert -f WAVE -d LEI16@16000 -c 1 "${dateien[$i]}" "$ordner/$name.wav"
+        printf '%s\n' "${saetze[$i]}" > "$ordner/$name.txt"
+        echo "$name ← $(basename "${dateien[$i]}")"
+    done
+    echo "✓ ${#saetze[@]} Paare in $ordner"
+}
+
+if [ "${1:-}" = "--aufnahmen" ]; then
+    [ -n "${2:-}" ] || { echo "Aufruf: $0 --aufnahmen <ordner>"; exit 2; }
+    aufnahmen "$2"
+    exit 0
+fi
 
 if [ "${1:-}" = "--eichsatz" ]; then
     [ -n "${2:-}" ] || { echo "Aufruf: $0 --eichsatz <ordner>"; exit 2; }

@@ -1,0 +1,21 @@
+# Sätze für die Messung an eigenen Aufnahmen (2026-12-07): Parakeet v3/Ultra mit und ohne
+# Vokabular-Boosting gegen Whisper Small/Turbo. Eine Zeile = ein Satz = eine Aufnahme, in
+# dieser Reihenfolge. `parakeet-vergleich.sh --aufnahmen` legt sie als satz-NN.txt neben die
+# Aufnahmen. Zahlen als Wort und ohne Ziffern-Sätze, weil die Wortfehlerrate „drei“ gegen „3“
+# als Fehler zählt. Hälfte mit Namen aus vokabular-beispiel.txt, dazu Fallen („Tipps“,
+# „Tipi“-ähnliche Wörter), die Boosting nicht zum Namen machen darf.
+Kannst du mir bitte kurz sagen, ob die Programmdaten für nächste Woche schon da sind?
+Ich habe in Tippi gerade die neue Spracherkennung ausprobiert und sie läuft ziemlich gut.
+Die Kinoseite im CINEWEB-System braucht noch einen neuen Text für die Preise.
+Für CineSocial planen wir diese Woche drei Beiträge für Instagram und zwei für Facebook.
+Hast du noch ein paar gute Tipps, wie man die Trailer kürzer schneiden kann?
+Das Movieplexx möchte die Anzeige für den Familienfilm noch einmal verlängern.
+Bei den Gröbenlichtspielen fehlt im Flyer die Uhrzeit für die Sonntagsvorstellung.
+Die Kollegen aus Ottobrunn und Abensberg melden sich morgen früh wegen der Bilder.
+Ich schreibe das eben in Teable, dann sieht es auch das Team.
+Am Wochenende waren wir zelten, das Zelt war ein richtiges kleines Tipi.
+Das BiiGZ in Günzburg hat ab Dezember neue Öffnungszeiten an der Kasse.
+Ehrlich gesagt weiß ich noch nicht, ob wir das so lassen oder komplett neu machen.
+Im Forsthof und beim Rheinflimmern laufen die Plakate erst ab Donnerstag.
+Parakeet erkennt die Sprache auf dem Mac, ohne dass etwas ins Internet geht.
+Vielen Dank für deine Geduld, ich melde mich, sobald ich mehr weiß.
