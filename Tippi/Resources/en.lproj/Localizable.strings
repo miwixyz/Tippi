@@ -753,6 +753,8 @@ Memory: By default Tippi frees the model after 15 minutes without use. While dic
 "voice.model.download" = "Download";
 "voice.model.cancel" = "Cancel";
 "voice.model.delete" = "Delete";
+"voice.model.use" = "Use";
+"voice.model.active" = "Active";
 
 "settings.voice.language.hint" = "Choose the language you'll dictate in, or Auto-detect.";
 "settings.voice.advanced.title" = "Advanced";

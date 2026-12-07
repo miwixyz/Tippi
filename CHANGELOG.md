@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unveröffentlicht]
+
+### Neu
+- **Whisper Large v3 Turbo als Spracherkennung wählbar** (Einstellungen → Diktat, 874 MB, mehrsprachig). Genauer als Whisper Small, dafür langsamer (Testsätze: 1,4 s statt 0,8 s je Satz). Parakeet v3 bleibt Standard und ist deutlich schneller. Sind mehrere Whisper-Modelle geladen, zeigt jede Zeile jetzt „Aktiv“ oder einen Knopf „Verwenden“; bisher galt still das zuletzt geladene.
+
 ## [2.56.0] — 2026-12-07
 
 ### Neu

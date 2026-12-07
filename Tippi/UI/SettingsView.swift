@@ -2095,6 +2095,8 @@ private struct ModelRow: View {
     let model: WhisperModel
     @ObservedObject var manager: WhisperModelManager
     @State private var isDownloaded: Bool = false
+    /// Observed only so every row redraws when another row switches the active model.
+    @AppStorage(WhisperConfig.modelKey) private var activeModelPath: String = ""
 
     var isThisDownloading: Bool {
         manager.downloadingModel == model.id
@@ -2148,6 +2150,19 @@ private struct ModelRow: View {
                     .foregroundStyle(.secondary)
                 }
             } else if isDownloaded {
+                // Since Large v3 Turbo (2026-12-07) two installed models are a real
+                // choice; before, the last download silently won and the row didn't say.
+                if model.isActive {
+                    Text(String(localized: "voice.model.active"))
+                        .font(FamilyTheme.font(.caption))
+                        .foregroundStyle(.secondary)
+                } else {
+                    Button(String(localized: "voice.model.use")) {
+                        WhisperConfig.modelPath = model.localURL.path
+                    }
+                    .buttonStyle(.bordered)
+                    .font(FamilyTheme.font(.caption))
+                }
                 Button(String(localized: "voice.model.delete")) {
                     manager.delete(model)
                     isDownloaded = false

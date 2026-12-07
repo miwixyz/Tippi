@@ -42,6 +42,11 @@ struct WhisperModel: Identifiable, Hashable {
         FileManager.default.fileExists(atPath: localURL.path)
     }
 
+    /// The model whisper-cli runs with — the stored choice, else the auto-detected one.
+    var isActive: Bool {
+        isDownloaded && WhisperConfig.modelPath == localURL.path
+    }
+
     // Spaltenausrichtung ist hier Absicht (Modelle zeilenweise vergleichbar).
     // swiftlint:disable comma colon
     static let catalog: [WhisperModel] = [
@@ -55,6 +60,13 @@ struct WhisperModel: Identifiable, Hashable {
                      sha256: "c6138d6d58ecc8322097e0f987c32f1be8bb0a18532a3f88f734d1bbf9c41e5d"),
         WhisperModel(id: "small",    displayName: "Small (Multilingual)",  filename: "ggml-small.bin",    sizeMB: 488,  languages: "Multilingual",
                      sha256: "1be3a9b2063867b937e64e2ec7483364a79917e157fa98c5d94b5c1fffea987b"),
+        // 2026-12-07: q8_0 instead of q5_0 (574 MB) or full (1.6 GB) — q8 is near-lossless and
+        // measured as fast as q5 here (10 synthetic German sentences, Mac mini M2 Pro: 1.38 s vs
+        // 1.44 s per sentence incl. model load; Small 0.77 s, Parakeet v3 0.06 s). The synthetic
+        // voice was too clean to separate them on accuracy (all 0.9 % WER): an option, not a default.
+        WhisperModel(id: "large-v3-turbo", displayName: "Large v3 Turbo (Multilingual)",
+                     filename: "ggml-large-v3-turbo-q8_0.bin",                    sizeMB: 874,  languages: "Multilingual",
+                     sha256: "317eb69c11673c9de1e1f0d459b253999804ec71ac4c23c17ecf5fbe24e259a1"),
     ]
     // swiftlint:enable comma colon
 }

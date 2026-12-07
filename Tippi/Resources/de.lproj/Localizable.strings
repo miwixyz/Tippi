@@ -728,6 +728,8 @@ Speicher: Ab Werk gibt Tippi das Modell nach 15 Minuten ohne Nutzung frei. Läuf
 "voice.model.download" = "Laden";
 "voice.model.cancel" = "Abbrechen";
 "voice.model.delete" = "Löschen";
+"voice.model.use" = "Verwenden";
+"voice.model.active" = "Aktiv";
 
 "settings.voice.language.hint" = "Sprache, in der du diktierst — oder automatisch erkennen.";
 "settings.voice.advanced.title" = "Erweitert";

@@ -58,6 +58,15 @@ final class AuditNiedrigTests: XCTestCase {
         XCTAssertEqual(Set(WhisperModel.catalog.map(\.sha256)).count, WhisperModel.catalog.count)
     }
 
+    /// Turbo (2026-12-07) is the q8_0 build, checksum from the pinned revision's LFS metadata
+    /// and re-hashed after a real download.
+    func testLargeV3TurboIsOfferedAsQ8() throws {
+        let turbo = try XCTUnwrap(WhisperModel.catalog.first { $0.id == "large-v3-turbo" })
+        XCTAssertEqual(turbo.filename, "ggml-large-v3-turbo-q8_0.bin")
+        XCTAssertEqual(turbo.sha256, "317eb69c11673c9de1e1f0d459b253999804ec71ac4c23c17ecf5fbe24e259a1")
+        XCTAssertEqual(Set(WhisperModel.catalog.map(\.filename)).count, WhisperModel.catalog.count)
+    }
+
     func testChecksumOfAFileMatchesCryptoKit() throws {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("tippi-sha-\(UUID().uuidString)")
         defer { try? FileManager.default.removeItem(at: url) }

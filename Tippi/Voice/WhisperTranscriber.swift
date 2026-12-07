@@ -26,7 +26,7 @@ enum WhisperError: LocalizedError {
 
 /// Persisted via UserDefaults. `isConfigured` is the single gate for enabling the feature.
 enum WhisperConfig {
-    private static let modelKey  = "voice.whisperModelPath"
+    static let modelKey  = "voice.whisperModelPath"
     private static let langKey   = "voice.language"
 
     // MARK: Binary resolution
