@@ -3,6 +3,16 @@
     <channel>
         <title>Tippi</title>
         <item>
+            <title>2.57.0</title>
+            <pubDate>Mon, 07 Dec 2026 13:22:51 +0100</pubDate>
+            <sparkle:version>826</sparkle:version>
+            <sparkle:shortVersionString>2.57.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<meta charset="utf-8"><h3>Neu</h3><ul><li><b>Whisper Large v3 Turbo als Spracherkennung wählbar</b> (Einstellungen → Diktat, 874 MB, mehrsprachig). Genauer als Whisper Small, dafür langsamer (Testsätze: 1,4 s statt 0,8 s je Satz). Parakeet v3 bleibt Standard und ist deutlich schneller. Sind mehrere Whisper-Modelle geladen, zeigt jede Zeile jetzt „Aktiv“ oder einen Knopf „Verwenden“; bisher galt still das zuletzt geladene.</li></ul>]]></description>
+            <enclosure url="https://github.com/miwixyz/Tippi/releases/download/v2.57.0/Tippi-2.57.0.dmg" length="30785746" type="application/octet-stream" sparkle:edSignature="kt4ciyomlDHq68zDQ3SPxRhmBYP5fgDUxT3/KRDANIVhMTvStvz9ZlsIRQR4zf9QMOqx1mnTabtxvwtkMAuQAw=="/>
+        </item>
+        <item>
             <title>2.56.0</title>
             <pubDate>Mon, 07 Dec 2026 12:10:12 +0100</pubDate>
             <sparkle:version>820</sparkle:version>
@@ -21,16 +31,6 @@
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
             <description><![CDATA[<meta charset="utf-8"><h3>Neu</h3><ul><li><b>Rechnen in Notizen.</b> Eine Rechnung tippen und mit <code>=</code> abschließen: Tippi schreibt das Ergebnis dahinter (<code>12 * 4 =</code> → <code>12 * 4 = 48</code>). <code>+ − * / ^ %</code>, Klammern, deutsche Zahlen (<code>1.200,50</code>), <code>€</code> darf dabeistehen. Zeilen wie <code>Miete = 1.200</code> legen einen Namen an, den spätere Zeilen derselben Notiz nutzen (<code>Miete * 12 =</code>). Ein ⌘Z nimmt <code>=</code> und Ergebnis zusammen zurück. Mitten in der Zeile oder hinter normalem Text bleibt <code>=</code> ein Zeichen. Gilt im Notizen-Fenster und in den Schnellnotizen. Vorbild: der Notizblock Antinote.</li></ul>]]></description>
             <enclosure url="https://github.com/miwixyz/Tippi/releases/download/v2.55.0/Tippi-2.55.0.dmg" length="30760374" type="application/octet-stream" sparkle:edSignature="jp9xId5ZNcI8m7hR5IwDvozcow/8rs/nrMLIZnMUZixkwxQr+4cNr4aZuDSpMm0YwwKzCWmwqzgYsdiLb1bjCw=="/>
-        </item>
-        <item>
-            <title>2.54.1</title>
-            <pubDate>Thu, 03 Dec 2026 15:55:27 +0100</pubDate>
-            <sparkle:version>812</sparkle:version>
-            <sparkle:shortVersionString>2.54.1</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description><![CDATA[<meta charset="utf-8"><h3>Behoben</h3><ul><li><b>Verfeinern mit einer Bemerkung statt einer Anweisung.</b> Ein Wunsch wie „anfangen klingt mau“ führte bei Mistral Small zur Meldung „Das Modell hat nur deine Anweisung wiederholt“ oder stand vorne im Ergebnis („Anfangen klingt mau, …“). Tippi sagt dem Modell jetzt, dass ein Wunsch auch Kritik an einer Stelle sein kann: Dann wird genau diese Stelle verbessert, der Rest bleibt. Einleitungen wie „Hier ist …“ fallen weg.</li></ul>]]></description>
-            <enclosure url="https://github.com/miwixyz/Tippi/releases/download/v2.54.1/Tippi-2.54.1.dmg" length="30246058" type="application/octet-stream" sparkle:edSignature="sURPL5zyW0DcGY/VSR3+U7kJvRNYeqZ/rwPAMeYgENx5UCdVTQlbDoMSns39ViLWLjRjnqxk20CC+9NAhGaaCg=="/>
         </item>
     </channel>
 </rss>
