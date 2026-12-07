@@ -2,7 +2,15 @@
 
 ## [2.56.0] — 2026-12-07
 
-- _Add release notes here._
+### Neu
+- **Fragezeichen und Doppelpunkte beim Diktat.** Wer frei spricht, hebt am Satzende selten die Stimme, und die Erkennung setzt dann einen Punkt statt eines Fragezeichens. Tippi ergänzt jetzt „?“, wenn ein Satz eindeutig als Frage gebaut ist („Kannst du mir die Liste schicken“, „Wann kommt das Paket“, „…, oder“), und „:“ nach Ankündigungen wie „Zur Erinnerung“ oder „Wichtig“ und vor Aufzählungen („drei Dinge: …“). Es ändert nur Satzzeichen, nie Wörter. Gilt für deutsche Diktate; Schalter „Fragezeichen und Doppelpunkte ergänzen“ unter Einstellungen → Diktat (ab Werk an).
+- **Alle Kurzbefehl-Funktionen im Menü.** Das Tippi-Menü in der Menüleiste enthält jetzt jede Funktion, die einen Kurzbefehl hat: Diktat starten/beenden, Letztes Diktat einfügen, Diktat für Mails, Antwort per Sprache, Sprachnotiz, Emoji-Auswahl und Text vom Bildschirm. Daneben steht der Kurzbefehl, den du eingestellt hast. Abgeschaltete Funktionen bleiben ausgeblendet.
+
+### Behoben
+- **„Tippi auslösen“ zeigte im Menü immer ⇧⌘T**, auch wenn eine andere Taste eingestellt war. Jetzt steht dort die echte Taste.
+
+### Intern
+- `DictationPunctuation` läuft direkt nach der Erkennung, vor der KI-Glättung (die ein fehlendes „?“ nie ergänzt hat). Gemessen an einer vorgelesenen Aufnahme mit allen „?“ und „:“ entfernt: Fragen 19/19, Doppelpunkt 4/5, keine falschen Fragezeichen; freies Diktieren am 07.12. abgenommen. Tests `DictationPunctuationTests` (75 Frage-Varianten + 21 Aussagen), Prüfstand `scripts/satzzeichen-pruefstand.py`, `scripts/satzzeichen-regel.py`. Menü: `AppDelegate+MenuShortcuts.swift`.
 
 ## [2.55.0] — 2026-12-03
 
