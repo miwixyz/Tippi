@@ -36,6 +36,7 @@ Tippi/
 ├── App/
 │   ├── TippiApp.swift              # @main, NSApplication-Setup
 │   ├── AppDelegate.swift           # Lifecycle, MenuBar, Hotkey-Verdrahtung (7 Hotkeys + Sicherheits-Hotkey)
+│   ├── AppDelegate+MenuShortcuts.swift # 2.56 — Menüeinträge für jede Funktion mit Kurzbefehl, zeigt die eingestellte Taste
 │   ├── AppDelegate+SnippetSearch.swift # Bausteinsuche: Kürzel ⌥⌘B (id 12, Konfliktprüfung) + Menüeintrag
 │   └── AppDelegate+StreamDeck.swift # 2.41 — Stream-Deck-Befehle auf dieselben Wege wie Kürzel/Menü, Zustand fürs Plugin
 ├── Core/
@@ -64,6 +65,7 @@ Tippi/
 │   │                               #   mit InsertionFitter, Messpunkt `insert-fit`
 │   ├── DictationAutoReturn.swift   # v2.16 — Enter nach dem Diktat, pro App. In Terminals /
 │   │                               #   Code-Editoren nur bei von der KI unverändertem Text
+│   ├── DictationPunctuation.swift  # 2.56 — „?“ bei gebauten Fragen, „:“ nach Ankündigungen; nur Deutsch, vor der Glättung
 │   ├── DictationLayout.swift       # 2.21 — „Absätze und Satzzeichen" im Diktat, rein regelbasiert
 │   │                               #   (Anrede, Satz je Zeile, Gruß, Doppelpunkt; NLTokenizer) + Weiche
 │   │                               #   `layoutWanted` (nie in Terminals/Enter-Apps), rein + getestet
