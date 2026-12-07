@@ -1,5 +1,9 @@
 # Changelog
 
+## [2.56.0] — 2026-12-07
+
+- _Add release notes here._
+
 ## [2.55.0] — 2026-12-03
 
 ### Neu
