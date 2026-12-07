@@ -102,10 +102,11 @@ def main():
     nur_steuer = "--nur-steuer" in sys.argv
     prompt, standard = aufbau()
     modell = argv[0] if argv else standard
-    key = subprocess.run(["/bin/bash", KEYS, "get", "ANTHROPIC_API_KEY"], capture_output=True, text=True).stdout.strip()
+    extra = json.loads(argv[1]) if len(argv) > 1 else {}  # Kandidat mit anderer Anfrageform, wie im modell-pruefstand
+    key =subprocess.run(["/bin/bash", KEYS, "get", "ANTHROPIC_API_KEY"], capture_output=True, text=True).stdout.strip()
     if not key:
         sys.exit("✗ ANTHROPIC_API_KEY nicht im Schlüsselbund")
-    print(f"Modell {modell} · Standard im Code: {standard}\n")
+    print(f"Modell {modell}{' ' + json.dumps(extra) if extra else ''} · Standard im Code: {standard}\n")
 
     saetze = [("Steuerfälle", STEUERFAELLE)]
     if not nur_steuer:
@@ -116,7 +117,8 @@ def main():
         print(f"── {name}")
         for f in faelle:
             req = urllib.request.Request("https://api.anthropic.com/v1/messages",
-                                         data=json.dumps(anfrage(modell, prompt, f["text"])).encode(), method="POST",
+                                         data=json.dumps({**anfrage(modell, prompt, f["text"]), **extra}).encode(),
+                                         method="POST",
                                          headers={"x-api-key": key, "anthropic-version": "2023-06-01",
                                                   "content-type": "application/json"})
             t = time.time()
