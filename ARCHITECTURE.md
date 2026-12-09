@@ -464,6 +464,14 @@ enum KeychainStore {
 - `NSStatusItem` mit SF Symbol „pencil.and.outline"
 - Popover statt Menu für moderne UX
 
+### 8.5 Eigene Textflächen (Notizen, Schnellnotizen)
+
+Tippi nimmt seine eigenen Fenster von Funktionen aus, die systemweit laufen (Textbausteine, „:“-Vorschläge, Auswahlleiste): In den Einstellungen wird ein Kürzel *angelegt*, nicht benutzt, und ein Klick auf die Leiste selbst ist kein Markieren. Ausnahmen sind die Textflächen: das Notizen-Fenster (`TippiNotesWindow`) und das Schnellnotizen-Panel (`TippiQuickNotesPanel`). Beide stehen in `SnippetKeystrokeMonitor.expansionAllowedWindowIdentifiers`; `SelectionPopupMonitor.isTextSurfacePanel` nutzt dieselbe Liste.
+
+- Das Schnellnotizen-Panel ist ein nicht aktivierendes `NSPanel`. Tippi ist dabei mal aktiv, mal nicht (gemessen 09.12.2026: `appActive=false` beim Tippen, `true` nach Klick ins Panel). Ausnahmen deshalb nie über `NSApp.isActive` oder „ist ein `NSPanel`“ bauen, sondern über die Fensterkennung.
+- Neue Textfläche → Kennung setzen, auf die Liste, Test in `SnippetWindowSuppressionTests`/`SelectionPopupNotesGateTests`.
+- Derselbe Fehler trat viermal auf (2.11.4, 20.09. Auswahlleiste, 2.57.1, 2.57.2): eine Sperre für „Tippi ist vorne“ sperrte eine eigene Textfläche mit aus.
+
 ---
 
 ## 9. State & Persistence
