@@ -2,12 +2,11 @@
 
 ## [2.57.1] — 2026-12-09
 
-- _Add release notes here._
-
-## [Unreleased]
-
 ### Behoben
 - **Textbausteine und „:“-Vorschläge in den Schnellnotizen.** Im Notizfenster unter dem Menüleisten-Symbol erschien beim Tippen von „:“ keine Vorschlagsliste, und Kürzel wurden nicht ersetzt. Das Fenster war Tippi unbekannt, deshalb wurden die Tasten dort verworfen. Im großen Notizfenster ging es schon.
+
+### Intern
+- Test sichert, dass die Kennung des Schnellnotizen-Fensters auf der Freigabeliste des Tastenwächters steht. 1072 Tests.
 
 ## [2.57.0] — 2026-12-07
 

@@ -541,6 +541,7 @@ Provider-specific privacy varies — review each provider's data policy if you h
 | v2.40.1 | ✅ Done | **Safer notes sync** — a note renamed on two Macs keeps both versions; autocomplete no longer queues stale requests |
 | v2.40.2 | ✅ Done | **Hardening** — local MLX runs with a fixed environment; a hung app no longer freezes typing for seconds |
 | v2.50.0 | ✅ Done | **Snippet Search** (⌥⌘B): search your snippets by name, trigger or text from any app; “more formal” / “more casual” rewrite one first, shown before inserting. Snippets get a name, imported ones too; triggers need two characters |
+| v2.57.1 | ✅ Done | Fix: snippets and the “:” suggestion list work in the quick-notes panel under the menu bar icon |
 | v2.57.0 | ✅ Done | **Whisper Large v3 Turbo** as a selectable speech model (874 MB, q8, pinned + checksummed); “Use” / “Active” to switch between downloaded Whisper models. Parakeet v3 stays the default |
 | v2.56.0 | ✅ Done | **Question marks and colons in dictation** (German, rule before AI cleanup, measured 19/19 questions); every shortcut feature in the menu with its current key |
 | v2.55.0 | ✅ Done | **Math in notes**: end a calculation with `=` and Tippi writes the result after it (`12 * 4 =` → `12 * 4 = 48`); German-style numbers, percent, parentheses; lines like `Rent = 1.200` define names later lines of the same note can use. Own small evaluator instead of `NSExpression` |
