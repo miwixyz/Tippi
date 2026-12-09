@@ -3,6 +3,16 @@
     <channel>
         <title>Tippi</title>
         <item>
+            <title>2.57.2</title>
+            <pubDate>Wed, 09 Dec 2026 22:00:32 +0100</pubDate>
+            <sparkle:version>836</sparkle:version>
+            <sparkle:shortVersionString>2.57.2</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<meta charset="utf-8"><h3>Behoben</h3><ul><li><b>Auswahlleiste im Schnellnotizen-Fenster.</b> Markierte man im Notizfenster unter dem Menüleisten-Symbol ein Wort, erschien keine Leiste. Tippi übersprang Klicks in seine eigenen schwebenden Fenster, damit ein Klick auf die Leiste selbst nicht als Markieren zählt, und das Schnellnotizen-Fenster fiel mit darunter. Es zählt jetzt als Textfläche wie das große Notizfenster.</li></ul>]]></description>
+            <enclosure url="https://github.com/miwixyz/Tippi/releases/download/v2.57.2/Tippi-2.57.2.dmg" length="30786555" type="application/octet-stream" sparkle:edSignature="Cmm3OkiS8kGp/nhfNP37G7BdQDc/GyMLtiZMayMW3NyN+46SvjbZoHlekB2YEpjGXTASGQu9XRLIh+rVvlFyAw=="/>
+        </item>
+        <item>
             <title>2.57.1</title>
             <pubDate>Wed, 09 Dec 2026 21:28:06 +0100</pubDate>
             <sparkle:version>832</sparkle:version>
@@ -21,16 +31,6 @@
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
             <description><![CDATA[<meta charset="utf-8"><h3>Neu</h3><ul><li><b>Whisper Large v3 Turbo als Spracherkennung wählbar</b> (Einstellungen → Diktat, 874 MB, mehrsprachig). Genauer als Whisper Small, dafür langsamer (Testsätze: 1,4 s statt 0,8 s je Satz). Parakeet v3 bleibt Standard und ist deutlich schneller. Sind mehrere Whisper-Modelle geladen, zeigt jede Zeile jetzt „Aktiv“ oder einen Knopf „Verwenden“; bisher galt still das zuletzt geladene.</li></ul>]]></description>
             <enclosure url="https://github.com/miwixyz/Tippi/releases/download/v2.57.0/Tippi-2.57.0.dmg" length="30785746" type="application/octet-stream" sparkle:edSignature="kt4ciyomlDHq68zDQ3SPxRhmBYP5fgDUxT3/KRDANIVhMTvStvz9ZlsIRQR4zf9QMOqx1mnTabtxvwtkMAuQAw=="/>
-        </item>
-        <item>
-            <title>2.56.0</title>
-            <pubDate>Mon, 07 Dec 2026 12:10:12 +0100</pubDate>
-            <sparkle:version>820</sparkle:version>
-            <sparkle:shortVersionString>2.56.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description><![CDATA[<meta charset="utf-8"><h3>Neu</h3><ul><li><b>Fragezeichen und Doppelpunkte beim Diktat.</b> Wer frei spricht, hebt am Satzende selten die Stimme, und die Erkennung setzt dann einen Punkt statt eines Fragezeichens. Tippi ergänzt jetzt „?“, wenn ein Satz eindeutig als Frage gebaut ist („Kannst du mir die Liste schicken“, „Wann kommt das Paket“, „…, oder“), und „:“ nach Ankündigungen wie „Zur Erinnerung“ oder „Wichtig“ und vor Aufzählungen („drei Dinge: …“). Es ändert nur Satzzeichen, nie Wörter. Gilt für deutsche Diktate; Schalter „Fragezeichen und Doppelpunkte ergänzen“ unter Einstellungen → Diktat (ab Werk an).</li><li><b>Alle Kurzbefehl-Funktionen im Menü.</b> Das Tippi-Menü in der Menüleiste enthält jetzt jede Funktion, die einen Kurzbefehl hat: Diktat starten/beenden, Letztes Diktat einfügen, Diktat für Mails, Antwort per Sprache, Sprachnotiz, Emoji-Auswahl und Text vom Bildschirm. Daneben steht der Kurzbefehl, den du eingestellt hast. Abgeschaltete Funktionen bleiben ausgeblendet.</li></ul><h3>Behoben</h3><ul><li><b>„Tippi auslösen“ zeigte im Menü immer ⇧⌘T</b>, auch wenn eine andere Taste eingestellt war. Jetzt steht dort die echte Taste.</li></ul>]]></description>
-            <enclosure url="https://github.com/miwixyz/Tippi/releases/download/v2.56.0/Tippi-2.56.0.dmg" length="30780902" type="application/octet-stream" sparkle:edSignature="yxYZ1ab930/VknUZrZU4qz34MLtVlxaE+NgS9j5MbdjuAUsjtvrsVwFJ6Aah/AYW5YyOOHQJ0ZK7TccaNL+/CQ=="/>
         </item>
     </channel>
 </rss>
