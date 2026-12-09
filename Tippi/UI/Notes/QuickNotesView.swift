@@ -161,6 +161,12 @@ private final class QuickNotesPanel: NSPanel {
 /// which already carries the whole menu.
 @MainActor
 final class QuickNotesPopoverController {
+    /// Stamped onto the panel so `SnippetKeystrokeMonitor` lets snippets and
+    /// `:`-suggestions through while Tippi is frontmost. Without it the panel had
+    /// no identifier and every keystroke was discarded (reported 2026-12-09:
+    /// „hier greifen die : Snippets nicht. Es kommt kein Pop-Up!“).
+    static let windowIdentifier = NSUserInterfaceItemIdentifier("TippiQuickNotesPanel")
+
     /// Tab shown last — reopening lands on it again (this session only).
     static var lastSelectedID: UUID?
 
@@ -256,6 +262,7 @@ final class QuickNotesPopoverController {
             defer: false
         )
         panel.contentViewController = hosting
+        panel.identifier = Self.windowIdentifier
         // The bars' glass can only sample the screen if nothing opaque sits between
         // (same fix as ClickableHostingView, 2026-09-14).
         hosting.view.wantsLayer = true

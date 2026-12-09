@@ -122,9 +122,10 @@ final class SnippetKeystrokeMonitor: ObservableObject {
     }
 
     /// Identifiers of Tippi's own windows where snippet expansion is wanted.
-    /// Currently just Notes; Settings and Welcome stay suppressed because a
-    /// trigger typed there is being *defined*, not used.
-    static let expansionAllowedWindowIdentifiers: Set<String> = ["TippiNotesWindow"]
+    /// Notes window and the quick-notes panel under the menu bar icon (added
+    /// 2026-12-09); Settings and Welcome stay suppressed because a trigger typed
+    /// there is being *defined*, not used.
+    static let expansionAllowedWindowIdentifiers: Set<String> = ["TippiNotesWindow", "TippiQuickNotesPanel"]
 
     /// Pure decision so it is testable without building windows: given the
     /// identifier of the key window while Tippi is frontmost, should the

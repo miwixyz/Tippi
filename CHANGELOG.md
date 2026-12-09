@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+### Behoben
+- **Textbausteine und „:“-Vorschläge in den Schnellnotizen.** Im Notizfenster unter dem Menüleisten-Symbol erschien beim Tippen von „:“ keine Vorschlagsliste, und Kürzel wurden nicht ersetzt. Das Fenster war Tippi unbekannt, deshalb wurden die Tasten dort verworfen. Im großen Notizfenster ging es schon.
+
 ## [2.57.0] — 2026-12-07
 
 ### Neu

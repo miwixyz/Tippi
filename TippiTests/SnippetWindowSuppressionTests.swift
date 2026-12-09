@@ -72,12 +72,23 @@ final class SnippetWindowSuppressionTests: XCTestCase {
         )
     }
 
+    /// Same contract for the quick-notes panel under the menu bar icon: it had
+    /// no identifier at all, so `:` showed no suggestions there (2026-12-09).
+    func testQuickNotesPanelIdentifierIsOnTheAllowList() {
+        XCTAssertTrue(
+            SnippetKeystrokeMonitor.expansionAllowedWindowIdentifiers
+                .contains(QuickNotesPopoverController.windowIdentifier.rawValue),
+            "Snippets stopped working in the quick-notes panel."
+        )
+    }
+
     /// Guards the other direction: the allow-list must not quietly grow to
     /// include a window where a trigger is being *defined* rather than used.
     func testAllowListContainsOnlyNotes() {
         XCTAssertEqual(
             SnippetKeystrokeMonitor.expansionAllowedWindowIdentifiers,
-            [NotesWindowController.windowIdentifier.rawValue],
+            [NotesWindowController.windowIdentifier.rawValue,
+             QuickNotesPopoverController.windowIdentifier.rawValue],
             "Adding a window here means snippets expand while typing in it — deliberate act only."
         )
     }
