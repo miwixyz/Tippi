@@ -2,7 +2,11 @@
 
 ## [2.57.2] — 2026-12-09
 
-- _Add release notes here._
+### Behoben
+- **Auswahlleiste im Schnellnotizen-Fenster.** Markierte man im Notizfenster unter dem Menüleisten-Symbol ein Wort, erschien keine Leiste. Tippi übersprang Klicks in seine eigenen schwebenden Fenster, damit ein Klick auf die Leiste selbst nicht als Markieren zählt, und das Schnellnotizen-Fenster fiel mit darunter. Es zählt jetzt als Textfläche wie das große Notizfenster.
+
+### Intern
+- Zwei Tests für die Unterscheidung Textfläche gegen Bedien-Panel. 1074 Tests.
 
 ## [2.57.1] — 2026-12-09
 
