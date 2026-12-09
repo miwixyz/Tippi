@@ -3,6 +3,16 @@
     <channel>
         <title>Tippi</title>
         <item>
+            <title>2.57.1</title>
+            <pubDate>Wed, 09 Dec 2026 21:28:06 +0100</pubDate>
+            <sparkle:version>832</sparkle:version>
+            <sparkle:shortVersionString>2.57.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<meta charset="utf-8"><h3>Behoben</h3><ul><li><b>Textbausteine und „:“-Vorschläge in den Schnellnotizen.</b> Im Notizfenster unter dem Menüleisten-Symbol erschien beim Tippen von „:“ keine Vorschlagsliste, und Kürzel wurden nicht ersetzt. Das Fenster war Tippi unbekannt, deshalb wurden die Tasten dort verworfen. Im großen Notizfenster ging es schon.</li></ul>]]></description>
+            <enclosure url="https://github.com/miwixyz/Tippi/releases/download/v2.57.1/Tippi-2.57.1.dmg" length="30787609" type="application/octet-stream" sparkle:edSignature="UOVJLlcSlduRXnhiztSWGyLMIDcJ7HPcmWlR/8gywmzFoNoFqi03QljnbKC7+/r0OvBWwV9rilsm4x5gwSLUBA=="/>
+        </item>
+        <item>
             <title>2.57.0</title>
             <pubDate>Mon, 07 Dec 2026 13:22:51 +0100</pubDate>
             <sparkle:version>826</sparkle:version>
@@ -21,16 +31,6 @@
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
             <description><![CDATA[<meta charset="utf-8"><h3>Neu</h3><ul><li><b>Fragezeichen und Doppelpunkte beim Diktat.</b> Wer frei spricht, hebt am Satzende selten die Stimme, und die Erkennung setzt dann einen Punkt statt eines Fragezeichens. Tippi ergänzt jetzt „?“, wenn ein Satz eindeutig als Frage gebaut ist („Kannst du mir die Liste schicken“, „Wann kommt das Paket“, „…, oder“), und „:“ nach Ankündigungen wie „Zur Erinnerung“ oder „Wichtig“ und vor Aufzählungen („drei Dinge: …“). Es ändert nur Satzzeichen, nie Wörter. Gilt für deutsche Diktate; Schalter „Fragezeichen und Doppelpunkte ergänzen“ unter Einstellungen → Diktat (ab Werk an).</li><li><b>Alle Kurzbefehl-Funktionen im Menü.</b> Das Tippi-Menü in der Menüleiste enthält jetzt jede Funktion, die einen Kurzbefehl hat: Diktat starten/beenden, Letztes Diktat einfügen, Diktat für Mails, Antwort per Sprache, Sprachnotiz, Emoji-Auswahl und Text vom Bildschirm. Daneben steht der Kurzbefehl, den du eingestellt hast. Abgeschaltete Funktionen bleiben ausgeblendet.</li></ul><h3>Behoben</h3><ul><li><b>„Tippi auslösen“ zeigte im Menü immer ⇧⌘T</b>, auch wenn eine andere Taste eingestellt war. Jetzt steht dort die echte Taste.</li></ul>]]></description>
             <enclosure url="https://github.com/miwixyz/Tippi/releases/download/v2.56.0/Tippi-2.56.0.dmg" length="30780902" type="application/octet-stream" sparkle:edSignature="yxYZ1ab930/VknUZrZU4qz34MLtVlxaE+NgS9j5MbdjuAUsjtvrsVwFJ6Aah/AYW5YyOOHQJ0ZK7TccaNL+/CQ=="/>
-        </item>
-        <item>
-            <title>2.55.0</title>
-            <pubDate>Thu, 03 Dec 2026 17:18:53 +0100</pubDate>
-            <sparkle:version>815</sparkle:version>
-            <sparkle:shortVersionString>2.55.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description><![CDATA[<meta charset="utf-8"><h3>Neu</h3><ul><li><b>Rechnen in Notizen.</b> Eine Rechnung tippen und mit <code>=</code> abschließen: Tippi schreibt das Ergebnis dahinter (<code>12 * 4 =</code> → <code>12 * 4 = 48</code>). <code>+ − * / ^ %</code>, Klammern, deutsche Zahlen (<code>1.200,50</code>), <code>€</code> darf dabeistehen. Zeilen wie <code>Miete = 1.200</code> legen einen Namen an, den spätere Zeilen derselben Notiz nutzen (<code>Miete * 12 =</code>). Ein ⌘Z nimmt <code>=</code> und Ergebnis zusammen zurück. Mitten in der Zeile oder hinter normalem Text bleibt <code>=</code> ein Zeichen. Gilt im Notizen-Fenster und in den Schnellnotizen. Vorbild: der Notizblock Antinote.</li></ul>]]></description>
-            <enclosure url="https://github.com/miwixyz/Tippi/releases/download/v2.55.0/Tippi-2.55.0.dmg" length="30760374" type="application/octet-stream" sparkle:edSignature="jp9xId5ZNcI8m7hR5IwDvozcow/8rs/nrMLIZnMUZixkwxQr+4cNr4aZuDSpMm0YwwKzCWmwqzgYsdiLb1bjCw=="/>
         </item>
     </channel>
 </rss>
