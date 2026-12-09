@@ -2186,7 +2186,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     #endif
 
     static func focusedNotesTextView() -> NSTextView? {
-        NSApp.keyWindow?.firstResponder as? PlainTextEditor.PasteAwareTextView
+        // The quick-notes panel is non-activating: it takes the keyboard while
+        // another app stays frontmost, and `NSApp.keyWindow` is then not a
+        // reliable answer. The window that actually holds the keyboard is.
+        let key = NSApp.keyWindow ?? NSApp.windows.first { $0.isKeyWindow }
+        return key?.firstResponder as? PlainTextEditor.PasteAwareTextView
     }
 
     enum TriggerSource { case hotkey, manual }

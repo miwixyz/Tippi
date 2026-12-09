@@ -83,7 +83,12 @@ final class SelectionPopupMonitor: ObservableObject {
             // Clicks on Tippi's own floating panels (this bar, emoji, translate …)
             // are not selections — and treating a click on a bar button as "plain
             // click, hide the bar" would close it before the button fires.
-            guard !(event.window is NSPanel) else { return event }
+            // Except the quick-notes panel: it is a text surface, and skipping it
+            // meant selecting a word there never showed the bar (2026-12-09).
+            if let panel = event.window as? NSPanel,
+               !Self.isTextSurfacePanel(identifier: panel.identifier?.rawValue) {
+                return event
+            }
             self?.handle(event)
             if event.type == .leftMouseDown { self?.evaluateAfterTracking(event) }
             return event
@@ -113,6 +118,14 @@ final class SelectionPopupMonitor: ObservableObject {
     /// The bar is suppressed inside Tippi's own UI — Settings, the snippet
     /// editor, the bar itself — but the Notes editor is an ordinary content
     /// surface and is explicitly let through.
+    /// Tippi's own panels are chrome (this bar, emoji, translate …) whose clicks
+    /// are never selections — except panels that are text surfaces, which share
+    /// the snippet engine's allow-list. Pure for testing.
+    nonisolated static func isTextSurfacePanel(identifier: String?) -> Bool {
+        guard let identifier else { return false }
+        return SnippetKeystrokeMonitor.expansionAllowedWindowIdentifiers.contains(identifier)
+    }
+
     nonisolated static func shouldConsiderSelection(appIsActive: Bool, notesEditorHasFocus: Bool) -> Bool {
         !appIsActive || notesEditorHasFocus
     }
@@ -220,7 +233,13 @@ final class SelectionPopupMonitor: ObservableObject {
         // wanted as in any other app. Uses direct AppKit, not Accessibility,
         // for both the same self-inspection reasons documented on
         // `SelectionSnapshot`.
-        if NSApp.isActive, let textView = AppDelegate.focusedNotesTextView() {
+        // No `NSApp.isActive` here: the quick-notes panel holds the keyboard
+        // while Tippi stays inactive (measured 2026-12-09, `appActive=false`
+        // while typing in it), so that condition shut the panel out.
+        // `focusedNotesTextView()` only answers for a Tippi window that really
+        // has the keyboard, which an inactive Tippi otherwise never has.
+        if let textView = AppDelegate.focusedNotesTextView() {
+            selectionPopupLog.debug("checkSelection: Tippi editor has focus, appActive=\(NSApp.isActive, privacy: .public)")
             checkNativeSelection(in: textView)
             return
         }

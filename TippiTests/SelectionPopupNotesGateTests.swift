@@ -37,4 +37,20 @@ final class SelectionPopupNotesGateTests: XCTestCase {
             SelectionPopupMonitor.shouldConsiderSelection(appIsActive: true, notesEditorHasFocus: false)
         )
     }
+
+    // MARK: - Clicks in Tippi's own panels (2026-12-09)
+
+    /// Selecting a word in the quick-notes panel showed no bar: the click
+    /// monitor skipped every `NSPanel` of Tippi, the quick-notes panel included.
+    func testQuickNotesPanelClicksCountAsSelections() {
+        XCTAssertTrue(SelectionPopupMonitor.isTextSurfacePanel(
+            identifier: QuickNotesPopoverController.windowIdentifier.rawValue))
+    }
+
+    /// The bar itself, the emoji list and other chrome stay skipped — a click on
+    /// a bar button must not count as "plain click, hide the bar".
+    func testChromePanelClicksStaySkipped() {
+        XCTAssertFalse(SelectionPopupMonitor.isTextSurfacePanel(identifier: nil))
+        XCTAssertFalse(SelectionPopupMonitor.isTextSurfacePanel(identifier: "SomeTippiChromePanel"))
+    }
 }
