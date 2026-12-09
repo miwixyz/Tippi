@@ -150,6 +150,14 @@ struct QuickNotesView: View {
 /// same pattern as `TranslateQuickPanel`.
 private final class QuickNotesPanel: NSPanel {
     var onCancel: () -> Void = {}
+
+    override init(contentRect: NSRect, styleMask style: NSWindow.StyleMask,
+                  backing backingStoreType: NSWindow.BackingStoreType, defer flag: Bool) {
+        super.init(contentRect: contentRect, styleMask: style, backing: backingStoreType, defer: flag)
+        // See `QuickNotesPopoverController.windowIdentifier`: without it the snippet
+        // watcher drops every keystroke typed here.
+        identifier = QuickNotesPopoverController.windowIdentifier
+    }
     override var canBecomeKey: Bool { true }
     override var canBecomeMain: Bool { false }
     override var acceptsFirstResponder: Bool { true }
@@ -262,7 +270,6 @@ final class QuickNotesPopoverController {
             defer: false
         )
         panel.contentViewController = hosting
-        panel.identifier = Self.windowIdentifier
         // The bars' glass can only sample the screen if nothing opaque sits between
         // (same fix as ClickableHostingView, 2026-09-14).
         hosting.view.wantsLayer = true
