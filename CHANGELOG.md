@@ -1,5 +1,9 @@
 # Changelog
 
+## [2.58.0] — 2026-12-14
+
+- _Add release notes here._
+
 ## [2.57.2] — 2026-12-09
 
 ### Behoben
