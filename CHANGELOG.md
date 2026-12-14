@@ -2,7 +2,11 @@
 
 ## [2.58.0] — 2026-12-14
 
-- _Add release notes here._
+### Neu
+- **Verlauf zeigt, wie die Aufnahme gestartet ist.** Bei manchen Diktaten fehlt das erste Wort, der Text beginnt mitten im Satz. Damit sich die Ursache finden lässt, schreibt Tippi jetzt zu jedem Diktat im Verlauf mit, wie lange es vom Start bis zum ersten Ton gedauert hat, wie lange am Anfang nur Stille ankam und welches Mikrofon aufgenommen hat. Das steht im JSON-Export im Feld `capture`. Es enthält keinen gesprochenen Text. Der Verlauf bleibt wie bisher ab Werk aus.
+
+### Intern
+- `TakeCapture.swift` (Messpunkt) und Verlaufsspalte `capture` (Migration `v2-capture`; ältere Tippi-Versionen öffnen die Datenbank weiter, GRDB überspringt unbekannte Migrationen). Gemessen am Export vom 14.12.: Seit 09.11. beginnen rund 12 % der Diktate ab 50 Zeichen ohne erstes Wort, vorher 2–4 %. 1080 Tests.
 
 ## [2.57.2] — 2026-12-09
 
