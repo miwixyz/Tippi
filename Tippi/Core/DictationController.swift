@@ -463,8 +463,9 @@ final class DictationController: ObservableObject {
             ? targetApp.flatMap { FocusedFieldReader.focusSpot(pid: $0.processIdentifier, textFieldOnly: true) }
             : nil
         transcriptionTask = Task { [weak self] in
-            await self?.transcribeAndInsert(wavURL: wavURL, targetApp: targetApp, notesTextView: notesTextView,
-                                            targetField: targetField)
+            await DictationCapture.$current.withValue(self?.recorder.captureSummary(for: wavURL)) {   // measuring point
+                await self?.transcribeAndInsert(wavURL: wavURL, targetApp: targetApp, notesTextView: notesTextView, targetField: targetField)
+            }
         }
     }
 
@@ -671,7 +672,7 @@ final class DictationController: ObservableObject {
                     language: nil,
                     latencyMs: Int((result.duration * 1000).rounded()),
                     input: trimmed,
-                    output: polished
+                    output: polished, capture: DictationCapture.current
                 )
             } catch {
                 dictationLog.error("history append failed — \(error.localizedDescription, privacy: .private)")
@@ -684,10 +685,6 @@ final class DictationController: ObservableObject {
             dictationLog.error("dictation post-process failed — \(reason, privacy: .private) — keeping raw")
             return Self.keepRaw(raw, error is CancellationError ? nil : .failed, notice: Self.cleanupFailedNotice(reason))
         }
-    }
-
-    nonisolated static func singleLine(_ text: String) -> String {
-        text.split(whereSeparator: \.isNewline).joined(separator: " ")
     }
 
     /// Thrown by the 30 s cap — distinct from `CancellationError`, which means

@@ -10,6 +10,12 @@ private let insertLog = Logger(subsystem: "com.tippi.app", category: "insert-fit
 /// `DictationController.swift` (SwiftLint `file_length`).
 ///
 extension DictationController {
+
+    /// Terminal-safe form of the dictation: one line (moved from DictationController.swift).
+    nonisolated static func singleLine(_ text: String) -> String {
+        text.split(whereSeparator: \.isNewline).joined(separator: " ")
+    }
+
     struct CorrectionDraft {
         let text: String
         let excerpt: String

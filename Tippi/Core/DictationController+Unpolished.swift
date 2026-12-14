@@ -37,7 +37,8 @@ extension DictationController {
                 language: nil,
                 latencyMs: 0,
                 input: text,
-                output: text
+                output: text,
+                capture: DictationCapture.current
             )
         } catch {
             dictationLog.error("history append failed — \(error.localizedDescription, privacy: .private)")

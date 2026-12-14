@@ -37,4 +37,9 @@ struct HistoryEntry: Identifiable, Hashable {
 
     /// Generated AI response. Decrypted, in-memory only.
     let output: String
+
+    /// Dictations only: how the recording started (`TakeCapture.summary`) —
+    /// start-up latency, leading silence, input device. `nil` for everything
+    /// else and for entries written before 2.58.
+    var capture: String? = nil
 }

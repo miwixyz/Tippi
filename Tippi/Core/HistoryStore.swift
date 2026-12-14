@@ -91,6 +91,11 @@ final class HistoryStore: @unchecked Sendable {
                 columns: ["timestamp"]
             )
         }
+        // 2.58: how a dictation's recording started (TakeCapture), plaintext
+        // like the other metadata — no spoken words in it.
+        migrator.registerMigration("v2-capture") { db in
+            try db.alter(table: "history") { t in t.add(column: "capture", .text) }
+        }
         return migrator
     }
 
@@ -108,6 +113,7 @@ final class HistoryStore: @unchecked Sendable {
         latencyMs: Int,
         input: String,
         output: String,
+        capture: String? = nil,
         timestamp: Date = Date()
     ) throws -> Int64? {
         guard isEnabled else { return nil }
@@ -122,8 +128,8 @@ final class HistoryStore: @unchecked Sendable {
             try db.execute(sql: """
                 INSERT INTO history (
                     timestamp, app_name, prompt_title, provider, model,
-                    language, latency_ms, input_sealed, output_sealed
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    language, latency_ms, input_sealed, output_sealed, capture
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """, arguments: [
                     timestamp.timeIntervalSince1970,
                     appName,
@@ -133,7 +139,8 @@ final class HistoryStore: @unchecked Sendable {
                     language,
                     latencyMs,
                     inputSealed,
-                    outputSealed
+                    outputSealed,
+                    capture
                 ])
             return db.lastInsertedRowID
         }
@@ -150,7 +157,7 @@ final class HistoryStore: @unchecked Sendable {
         let (entries, skipped) = try dbQueue.read { db -> ([HistoryEntry], Int) in
             let rows = try Row.fetchAll(db, sql: """
                 SELECT id, timestamp, app_name, prompt_title, provider, model,
-                       language, latency_ms, input_sealed, output_sealed
+                       language, latency_ms, input_sealed, output_sealed, capture
                 FROM history
                 ORDER BY timestamp DESC
                 LIMIT ? OFFSET ?
@@ -226,6 +233,7 @@ final class HistoryStore: @unchecked Sendable {
             ]
             if let model = e.model { dict["model"] = model }
             if let language = e.language { dict["language"] = language }
+            if let capture = e.capture { dict["capture"] = capture }
             return dict
         }
         return try JSONSerialization.data(
@@ -287,7 +295,8 @@ final class HistoryStore: @unchecked Sendable {
             language: row["language"],
             latencyMs: row["latency_ms"],
             input: try open(inputSealed, key: key),
-            output: try open(outputSealed, key: key)
+            output: try open(outputSealed, key: key),
+            capture: row["capture"]
         )
     }
 

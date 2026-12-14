@@ -80,7 +80,7 @@ extension DictationController {
                 try HistoryStore.shared.append(
                     appName: "Dictation", promptTitle: prompt.title, provider: result.providerID,
                     model: result.model, language: nil, latencyMs: Int((result.duration * 1000).rounded()),
-                    input: trimmed, output: output)
+                    input: trimmed, output: output, capture: DictationCapture.current)
             } catch {
                 dictationLog.error("history append failed — \(error.localizedDescription, privacy: .private)")
             }

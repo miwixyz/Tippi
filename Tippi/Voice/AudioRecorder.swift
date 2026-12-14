@@ -46,6 +46,19 @@ final class AudioRecorder: NSObject, ObservableObject {
     private var configObserver: NSObjectProtocol?
     private var levelTimer: Timer?
     private var outputURL: URL?
+    /// Measuring point for lost first words (`TakeCapture`): when the take was
+    /// requested and which input device was default then.
+    private var requestedAt: Date?
+    private var startDevice: InputDeviceInfo?
+    /// How the last take that `stop()` finished started.
+    private(set) var lastCapture: TakeCapture?
+
+    /// `lastCapture` as one line, but only if it belongs to `url`: a take that
+    /// another owner's `start()` displaced was finished there, and `lastCapture`
+    /// may already describe a later take.
+    func captureSummary(for url: URL) -> String? {
+        lastCapture.flatMap { $0.url == url ? $0.summary : nil }
+    }
 
     // MARK: - System audio muting (opt-in)
 
@@ -100,6 +113,7 @@ final class AudioRecorder: NSObject, ObservableObject {
     /// Starts recording. Returns the URL of the temp WAV file that will be written.
     @discardableResult
     func start(owner: Owner) throws -> URL {
+        let requestedAt = Date()   // start-up latency in `lastCapture` counts from here
         // Re-entrancy guard: this single instance is shared by dictation, the
         // popup mic and the translate panel, which fire from independent global
         // hotkeys. Starting again while a take is in flight would overwrite
@@ -120,6 +134,7 @@ final class AudioRecorder: NSObject, ObservableObject {
             .appendingPathComponent("tippi-voice-\(UUID().uuidString).wav")
 
         let store = SampleStore()
+        let device = InputDeviceInfo.currentDefault()
         let engine = AVAudioEngine()
         let resampler: AudioResampler
         do {
@@ -138,6 +153,8 @@ final class AudioRecorder: NSObject, ObservableObject {
         self.store = store
         observeConfigurationChanges(of: engine)
         outputURL = url
+        self.requestedAt = requestedAt
+        startDevice = device
         isRecording = true
         elapsed = 0
         startLevelTimer()
@@ -290,7 +307,20 @@ final class AudioRecorder: NSObject, ObservableObject {
         // the temp WAV behind, and a stale URL could be returned twice.
         let url = outputURL
         outputURL = nil
+        let firstDelivery = store.firstDeliveryAt
         let samples = store.drain()
+        if let url {
+            var startMs: Int?
+            if let requestedAt, let firstDelivery {
+                startMs = Int((firstDelivery.timeIntervalSince(requestedAt) * 1000).rounded())
+            }
+            lastCapture = TakeCapture(url: url, startMs: startMs,
+                                      leadingSilenceMs: TakeCapture.leadingSilenceMs(samples),
+                                      device: startDevice)
+            recorderLog.notice("take capture: \(self.lastCapture?.summary ?? "", privacy: .private)")
+        }
+        requestedAt = nil
+        startDevice = nil
         if let url {
             do { try AudioCapture.writeWAV(samples, to: url) } catch {
                 NSLog("Tippi AudioRecorder: writing the WAV failed — \(error.localizedDescription)")

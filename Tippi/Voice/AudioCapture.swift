@@ -156,10 +156,15 @@ final class SampleStore: @unchecked Sendable {
     var deliveries: Int { lock.lock(); defer { lock.unlock() }; return _deliveries }
     /// The take reached `maxSamples`; later audio is dropped.
     var isFull: Bool { lock.lock(); defer { lock.unlock() }; return _isFull }
+    /// When the first tap delivery arrived — start-up latency (`TakeCapture`).
+    var firstDeliveryAt: Date? { lock.lock(); defer { lock.unlock() }; return _firstDeliveryAt }
+    private var _firstDeliveryAt: Date?
 
     func append(_ chunk: [Float]) {
         let lvl = chunk.isEmpty ? 0 : AudioCapture.level(of: chunk[...])
+        let now = Date()
         lock.lock()
+        if _firstDeliveryAt == nil { _firstDeliveryAt = now }
         let room = capacity - samples.count
         if chunk.isEmpty {
             // The resampler can return nothing while it fills its window — keep the meter.

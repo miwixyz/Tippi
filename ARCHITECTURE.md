@@ -264,6 +264,7 @@ Tippi/
 ├── Voice/
 │   ├── AudioRecorder.swift         # geteilte Instanz (Diktat, Popup, Translate), AVAudioEngine seit 2.22
 │   ├── AudioCapture.swift          # 16-kHz-Umrechnung, Sample-Speicher, WAV, Formatprüfung (2.22)
+│   ├── TakeCapture.swift           # Messpunkt Aufnahmestart (Startzeit, Stille am Anfang, Mikrofon) → Verlaufsspalte `capture`
 │   ├── LiveTranscriptionPreview.swift # Live-Text im Aufnahmefenster, Schriftgröße (2.22)
 │   ├── WhisperTranscriber.swift    # whisper-cli-Wrapper
 │   ├── ParakeetTranscriber.swift   # CoreML/ANE, Default-Engine seit v1.12.1; Modell v3 (Standard) oder Ultra
