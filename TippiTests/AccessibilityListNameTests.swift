@@ -16,16 +16,31 @@ final class AccessibilityListNameTests: XCTestCase {
     }
 
     func testUsesNewNameFromMacOS27() {
-        XCTAssertEqual(AccessibilityListName.name(majorVersion: 27),
+        XCTAssertEqual(AccessibilityListName.name(majorVersion: 27, minorVersion: 0),
                        String(localized: "permissions.accessibilityList.current"))
-        XCTAssertEqual(AccessibilityListName.name(majorVersion: 28),
+        XCTAssertEqual(AccessibilityListName.name(majorVersion: 27, minorVersion: 2),
                        String(localized: "permissions.accessibilityList.current"))
+    }
+
+    /// macOS 27.3 hat die Liste aufgeteilt (gemessen 16.12.2026).
+    func testUsesSplitNameFromMacOS27_3() {
+        let split = String(localized: "permissions.accessibilityList.v27_3")
+        XCTAssertEqual(AccessibilityListName.name(majorVersion: 27, minorVersion: 3), split)
+        XCTAssertEqual(AccessibilityListName.name(majorVersion: 28, minorVersion: 0), split)
+        XCTAssertFalse(split.hasPrefix("permissions."))
+    }
+
+    func testRestrictedNoticeIsTranslated() {
+        for key: String.LocalizationValue in ["settings.permissions.restricted", "settings.permissions.restricted.body",
+                                              "settings.permissions.restricted.button"] {
+            XCTAssertFalse(String(localized: key).hasPrefix("settings."))
+        }
     }
 
     func testBothNamesAreTranslated() {
         // Ein fehlender Schlüssel käme als Schlüsselname zurück.
         XCTAssertFalse(AccessibilityListName.name(majorVersion: 15).hasPrefix("permissions."))
-        XCTAssertFalse(AccessibilityListName.name(majorVersion: 27).hasPrefix("permissions."))
+        XCTAssertFalse(AccessibilityListName.name(majorVersion: 27, minorVersion: 0).hasPrefix("permissions."))
     }
 
     func testTextInsertsNameAndLeavesNoPlaceholder() {

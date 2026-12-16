@@ -621,7 +621,10 @@ private struct HotkeysTab: View {
 
     @ViewBuilder
     private var statusLine: some View {
-        statusLine(error: keyMonitor.lastError,
+        // macOS 27.3, Freigabe nur für ausgewählte Apps: Der Beobachter meldet sich aktiv, bekommt
+        // aber keine Tasten (gemessen 16.12.2026). Sonst sähe das Kürzel funktionsfähig aus.
+        statusLine(error: keyMonitor.lastError
+                       ?? (permissions.accessibilityRestricted ? String(localized: "settings.permissions.restricted.body") : nil),
                    isActive: keyMonitor.isActive,
                    combo: keyMonitor.combo.displayString)
     }

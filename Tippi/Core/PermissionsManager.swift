@@ -8,6 +8,11 @@ import UserNotifications
 @MainActor
 final class PermissionsManager: ObservableObject {
     @Published private(set) var accessibilityGranted: Bool = false
+    /// macOS 27.3: Die Freigabe lässt sich auf ausgewählte Apps beschränken. `AXIsProcessTrusted`
+    /// sagt dann trotzdem „ja“, aber der globale Tastenbeobachter bekommt keine Tasten mehr
+    /// (Kürzel, Textbausteine, Pop-up still tot, gemessen 16.12.2026). Erkannt daran, dass Dock
+    /// oder Finder `apiDisabled` melden: Bei voller Freigabe antworten beide.
+    @Published private(set) var accessibilityRestricted: Bool = false
     @Published private(set) var inputMonitoringGranted: Bool = false
     @Published private(set) var microphoneGranted: Bool = false
     /// Bildschirmaufnahme — nur für „Text aus Bildschirmausschnitt“ (ScreenCaptureKit).
@@ -56,6 +61,7 @@ final class PermissionsManager: ObservableObject {
 
     func refresh() {
         accessibilityGranted = AXIsProcessTrusted()
+        accessibilityRestricted = accessibilityGranted && Self.isAccessibilityRestricted()
         inputMonitoringGranted = checkInputMonitoring()
         microphoneGranted = AVCaptureDevice.authorizationStatus(for: .audio) == .authorized
         // Preflight fragt nicht nach, es liest nur den Stand.
@@ -67,6 +73,18 @@ final class PermissionsManager: ObservableObject {
             default: true   // authorized, provisional, ephemeral
             }
             Task { @MainActor in self?.notificationsAllowed = allowed }
+        }
+    }
+
+    /// Eine Anfrage je Systemprozess, 0,25 s Zeitlimit. Nur Lage der Antwort, keine Inhalte.
+    static func isAccessibilityRestricted() -> Bool {
+        ["com.apple.dock", "com.apple.finder"].contains { bundleID in
+            guard let app = NSRunningApplication.runningApplications(withBundleIdentifier: bundleID).first
+            else { return false }
+            let element = AXUIElementCreateApplication(app.processIdentifier)
+            AXUIElementSetMessagingTimeout(element, 0.25)
+            var value: CFTypeRef?
+            return AXUIElementCopyAttributeValue(element, kAXRoleAttribute as CFString, &value) == .apiDisabled
         }
     }
 

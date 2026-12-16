@@ -6,8 +6,14 @@ import Foundation
 /// deshalb wird der Name zur Laufzeit gewählt. Der Einstellungsbereich „Bedienungshilfen“
 /// (Anzeige, Gesprochene Inhalte) heißt weiter so und ist hier nicht gemeint.
 enum AccessibilityListName {
-    static func name(majorVersion: Int = ProcessInfo.processInfo.operatingSystemVersion.majorVersion) -> String {
-        majorVersion >= 27
+    /// macOS 27.3 hat die Liste aufgeteilt; Tippi steht seitdem unter „Umgehen von Schutzfunktionen
+    /// für System und Apps“ (gemessen 16.12.2026 auf 27.3, Build 26C62).
+    static func name(majorVersion: Int = ProcessInfo.processInfo.operatingSystemVersion.majorVersion,
+                     minorVersion: Int = ProcessInfo.processInfo.operatingSystemVersion.minorVersion) -> String {
+        if majorVersion > 27 || (majorVersion == 27 && minorVersion >= 3) {
+            return String(localized: "permissions.accessibilityList.v27_3")
+        }
+        return majorVersion >= 27
             ? String(localized: "permissions.accessibilityList.current")
             : String(localized: "permissions.accessibilityList.legacy")
     }

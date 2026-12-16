@@ -2,7 +2,12 @@
 
 ## [2.58.2] — 2026-12-16
 
-- _Add release notes here._
+### Behoben
+- **macOS 27.3: Hinweis, wenn Tippi nur einzelne Apps steuern darf.** macOS 27.3 fragt bei der Freigabe, ob eine App den ganzen Mac oder nur ausgewählte Apps steuern darf („Apps“). Mit „Apps“ meldet macOS Tippi als freigegeben, Kürzel, Textbausteine und das Pop-up bei markiertem Text reagieren dann aber gar nicht. Tippi erkennt das jetzt und zeigt unter Einstellungen → Berechtigungen und bei den Kürzeln einen Hinweis, dass „Schutzfunktionen des Systems umgehen“ nötig ist.
+- **Neuer Name der Freigabe ab macOS 27.3.** Texte und Einstellungen nennen jetzt „Umgehen von Schutzfunktionen für System und Apps“ (bis 27.2 „Gerätesteuerung und Datenzugriff“, davor „Bedienungshilfen“).
+
+### Intern
+- `PermissionsManager.accessibilityRestricted`: Dock oder Finder melden `apiDisabled`, obwohl `AXIsProcessTrusted()` stimmt (gemessen 16.12.2026 auf 27.3, Build 26C62, mit einer Probe-App nur für Edge). `AccessibilityListName` mit Unterversion. 1082 Tests (2 neu).
 
 ## [2.58.1] — 2026-12-16
 

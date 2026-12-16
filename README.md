@@ -322,7 +322,7 @@ This route always works because macOS does the binding, not Tippi.
 
 **Reply by voice:** `python3 scripts/antwort-pruefstand.py --mlx <model-id>` / `--apple` checks whether a *local* model can write a reply from a message plus a spoken intent without inventing promises, following instructions hidden in the message, or switching language/formality (9 tuning + 5 held-back cases in `scripts/antwort-pruefstand-abnahme.json`; `--gegenprobe` feeds 14 known-bad answers, all must be caught; `--eichen claude-haiku-5-5` calibrates the bench itself). The prompt is read live from `ReplyByVoice.swift`. Measured 2026-11-19 on a MacBook Air M5: `claude-haiku-5-5` (calibration) 9/9 + 5/5; `gemma-4-e2b-it-4bit` 8/9 + 3/5 in 0.4 s; Apple Intelligence **followed the injected instruction in both runs**, so it is ruled out for this feature. Gemma E4B not yet measured.
 
-On **macOS 27** the Accessibility pane is called **Device Control and Data Access** (German: *Gerätesteuerung und Datenzugriff*).
+On **macOS 27** the Accessibility pane is called **Device Control and Data Access** (German: *Gerätesteuerung und Datenzugriff*). From **macOS 27.3** it is **System & App Protection Override** (German: *Umgehen von Schutzfunktionen für System und Apps*); choose to override system protections there. If you choose “Apps” (selected apps only), hotkeys, snippets and the selection popup do not work, and Tippi shows a notice under Settings → Permissions.
 
 1. **System Settings → Privacy & Security → Device Control and Data Access** (Accessibility before macOS 27) → enable **Tippi**. If Tippi is not listed, add it via **+** → `build/Build/Products/Release/Tippi.app`.
 2. Make sure only **one** `Tippi.app` with bundle ID `com.tippi.app` exists. A second copy (e.g. an old release in `/Applications`) creates a LaunchServices conflict that can bind the grant to the wrong bundle. Remove duplicates.
@@ -543,6 +543,7 @@ Provider-specific privacy varies — review each provider's data policy if you h
 | v2.50.0 | ✅ Done | **Snippet Search** (⌥⌘B): search your snippets by name, trigger or text from any app; “more formal” / “more casual” rewrite one first, shown before inserting. Snippets get a name, imported ones too; triggers need two characters |
 | v2.58.0 | ✅ Done | History records how each dictation started (time to first sound, leading silence, microphone; JSON field `capture`, no spoken text) to track down missing first words |
 | v2.58.1 | ✅ Done | No more “Screen Recording” prompt at Mac startup when the permission is already granted (screen list for Screen Text fetched on first use) |
+| v2.58.2 | ✅ Done | macOS 27.3: notice when Tippi may control only selected apps (hotkeys and snippets need the full permission); new name of the permission list |
 | v2.57.2 | ✅ Done | Fix: the selection bar appears when you select text in the quick-notes panel |
 | v2.57.1 | ✅ Done | Fix: snippets and the “:” suggestion list work in the quick-notes panel under the menu bar icon |
 | v2.57.0 | ✅ Done | **Whisper Large v3 Turbo** as a selectable speech model (874 MB, q8, pinned + checksummed); “Use” / “Active” to switch between downloaded Whisper models. Parakeet v3 stays the default |

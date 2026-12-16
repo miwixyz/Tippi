@@ -34,6 +34,7 @@ struct PermissionsTab: View {
                         permissions.openAccessibilitySettings()
                         bringSystemSettingsToFront()
                     })
+                if permissions.accessibilityRestricted { restrictedNotice }
                 row(symbol: "keyboard", title: String(localized: "settings.permissions.inputMonitoring"),
                     purpose: "settings.permissions.inputMonitoring.purpose",
                     granted: permissions.inputMonitoringGranted,
@@ -111,6 +112,28 @@ struct PermissionsTab: View {
             .padding(6)
             .accessibilityElement(children: .combine)
         }
+    }
+
+    /// macOS 27.3: Freigabe nur für ausgewählte Apps. „Erteilt“ allein wäre hier irreführend.
+    private var restrictedNotice: some View {
+        HStack(alignment: .top, spacing: 10) {
+            Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(String(localized: "settings.permissions.restricted")).font(FamilyTheme.font(.headline))
+                Text(String(localized: "settings.permissions.restricted.body"))
+                    .font(FamilyTheme.font(.caption))
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer(minLength: 12)
+            Button(String(localized: "settings.permissions.restricted.button")) {
+                permissions.openAccessibilitySettings()
+                bringSystemSettingsToFront()
+            }
+            .controlSize(.small)
+        }
+        .padding(10)
+        .background(Color.orange.opacity(0.1), in: RoundedRectangle(cornerRadius: 8))
     }
 
     /// Die Systemeinstellungen öffnen HINTER Tippi (und bewegen sich gar nicht, wenn
