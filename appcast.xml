@@ -3,6 +3,16 @@
     <channel>
         <title>Tippi</title>
         <item>
+            <title>2.58.2</title>
+            <pubDate>Wed, 16 Dec 2026 16:49:11 +0100</pubDate>
+            <sparkle:version>851</sparkle:version>
+            <sparkle:shortVersionString>2.58.2</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<meta charset="utf-8"><h3>Behoben</h3><ul><li><b>macOS 27.3: Hinweis, wenn Tippi nur einzelne Apps steuern darf.</b> macOS 27.3 fragt bei der Freigabe, ob eine App den ganzen Mac oder nur ausgewählte Apps steuern darf („Apps“). Mit „Apps“ meldet macOS Tippi als freigegeben, Kürzel, Textbausteine und das Pop-up bei markiertem Text reagieren dann aber gar nicht. Tippi erkennt das jetzt und zeigt unter Einstellungen → Berechtigungen und bei den Kürzeln einen Hinweis, dass „Schutzfunktionen des Systems umgehen“ nötig ist.</li><li><b>Neuer Name der Freigabe ab macOS 27.3.</b> Texte und Einstellungen nennen jetzt „Umgehen von Schutzfunktionen für System und Apps“ (bis 27.2 „Gerätesteuerung und Datenzugriff“, davor „Bedienungshilfen“).</li></ul>]]></description>
+            <enclosure url="https://github.com/miwixyz/Tippi/releases/download/v2.58.2/Tippi-2.58.2.dmg" length="30796731" type="application/octet-stream" sparkle:edSignature="j240A20+W/5scIRfDWgTQXU27tX7QDZfIMY8WBvFVlwsLhUDbVYq6nzVpH+om/u0f2FyndM+sAdCE+8mUTjCBg=="/>
+        </item>
+        <item>
             <title>2.58.1</title>
             <pubDate>Wed, 16 Dec 2026 15:12:58 +0100</pubDate>
             <sparkle:version>847</sparkle:version>
@@ -21,16 +31,6 @@
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
             <description><![CDATA[<meta charset="utf-8"><h3>Neu</h3><ul><li><b>Verlauf zeigt, wie die Aufnahme gestartet ist.</b> Bei manchen Diktaten fehlt das erste Wort, der Text beginnt mitten im Satz. Damit sich die Ursache finden lässt, schreibt Tippi jetzt zu jedem Diktat im Verlauf mit, wie lange es vom Start bis zum ersten Ton gedauert hat, wie lange am Anfang nur Stille ankam und welches Mikrofon aufgenommen hat. Das steht im JSON-Export im Feld <code>capture</code>. Es enthält keinen gesprochenen Text. Der Verlauf bleibt wie bisher ab Werk aus.</li></ul>]]></description>
             <enclosure url="https://github.com/miwixyz/Tippi/releases/download/v2.58.0/Tippi-2.58.0.dmg" length="30545386" type="application/octet-stream" sparkle:edSignature="3TiU2h/ikQW+/yL4312k4lxZDkw+2iPLBLiNl4S57fXMb3h5mz4BFQlB6kT6IzXWgtUBtIbqsdHcPH/7YMCrCA=="/>
-        </item>
-        <item>
-            <title>2.57.2</title>
-            <pubDate>Wed, 09 Dec 2026 22:00:32 +0100</pubDate>
-            <sparkle:version>836</sparkle:version>
-            <sparkle:shortVersionString>2.57.2</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description><![CDATA[<meta charset="utf-8"><h3>Behoben</h3><ul><li><b>Auswahlleiste im Schnellnotizen-Fenster.</b> Markierte man im Notizfenster unter dem Menüleisten-Symbol ein Wort, erschien keine Leiste. Tippi übersprang Klicks in seine eigenen schwebenden Fenster, damit ein Klick auf die Leiste selbst nicht als Markieren zählt, und das Schnellnotizen-Fenster fiel mit darunter. Es zählt jetzt als Textfläche wie das große Notizfenster.</li></ul>]]></description>
-            <enclosure url="https://github.com/miwixyz/Tippi/releases/download/v2.57.2/Tippi-2.57.2.dmg" length="30786555" type="application/octet-stream" sparkle:edSignature="Cmm3OkiS8kGp/nhfNP37G7BdQDc/GyMLtiZMayMW3NyN+46SvjbZoHlekB2YEpjGXTASGQu9XRLIh+rVvlFyAw=="/>
         </item>
     </channel>
 </rss>
