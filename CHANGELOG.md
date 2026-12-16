@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+### Behoben
+- **Keine Frage nach „Bildschirmaufnahme“ mehr beim Mac-Start.** Nach dem Anmelden erschien der Systemdialog „Tippi.app möchte den Bildschirm und das Audio dieses Computers aufnehmen“, obwohl die Freigabe erteilt war. Tippi holte beim Start schon vorab die Liste der Bildschirme für die Funktion Bildschirmtext, und das löste den Dialog zu früh aus. Die Liste wird jetzt erst beim ersten Bildschirmtext geholt. Der erste Bildschirmtext nach dem Start dauert dadurch einen Moment länger, alle weiteren sind so schnell wie bisher.
+
+### Intern
+- `ScreenTextCapture.prepare()` entfernt (Vorladen seit 2.25.0). Ursache als Vermutung: Freigabedienst direkt nach dem Anmelden noch nicht bereit, Prüfung über die Protokolle nicht möglich (geschwärzt). Beleg steht aus: nächster Mac-Start ohne Dialog.
+
 ## [2.58.0] — 2026-12-14
 
 ### Neu

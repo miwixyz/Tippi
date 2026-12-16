@@ -1388,7 +1388,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             Task { @MainActor in self?.beginScreenOCR() }
         }
         NSLog("Tippi: screen OCR hot key registered (\(combo.displayString))")
-        ScreenTextCapture.prepare()
+        // Kein Vorladen der Bildschirmliste mehr hier: Beim Anmelden löste der Aufruf
+        // trotz erteilter Freigabe den Systemdialog „Bildschirmaufnahme“ aus (Michael 16.12.).
+        // Die Liste wird beim ersten Bildschirmtext geholt und danach gemerkt.
     }
 
     /// Auswahl aufziehen, Text erkennen, in die Zwischenablage legen.

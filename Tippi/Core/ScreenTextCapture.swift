@@ -124,16 +124,6 @@ enum ScreenTextCapture {
     private static var cachedDisplays: [SCDisplay]?
     private static var screenChangeObserver: NSObjectProtocol?
 
-    /// Holt die Bildschirmliste vorab, damit schon der erste Tastendruck nicht
-    /// auf die Fensteraufzählung wartet. **Nur mit bereits erteilter
-    /// Berechtigung** — ohne würde der Aufruf den Systemdialog auslösen, und
-    /// der darf nur auf ausdrückliche Auslösung kommen.
-    static func prepare() {
-        observeScreenChanges()
-        guard cachedDisplays == nil, CGPreflightScreenCaptureAccess() else { return }
-        Task { _ = try? await displays(fresh: false) }
-    }
-
     private static func observeScreenChanges() {
         guard screenChangeObserver == nil else { return }
         screenChangeObserver = NotificationCenter.default.addObserver(
