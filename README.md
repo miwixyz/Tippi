@@ -542,6 +542,7 @@ Provider-specific privacy varies — review each provider's data policy if you h
 | v2.40.2 | ✅ Done | **Hardening** — local MLX runs with a fixed environment; a hung app no longer freezes typing for seconds |
 | v2.50.0 | ✅ Done | **Snippet Search** (⌥⌘B): search your snippets by name, trigger or text from any app; “more formal” / “more casual” rewrite one first, shown before inserting. Snippets get a name, imported ones too; triggers need two characters |
 | v2.58.0 | ✅ Done | History records how each dictation started (time to first sound, leading silence, microphone; JSON field `capture`, no spoken text) to track down missing first words |
+| v2.58.1 | ✅ Done | No more “Screen Recording” prompt at Mac startup when the permission is already granted (screen list for Screen Text fetched on first use) |
 | v2.57.2 | ✅ Done | Fix: the selection bar appears when you select text in the quick-notes panel |
 | v2.57.1 | ✅ Done | Fix: snippets and the “:” suggestion list work in the quick-notes panel under the menu bar icon |
 | v2.57.0 | ✅ Done | **Whisper Large v3 Turbo** as a selectable speech model (874 MB, q8, pinned + checksummed); “Use” / “Active” to switch between downloaded Whisper models. Parakeet v3 stays the default |
