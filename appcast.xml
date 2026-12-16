@@ -3,6 +3,16 @@
     <channel>
         <title>Tippi</title>
         <item>
+            <title>2.58.1</title>
+            <pubDate>Wed, 16 Dec 2026 15:12:58 +0100</pubDate>
+            <sparkle:version>847</sparkle:version>
+            <sparkle:shortVersionString>2.58.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<meta charset="utf-8"><h3>Behoben</h3><ul><li><b>Keine Frage nach „Bildschirmaufnahme“ mehr beim Mac-Start.</b> Nach dem Anmelden erschien der Systemdialog „Tippi.app möchte den Bildschirm und das Audio dieses Computers aufnehmen“, obwohl die Freigabe erteilt war. Tippi holte beim Start schon vorab die Liste der Bildschirme für die Funktion Bildschirmtext, und das löste den Dialog zu früh aus. Die Liste wird jetzt erst beim ersten Bildschirmtext geholt. Der erste Bildschirmtext nach dem Start dauert dadurch einen Moment länger, alle weiteren sind so schnell wie bisher.</li></ul>]]></description>
+            <enclosure url="https://github.com/miwixyz/Tippi/releases/download/v2.58.1/Tippi-2.58.1.dmg" length="30789088" type="application/octet-stream" sparkle:edSignature="CSr3DNxYI0p27SemJP8ONpjCqG1KKk4tWRmvns7MPDCSwzwc8OePWvice5yamfR0Rse6XmGgd7LmeoHLYGkRAw=="/>
+        </item>
+        <item>
             <title>2.58.0</title>
             <pubDate>Mon, 14 Dec 2026 12:04:20 +0100</pubDate>
             <sparkle:version>842</sparkle:version>
@@ -21,16 +31,6 @@
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
             <description><![CDATA[<meta charset="utf-8"><h3>Behoben</h3><ul><li><b>Auswahlleiste im Schnellnotizen-Fenster.</b> Markierte man im Notizfenster unter dem Menüleisten-Symbol ein Wort, erschien keine Leiste. Tippi übersprang Klicks in seine eigenen schwebenden Fenster, damit ein Klick auf die Leiste selbst nicht als Markieren zählt, und das Schnellnotizen-Fenster fiel mit darunter. Es zählt jetzt als Textfläche wie das große Notizfenster.</li></ul>]]></description>
             <enclosure url="https://github.com/miwixyz/Tippi/releases/download/v2.57.2/Tippi-2.57.2.dmg" length="30786555" type="application/octet-stream" sparkle:edSignature="Cmm3OkiS8kGp/nhfNP37G7BdQDc/GyMLtiZMayMW3NyN+46SvjbZoHlekB2YEpjGXTASGQu9XRLIh+rVvlFyAw=="/>
-        </item>
-        <item>
-            <title>2.57.1</title>
-            <pubDate>Wed, 09 Dec 2026 21:28:06 +0100</pubDate>
-            <sparkle:version>832</sparkle:version>
-            <sparkle:shortVersionString>2.57.1</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description><![CDATA[<meta charset="utf-8"><h3>Behoben</h3><ul><li><b>Textbausteine und „:“-Vorschläge in den Schnellnotizen.</b> Im Notizfenster unter dem Menüleisten-Symbol erschien beim Tippen von „:“ keine Vorschlagsliste, und Kürzel wurden nicht ersetzt. Das Fenster war Tippi unbekannt, deshalb wurden die Tasten dort verworfen. Im großen Notizfenster ging es schon.</li></ul>]]></description>
-            <enclosure url="https://github.com/miwixyz/Tippi/releases/download/v2.57.1/Tippi-2.57.1.dmg" length="30787609" type="application/octet-stream" sparkle:edSignature="UOVJLlcSlduRXnhiztSWGyLMIDcJ7HPcmWlR/8gywmzFoNoFqi03QljnbKC7+/r0OvBWwV9rilsm4x5gwSLUBA=="/>
         </item>
     </channel>
 </rss>
